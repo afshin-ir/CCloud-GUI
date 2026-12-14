@@ -58,7 +58,7 @@ class AppShell extends StatelessWidget {
           return Scaffold(
             body: child,
             bottomNavigationBar: NavigationBar(
-              height: 68,
+              height: 80,
               selectedIndex: _selectedMobileIndex(path),
               onDestinationSelected: (index) {
                 if (index == 4) {
