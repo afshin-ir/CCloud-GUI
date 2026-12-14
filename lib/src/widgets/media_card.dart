@@ -45,7 +45,6 @@ class _MediaCardState extends State<MediaCard> {
     if (!mounted) return;
     setState(() {
       _isFavorite = isFavorite;
-      _favoriteLoaded = true;
     });
   }
 
