@@ -33,7 +33,6 @@ class _MediaCardState extends State<MediaCard> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.mediaItem.id != widget.mediaItem.id ||
         oldWidget.mediaItem.type != widget.mediaItem.type) {
-      _favoriteLoaded = false;
       _checkFavoriteStatus();
     }
   }
