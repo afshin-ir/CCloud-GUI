@@ -233,24 +233,14 @@ class _SearchScreenState extends State<SearchScreen> {
 
   Widget _buildSearchResultsGrid(List<Poster> posters) {
     return LayoutBuilder(
-      builder: (context, constraints) {
-        // Calculate cross axis count based on available width
-        final cardWidth = 200.0;
-        final spacing = 20.0;
-        final crossAxisCount =
-            ((constraints.maxWidth + spacing) / (cardWidth + spacing))
-                .floor()
-                .toInt();
-
-        final count = crossAxisCount.clamp(1, 5);
-
+      builder: (context, _) {
         return GridView.builder(
           gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                          maxCrossAxisExtent: 220,
-                          childAspectRatio: 0.68,
-                          crossAxisSpacing: 16,
-                          mainAxisSpacing: 16,
-                        ),
+          maxCrossAxisExtent: 220,
+          childAspectRatio: 0.68,
+          crossAxisSpacing: 16,
+          mainAxisSpacing: 16,
+        ),
                         itemCount: posters.length,
           itemBuilder: (context, index) {
             final poster = posters[index];
