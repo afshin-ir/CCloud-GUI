@@ -7,6 +7,7 @@ import 'dart:io' show Platform, exit;
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import '../utils/theme_manager.dart';
+import '../utils/persian_text.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
