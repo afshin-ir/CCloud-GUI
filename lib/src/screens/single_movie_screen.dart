@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
 import '../models/media_item.dart';
 import '../utils/storage_utils.dart';
+import '../utils/persian_text.dart';
 import '../platform/vlc_launcher.dart';
 
 class SingleMovieScreen extends StatefulWidget {
@@ -178,7 +179,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                             children: [
                               // Movie title with better styling
                               Text(
-                                _movie.title,
+                                PersianText.digits(_movie.title),
                                 style: GoogleFonts.vazirmatn(
                                   fontSize: 24,
                                   fontWeight: FontWeight.bold,
@@ -196,7 +197,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                               // Country and year with enhanced styling
                               Text(
                                 _movie.countries.isNotEmpty
-                                    ? '${_movie.countries.map((c) => c.title).join(', ')} • ${_movie.year}'
+                                    ? '${_movie.countries.map((c) => c.title).join(', ')} • ${PersianText.digits(_movie.year)}'
                                     : '${_movie.year}',
                                 style: GoogleFonts.vazirmatn(
                                   fontSize: 16,
@@ -238,7 +239,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                                     ),
                                     const SizedBox(width: 8),
                                     Text(
-                                      _movie.imdb.toStringAsFixed(1),
+                                      PersianText.digits(_movie.imdb.toStringAsFixed(1)),
                                       style: GoogleFonts.vazirmatn(
                                         fontSize: 20,
                                         fontWeight: FontWeight.bold,
@@ -329,7 +330,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    _movie.description,
+                    PersianText.digits(_movie.description),
                     style: GoogleFonts.vazirmatn(
                       fontSize: 16,
                       height: 1.8,
