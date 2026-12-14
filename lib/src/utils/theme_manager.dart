@@ -100,9 +100,15 @@ class ThemeManager with ChangeNotifier {
         backgroundColor: isDark ? const Color(0xFF111827) : Colors.white,
         indicatorColor: scheme.primaryContainer,
         selectedIconTheme: IconThemeData(color: scheme.onPrimaryContainer),
-        selectedLabelTextStyle: TextStyle(
+        selectedLabelTextStyle: GoogleFonts.vazirmatn(
+          fontSize: 14.5,
           color: scheme.primary,
           fontWeight: FontWeight.w700,
+        ),
+        unselectedLabelTextStyle: GoogleFonts.vazirmatn(
+          fontSize: 14.5,
+          color: scheme.onSurfaceVariant,
+          fontWeight: FontWeight.w600,
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
