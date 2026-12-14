@@ -311,19 +311,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                       ),
                     )
                   : LayoutBuilder(
-                      builder: (context, constraints) {
-                        // Calculate cross axis count based on available width
-                        final cardWidth = 200.0; // Increased card width
-                        final spacing = 20.0;
-                        final crossAxisCount =
-                            ((constraints.maxWidth + spacing) /
-                                    (cardWidth + spacing))
-                                .floor()
-                                .toInt();
-
-                        // Ensure at least 1 column and max 5 columns
-                        final count = crossAxisCount.clamp(1, 5);
-
+                      builder: (context, _) {
                         return GridView.builder(
                           gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                             maxCrossAxisExtent: 220,
