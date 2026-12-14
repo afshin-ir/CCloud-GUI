@@ -43,12 +43,7 @@ class SearchProvider with ChangeNotifier {
     try {
       final result = await _searchRepository.search(query);
 
-      // Filter out search results with Farsi/Arabic titles
-      final filteredPosters = result.posters
-          .where((poster) => !containsFarsiOrArabic(poster.title))
-          .toList();
-
-      _searchResults = filteredPosters;
+      _searchResults = result.posters;
     } catch (e) {
       print('Error in SearchProvider.search: $e');
       _errorMessage = e.toString();
