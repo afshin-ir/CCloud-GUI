@@ -470,7 +470,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                                         ),
                                       ),
                                       subtitle: Text(
-                                        PersianText.digits(episode.duration ?? ''),
+                                        PersianText.duration(episode.duration),
                                         style: GoogleFonts.vazirmatn(
                                           fontSize: 14,
                                           color: Theme.of(
