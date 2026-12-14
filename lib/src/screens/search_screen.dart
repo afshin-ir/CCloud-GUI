@@ -103,6 +103,7 @@ class _SearchScreenState extends State<SearchScreen> {
                             ),
                             onPressed: () {
                               _searchController.clear();
+                              setState(() => _searchTextDirection = TextDirection.rtl);
                               searchProvider.clearSearch();
                             },
                           )
