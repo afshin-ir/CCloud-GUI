@@ -2,7 +2,7 @@
 Name=سینِمای شخصی
 Comment=تماشا و دریافت فیلم و سریال
 Exec=ccloud_gui
-Icon=ccloud_gui
+Icon=ccloud
 Terminal=false
 Type=Application
 Categories=AudioVideo;Video;
