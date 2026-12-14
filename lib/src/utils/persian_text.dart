@@ -13,10 +13,10 @@ class PersianText {
   static String duration(Object? value) {
     final normalized = (value?.toString() ?? '')
         .replaceAll(
-          RegExp(r'\\bmin(?:ute)?s?\\b', caseSensitive: false),
+          RegExp(r'\bmin(?:ute)?s?\b', caseSensitive: false),
           'دقیقه',
         )
-        .replaceAll(RegExp(r'\\s+'), ' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
         .trim();
     return digits(normalized);
   }
