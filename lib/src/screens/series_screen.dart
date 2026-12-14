@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../widgets/media_card.dart';
-import '../widgets/genre_selector.dart';
 import '../screens/single_series_screen.dart';
 import '../providers/series_provider.dart';
 import '../providers/genre_provider.dart';
@@ -23,6 +22,10 @@ class _SeriesScreenState extends State<SeriesScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      final genreProvider = Provider.of<GenreProvider>(context, listen: false);
+      if (genreProvider.genres.isEmpty && !genreProvider.isLoading) {
+        genreProvider.loadGenres();
+      }
       final seriesProvider = Provider.of<SeriesProvider>(
         context,
         listen: false,
@@ -77,35 +80,37 @@ class _SeriesScreenState extends State<SeriesScreen> {
               runSpacing: 10,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                // Genre filter button
+                // Genre dropdown
                 Consumer<GenreProvider>(
                   builder: (context, genreProvider, child) {
-                    return ElevatedButton(
-                      onPressed: () {
-                        showModalBottomSheet(
-                          context: context,
-                          isScrollControlled: true,
-                          useSafeArea: true,
-                          showDragHandle: true,
-                          builder: (sheetContext) => GenreSelector(
-                            onSelected: (id) => context.read<SeriesProvider>().selectGenre(id),
+                    return SizedBox(
+                      width: 220,
+                      child: DropdownButtonFormField<int>(
+                        value: genreProvider.selectedGenreId,
+                        isExpanded: true,
+                        decoration: const InputDecoration(
+                          labelText: 'ژانر',
+                          prefixIcon: Icon(Icons.movie_filter_outlined),
+                          contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                        ),
+                        borderRadius: BorderRadius.circular(14),
+                        items: [
+                          const DropdownMenuItem<int>(
+                            value: 0,
+                            child: Text('همهٔ ژانرها'),
                           ),
-                          shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(20),
+                          ...genreProvider.genres.map(
+                            (genre) => DropdownMenuItem<int>(
+                              value: genre.id,
+                              child: Text(genre.title, overflow: TextOverflow.ellipsis),
                             ),
                           ),
-                        );
-                      },
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            genreProvider.selectedGenre?.title ?? 'ژانرها',
-                            style: GoogleFonts.vazirmatn(),
-                          ),
-                          const Icon(Icons.arrow_drop_down),
                         ],
+                        onChanged: (id) {
+                          if (id == null) return;
+                          genreProvider.selectGenre(id);
+                          context.read<SeriesProvider>().selectGenre(id);
+                        },
                       ),
                     );
                   },
