@@ -121,7 +121,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            'خطا: ${searchProvider.errorMessage}',
+                            'جست‌وجو انجام نشد. لطفاً اتصال اینترنت را بررسی کنید.',
                             style: GoogleFonts.vazirmatn(
                               fontSize: 16,
                               color: Theme.of(context).colorScheme.error,
