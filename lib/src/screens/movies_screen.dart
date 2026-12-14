@@ -157,7 +157,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text('Error: ${movieProvider.errorMessage}'),
+                          Text('دریافت فهرست فیلم‌ها ناموفق بود. اتصال اینترنت را بررسی کنید.'),
                           const SizedBox(height: 20),
                           ElevatedButton(
                             onPressed: movieProvider.refreshMovies,
