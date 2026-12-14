@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/media_item.dart';
 import '../repositories/series_repository.dart';
-import '../utils/storage_utils.dart';
 
 class SeriesProvider with ChangeNotifier {
   final SeriesRepository _seriesRepository = SeriesRepository();
