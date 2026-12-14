@@ -31,6 +31,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
 
   Future<void> _checkFavoriteStatus() async {
     final isFav = await StorageUtils.isFavorite(_movie.id, _movie.type);
+    if (!mounted) return;
     setState(() {
       _isFavorite = isFav;
     });
@@ -46,6 +47,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
     } else {
       await StorageUtils.addToFavorites(_movie);
     }
+    if (!mounted) return;
     setState(() {
       _isFavorite = !_isFavorite;
     });
@@ -101,7 +103,15 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                 fit: StackFit.expand,
                 children: [
                   // Background cover image with parallax effect
-                  Image.network(_movie.cover, fit: BoxFit.cover),
+                  Image.network(
+                    _movie.cover,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      color: Colors.black26,
+                      alignment: Alignment.center,
+                      child: const Icon(Icons.movie_outlined, color: Colors.white54, size: 48),
+                    ),
+                  ),
                   // Gradient overlay for better text readability
                   Container(
                     decoration: BoxDecoration(
@@ -148,6 +158,13 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                                 width: 150,
                                 height: 220,
                                 fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) => Container(
+                                  width: 150,
+                                  height: 220,
+                                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                                  alignment: Alignment.center,
+                                  child: const Icon(Icons.movie_outlined, size: 40),
+                                ),
                               ),
                             ),
                           ),
