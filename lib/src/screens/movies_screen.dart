@@ -118,7 +118,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
                       items: const [
                         DropdownMenuItem(
                           value: FilterType.defaultFilter,
-                          child: Text('پیشفرض'),
+                          child: Text('پیش‌فرض'),
                         ),
                         DropdownMenuItem(
                           value: FilterType.byYear,
@@ -126,7 +126,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
                         ),
                         DropdownMenuItem(
                           value: FilterType.byImdb,
-                          child: Text('بر اساس IMDB'),
+                          child: Text('بر پایهٔ امتیاز IMDb'),
                         ),
                       ],
                       onChanged: (value) {
