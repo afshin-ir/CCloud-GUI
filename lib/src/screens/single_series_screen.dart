@@ -227,7 +227,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                                   Text(
                                     _series.countries.isNotEmpty
                                         ? '${_series.countries.map((c) => c.title).join(', ')} • ${PersianText.digits(_series.year)}'
-                                        : '${_series.year}',
+                                        : '${PersianText.digits(_series.year)}',
                                     style: GoogleFonts.vazirmatn(
                                       fontSize: 16,
                                       color: Colors.white70,
