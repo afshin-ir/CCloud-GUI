@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../providers/genre_provider.dart';
-import '../providers/movie_provider.dart';
 
 class GenreSelector extends StatefulWidget {
-  const GenreSelector({super.key});
+  final ValueChanged<int> onSelected;
+
+  const GenreSelector({super.key, required this.onSelected});
 
   @override
   State<GenreSelector> createState() => _GenreSelectorState();
@@ -16,188 +16,142 @@ class _GenreSelectorState extends State<GenreSelector> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final genreProvider = Provider.of<GenreProvider>(context, listen: false);
-      if (genreProvider.genres.isEmpty) {
-        genreProvider.loadGenres();
+      final provider = context.read<GenreProvider>();
+      if (provider.genres.isEmpty && !provider.isLoading) {
+        provider.loadGenres();
       }
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<GenreProvider>(
-      builder: (context, genreProvider, child) {
-        return Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Header
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    final theme = Theme.of(context);
+    return SafeArea(
+      child: SizedBox(
+        height: MediaQuery.of(context).size.height * 0.68,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+          child: Consumer<GenreProvider>(
+            builder: (context, provider, child) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'انتخاب ژانر',
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: 'بستن',
+                        onPressed: () => Navigator.pop(context),
+                        icon: const Icon(Icons.close),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
                   Text(
-                    'ژانرها',
-                    style: GoogleFonts.vazirmatn(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Theme.of(context).textTheme.bodyMedium?.color,
+                    'ژانر موردنظرتان را برای محدودکردن فهرست انتخاب کنید.',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
-                  IconButton(
-                    icon: Icon(
-                      Icons.close,
-                      color: Theme.of(context).iconTheme.color,
-                    ),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              // All Genres option
-              GestureDetector(
-                onTap: () {
-                  genreProvider.selectGenre(0);
-                  final movieProvider = Provider.of<MovieProvider>(
-                    context,
-                    listen: false,
-                  );
-                  movieProvider.selectGenre(0);
-                  Navigator.of(context).pop();
-                },
-                child: Container(
-                  padding: const EdgeInsets.all(12),
-                  margin: const EdgeInsets.only(bottom: 8),
-                  decoration: BoxDecoration(
-                    color: genreProvider.selectedGenreId == 0
-                        ? Theme.of(context).colorScheme.primary
-                        : Theme.of(context).cardColor,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(
-                      color: genreProvider.selectedGenreId == 0
-                          ? Theme.of(context).colorScheme.primary
-                          : Theme.of(context).dividerColor,
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        genreProvider.selectedGenreId == 0
-                            ? Icons.check_circle
-                            : Icons.circle_outlined,
-                        color: genreProvider.selectedGenreId == 0
-                            ? Colors.white
-                            : Theme.of(context).iconTheme.color,
-                      ),
-                      const SizedBox(width: 12),
-                      Text(
-                        'همه ژانرها',
-                        style: GoogleFonts.vazirmatn(
-                          color: genreProvider.selectedGenreId == 0
-                              ? Colors.white
-                              : Theme.of(context).textTheme.bodyMedium?.color,
-                          fontWeight: genreProvider.selectedGenreId == 0
-                              ? FontWeight.bold
-                              : FontWeight.normal,
+                  const SizedBox(height: 16),
+                  if (provider.isLoading && provider.genres.isEmpty)
+                    const Expanded(
+                      child: Center(child: CircularProgressIndicator()),
+                    )
+                  else if (provider.errorMessage.isNotEmpty &&
+                      provider.genres.isEmpty)
+                    Expanded(
+                      child: Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.cloud_off_outlined, size: 38),
+                            const SizedBox(height: 12),
+                            Text(
+                              'دریافت ژانرها ناموفق بود',
+                              style: theme.textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: 12),
+                            FilledButton.tonal(
+                              onPressed: provider.loadGenres,
+                              child: const Text('تلاش دوباره'),
+                            ),
+                          ],
                         ),
                       ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
-              // Loading or error state
-              if (genreProvider.isLoading)
-                const Center(child: CircularProgressIndicator())
-              else if (genreProvider.errorMessage.isNotEmpty)
-                Center(
-                  child: Column(
-                    children: [
-                      Text(
-                        'Error: ${genreProvider.errorMessage}',
-                        style: GoogleFonts.vazirmatn(
-                          color: Theme.of(context).textTheme.bodyMedium?.color,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      ElevatedButton(
-                        onPressed: genreProvider.loadGenres,
-                        child: const Text('تلاش مجدد'),
-                      ),
-                    ],
-                  ),
-                )
-              else
-                // Genres grid
-                Expanded(
-                  child: GridView.builder(
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          crossAxisSpacing: 12,
-                          mainAxisSpacing: 12,
-                          childAspectRatio: 3,
-                        ),
-                    itemCount: genreProvider.genres.length,
-                    itemBuilder: (context, index) {
-                      final genre = genreProvider.genres[index];
-                      final isSelected =
-                          genre.id == genreProvider.selectedGenreId;
-
-                      return GestureDetector(
-                        onTap: () {
-                          genreProvider.selectGenre(genre.id);
-                          final movieProvider = Provider.of<MovieProvider>(
-                            context,
-                            listen: false,
+                    )
+                  else
+                    Expanded(
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          final columns = constraints.maxWidth >= 620
+                              ? 4
+                              : constraints.maxWidth >= 420
+                                  ? 3
+                                  : 2;
+                          return GridView.builder(
+                            itemCount: provider.genres.length + 1,
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: columns,
+                              crossAxisSpacing: 10,
+                              mainAxisSpacing: 10,
+                              childAspectRatio: 2.8,
+                            ),
+                            itemBuilder: (context, index) {
+                              final isAll = index == 0;
+                              final id = isAll ? 0 : provider.genres[index - 1].id;
+                              final title = isAll
+                                  ? 'همهٔ ژانرها'
+                                  : provider.genres[index - 1].title;
+                              final selected = provider.selectedGenreId == id;
+                              return OutlinedButton(
+                                onPressed: () {
+                                  provider.selectGenre(id);
+                                  widget.onSelected(id);
+                                  Navigator.pop(context);
+                                },
+                                style: OutlinedButton.styleFrom(
+                                  backgroundColor: selected
+                                      ? theme.colorScheme.primaryContainer
+                                      : theme.colorScheme.surface,
+                                  foregroundColor: selected
+                                      ? theme.colorScheme.onPrimaryContainer
+                                      : theme.colorScheme.onSurface,
+                                  side: BorderSide(
+                                    color: selected
+                                        ? theme.colorScheme.primary
+                                        : theme.colorScheme.outlineVariant,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                ),
+                                child: Text(
+                                  title,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  textAlign: TextAlign.center,
+                                ),
+                              );
+                            },
                           );
-                          movieProvider.selectGenre(genre.id);
-                          Navigator.of(context).pop();
                         },
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: isSelected
-                                ? Theme.of(context).colorScheme.primary
-                                : Theme.of(context).cardColor,
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(
-                              color: isSelected
-                                  ? Theme.of(context).colorScheme.primary
-                                  : Theme.of(context).dividerColor,
-                            ),
-                          ),
-                          child: Center(
-                            child: Text(
-                              genre.title,
-                              style: GoogleFonts.vazirmatn(
-                                color: isSelected
-                                    ? Colors.white
-                                    : Theme.of(
-                                        context,
-                                      ).textTheme.bodyMedium?.color,
-                                fontWeight: isSelected
-                                    ? FontWeight.bold
-                                    : FontWeight.normal,
-                                fontSize: 14,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              const SizedBox(height: 16),
-            ],
+                      ),
+                    ),
+                ],
+              );
+            },
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }

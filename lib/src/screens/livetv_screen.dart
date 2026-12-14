@@ -128,7 +128,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'خطا: ${tvProvider.countriesErrorMessage}',
+                          'دریافت فهرست کشورها با مشکل روبه‌رو شد.',
                           style: GoogleFonts.vazirmatn(
                             fontSize: 16,
                             color: Theme.of(context).colorScheme.error,
@@ -373,7 +373,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'خطا: ${tvProvider.channelsErrorMessage}',
+                          'دریافت فهرست شبکه‌ها با مشکل روبه‌رو شد.',
                           style: GoogleFonts.vazirmatn(
                             fontSize: 16,
                             color: Theme.of(context).colorScheme.error,
@@ -731,7 +731,7 @@ class _ChannelCard extends StatelessWidget {
                     if (channel.hasIptv)
                       Chip(
                         label: Text(
-                          'IPTV',
+                          'تلویزیون اینترنتی',
                           style: GoogleFonts.vazirmatn(fontSize: 12),
                         ),
                         backgroundColor: Theme.of(
@@ -741,7 +741,7 @@ class _ChannelCard extends StatelessWidget {
                     if (channel.hasYoutube)
                       Chip(
                         label: Text(
-                          'YouTube',
+                          'یوتیوب',
                           style: GoogleFonts.vazirmatn(fontSize: 12),
                         ),
                         backgroundColor: Theme.of(
@@ -780,7 +780,7 @@ class _ChannelCard extends StatelessWidget {
             children: [
               ListTile(
                 leading: const Icon(Icons.live_tv),
-                title: Text('پخش با IPTV', style: GoogleFonts.vazirmatn()),
+                title: Text('پخش تلویزیون اینترنتی', style: GoogleFonts.vazirmatn()),
                 enabled: channel.hasIptv,
                 onTap: channel.hasIptv
                     ? () {
@@ -791,7 +791,7 @@ class _ChannelCard extends StatelessWidget {
               ),
               ListTile(
                 leading: const Icon(Icons.play_circle_fill),
-                title: Text('پخش با YouTube', style: GoogleFonts.vazirmatn()),
+                title: Text('پخش با یوتیوب', style: GoogleFonts.vazirmatn()),
                 enabled: channel.hasYoutube,
                 onTap: channel.hasYoutube
                     ? () {

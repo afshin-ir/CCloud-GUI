@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/media_item.dart';
 import '../repositories/movie_repository.dart';
-import '../utils/storage_utils.dart';
 
 class MovieProvider with ChangeNotifier {
   final MovieRepository _movieRepository = MovieRepository();
@@ -47,26 +46,14 @@ class MovieProvider with ChangeNotifier {
         filterType: _selectedFilter,
       );
 
-      final filteredMovies = newMovies
-          .where((movie) => !containsFarsiOrArabic(movie.title))
-          .toList();
-
-      if (filteredMovies.isEmpty && newMovies.isNotEmpty) {
-        _currentPage++;
-        _isLoading = false;
-        notifyListeners();
-        await loadMovies();
-        return;
-      }
-
       if (newMovies.isEmpty) {
         _hasMore = false;
       } else {
-        _movies.addAll(filteredMovies);
+        _movies.addAll(newMovies);
         _currentPage++;
       }
     } catch (e) {
-      _errorMessage = e.toString();
+      _errorMessage = 'دریافت فهرست فیلم‌ها ناموفق بود. لطفاً اتصال اینترنت را بررسی کنید.';
     } finally {
       _isLoading = false;
       notifyListeners();

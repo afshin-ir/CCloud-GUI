@@ -262,7 +262,7 @@ jobs:
           
           # Copy icon to AppDir root with correct name
           echo "Copying icon..."
-          cp linux/assets/256x256.png ccloud_gui.AppDir/ccloud_gui.png
+          cp linux/assets/256x256.png ccloud_gui.AppDir/ccloud.png
           
           # Make sure the executable is properly linked
           chmod +x ccloud_gui.AppDir/usr/bin/ccloud_gui

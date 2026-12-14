@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../widgets/media_card.dart';
-import '../widgets/genre_selector.dart';
+import '../widgets/modern_filter_dropdown.dart';
 import '../screens/single_series_screen.dart';
 import '../providers/series_provider.dart';
 import '../providers/genre_provider.dart';
@@ -23,6 +23,10 @@ class _SeriesScreenState extends State<SeriesScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      final genreProvider = Provider.of<GenreProvider>(context, listen: false);
+      if (genreProvider.genres.isEmpty && !genreProvider.isLoading) {
+        genreProvider.loadGenres();
+      }
       final seriesProvider = Provider.of<SeriesProvider>(
         context,
         listen: false,
@@ -72,33 +76,21 @@ class _SeriesScreenState extends State<SeriesScreen> {
             ),
             const SizedBox(height: 24),
             // Filter and sort options
-            Row(
+            Wrap(
+              spacing: 12,
+              runSpacing: 10,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                // Genre filter button
+                // Genre dropdown
                 Consumer<GenreProvider>(
                   builder: (context, genreProvider, child) {
-                    return ElevatedButton(
-                      onPressed: () {
-                        showModalBottomSheet(
-                          context: context,
-                          builder: (context) => const GenreSelector(),
-                          shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(20),
-                            ),
-                          ),
-                        );
+                    return ModernGenreDropdown(
+                      selectedGenreId: genreProvider.selectedGenreId,
+                      genres: genreProvider.genres,
+                      onSelected: (id) {
+                        genreProvider.selectGenre(id);
+                        context.read<SeriesProvider>().selectGenre(id);
                       },
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            genreProvider.selectedGenre?.title ?? 'ژانرها',
-                            style: GoogleFonts.vazirmatn(),
-                          ),
-                          const Icon(Icons.arrow_drop_down),
-                        ],
-                      ),
                     );
                   },
                 ),
@@ -106,27 +98,9 @@ class _SeriesScreenState extends State<SeriesScreen> {
                 // Sort filter dropdown
                 Consumer<SeriesProvider>(
                   builder: (context, seriesProvider, child) {
-                    return DropdownButton<FilterType>(
-                      value: seriesProvider.selectedFilter,
-                      items: const [
-                        DropdownMenuItem(
-                          value: FilterType.defaultFilter,
-                          child: Text('پیشفرض'),
-                        ),
-                        DropdownMenuItem(
-                          value: FilterType.byYear,
-                          child: Text('بر اساس سال'),
-                        ),
-                        DropdownMenuItem(
-                          value: FilterType.byImdb,
-                          child: Text('بر اساس IMDB'),
-                        ),
-                      ],
-                      onChanged: (value) {
-                        if (value != null) {
-                          seriesProvider.selectFilter(value);
-                        }
-                      },
+                    return ModernSortDropdown(
+                      selectedFilter: seriesProvider.selectedFilter,
+                      onSelected: seriesProvider.selectFilter,
                     );
                   },
                 ),
@@ -159,7 +133,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text('Error: ${seriesProvider.errorMessage}'),
+                          Text('دریافت فهرست سریال‌ها ناموفق بود. اتصال اینترنت را بررسی کنید.'),
                           const SizedBox(height: 20),
                           ElevatedButton(
                             onPressed: seriesProvider.refreshSeries,
@@ -170,28 +144,39 @@ class _SeriesScreenState extends State<SeriesScreen> {
                     );
                   }
 
+                  if (seriesProvider.series.isEmpty && !seriesProvider.hasMore) {
+                    return Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.live_tv_outlined,
+                            size: 48,
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          ),
+                          const SizedBox(height: 12),
+                          const Text('سریالی برای نمایش پیدا نشد.'),
+                          const SizedBox(height: 12),
+                          OutlinedButton.icon(
+                            onPressed: seriesProvider.refreshSeries,
+                            icon: const Icon(Icons.refresh),
+                            label: const Text('بارگذاری دوباره'),
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+
                   return LayoutBuilder(
-                    builder: (context, constraints) {
-                      // Calculate cross axis count based on available width
-                      final cardWidth = 200.0; // Increased card width
-                      final spacing = 20.0;
-                      final crossAxisCount =
-                          ((constraints.maxWidth + spacing) /
-                                  (cardWidth + spacing))
-                              .floor()
-                              .toInt();
-
-                      // Ensure at least 1 column and max 5 columns
-                      final count = crossAxisCount.clamp(1, 5);
-
-                      return GridView.builder(
+      builder: (context, _) {
+        return GridView.builder(
                         controller: _scrollController,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: count, // Use dynamic count instead of fixed 5
-                          childAspectRatio: 0.68, // Adjusted for the new card dimensions
-                          crossAxisSpacing: 20,
-                          mainAxisSpacing: 20,
-                        ),
+                        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+          maxCrossAxisExtent: 220,
+          childAspectRatio: 0.68,
+          crossAxisSpacing: 16,
+          mainAxisSpacing: 16,
+        ),
                         itemCount:
                             seriesProvider.series.length +
                             (seriesProvider.hasMore ? 1 : 0),

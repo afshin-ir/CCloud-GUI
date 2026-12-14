@@ -36,7 +36,7 @@ class TvProvider with ChangeNotifier {
     try {
       _countriesMetadata = await _repository.getCountriesMetadata();
     } catch (e) {
-      _countriesErrorMessage = e.toString();
+      _countriesErrorMessage = 'دریافت اطلاعات تلویزیون زنده ناموفق بود. لطفاً اتصال اینترنت را بررسی کنید.';
       _countriesMetadata = {};
     } finally {
       _isLoadingCountries = false;
@@ -56,7 +56,7 @@ class TvProvider with ChangeNotifier {
     try {
       _channels = await _repository.getChannelsByCountry(countryCode);
     } catch (e) {
-      _channelsErrorMessage = e.toString();
+      _channelsErrorMessage = 'دریافت اطلاعات تلویزیون زنده ناموفق بود. لطفاً اتصال اینترنت را بررسی کنید.';
       _channels = [];
     } finally {
       _isLoadingChannels = false;

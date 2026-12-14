@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
 import '../models/media_item.dart';
 import '../utils/storage_utils.dart';
+import '../utils/persian_text.dart';
 import '../platform/vlc_launcher.dart';
 
 class SingleMovieScreen extends StatefulWidget {
@@ -31,6 +32,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
 
   Future<void> _checkFavoriteStatus() async {
     final isFav = await StorageUtils.isFavorite(_movie.id, _movie.type);
+    if (!mounted) return;
     setState(() {
       _isFavorite = isFav;
     });
@@ -46,6 +48,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
     } else {
       await StorageUtils.addToFavorites(_movie);
     }
+    if (!mounted) return;
     setState(() {
       _isFavorite = !_isFavorite;
     });
@@ -101,7 +104,15 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                 fit: StackFit.expand,
                 children: [
                   // Background cover image with parallax effect
-                  Image.network(_movie.cover, fit: BoxFit.cover),
+                  Image.network(
+                    _movie.cover,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      color: Colors.black26,
+                      alignment: Alignment.center,
+                      child: const Icon(Icons.movie_outlined, color: Colors.white54, size: 48),
+                    ),
+                  ),
                   // Gradient overlay for better text readability
                   Container(
                     decoration: BoxDecoration(
@@ -148,6 +159,13 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                                 width: 150,
                                 height: 220,
                                 fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) => Container(
+                                  width: 150,
+                                  height: 220,
+                                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                                  alignment: Alignment.center,
+                                  child: const Icon(Icons.movie_outlined, size: 40),
+                                ),
                               ),
                             ),
                           ),
@@ -161,7 +179,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                             children: [
                               // Movie title with better styling
                               Text(
-                                _movie.title,
+                                PersianText.digits(_movie.title),
                                 style: GoogleFonts.vazirmatn(
                                   fontSize: 24,
                                   fontWeight: FontWeight.bold,
@@ -179,8 +197,8 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                               // Country and year with enhanced styling
                               Text(
                                 _movie.countries.isNotEmpty
-                                    ? '${_movie.countries.map((c) => c.title).join(', ')} • ${_movie.year}'
-                                    : '${_movie.year}',
+                                    ? '${_movie.countries.map((c) => c.title).join(', ')} • ${PersianText.digits(_movie.year)}'
+                                    : '${PersianText.digits(_movie.year)}',
                                 style: GoogleFonts.vazirmatn(
                                   fontSize: 16,
                                   color: Colors.white70,
@@ -221,7 +239,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                                     ),
                                     const SizedBox(width: 8),
                                     Text(
-                                      _movie.imdb.toStringAsFixed(1),
+                                      PersianText.digits(_movie.imdb.toStringAsFixed(1)),
                                       style: GoogleFonts.vazirmatn(
                                         fontSize: 20,
                                         fontWeight: FontWeight.bold,
@@ -312,7 +330,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    _movie.description,
+                    PersianText.digits(_movie.description),
                     style: GoogleFonts.vazirmatn(
                       fontSize: 16,
                       height: 1.8,

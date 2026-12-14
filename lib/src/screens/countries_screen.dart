@@ -115,7 +115,7 @@ class _CountriesScreenState extends State<CountriesScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'خطا: ${countriesProvider.errorMessage}',
+                          'دریافت فهرست کشورها با مشکل روبه‌رو شد.',
                           style: GoogleFonts.vazirmatn(
                             fontSize: 16,
                             color: Theme.of(context).colorScheme.error,
@@ -293,7 +293,7 @@ class _CountriesScreenState extends State<CountriesScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'خطا: ${mediaProvider.errorMessage}',
+                          'دریافت فیلم‌ها و سریال‌های این کشور با مشکل روبه‌رو شد.',
                           style: GoogleFonts.vazirmatn(
                             fontSize: 16,
                             color: Theme.of(context).colorScheme.error,
@@ -373,7 +373,7 @@ class _CountriesScreenState extends State<CountriesScreen> {
             ),
             DropdownMenuItem(
               value: FilterType.byImdb,
-              child: Text('مرتب سازی: IMDB'),
+              child: Text('مرتب‌سازی بر پایهٔ امتیاز IMDb'),
             ),
           ],
           onChanged: (FilterType? newValue) {

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../widgets/media_card.dart';
-import '../widgets/genre_selector.dart';
+import '../widgets/modern_filter_dropdown.dart';
 import '../screens/single_movie_screen.dart';
 import '../providers/movie_provider.dart';
 import '../providers/genre_provider.dart';
@@ -23,6 +23,10 @@ class _MoviesScreenState extends State<MoviesScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      final genreProvider = Provider.of<GenreProvider>(context, listen: false);
+      if (genreProvider.genres.isEmpty && !genreProvider.isLoading) {
+        genreProvider.loadGenres();
+      }
       final movieProvider = Provider.of<MovieProvider>(context, listen: false);
       if (movieProvider.movies.isEmpty) {
         movieProvider.loadMovies();
@@ -66,33 +70,21 @@ class _MoviesScreenState extends State<MoviesScreen> {
             ),
             const SizedBox(height: 24),
             // Filter and sort options
-            Row(
+            Wrap(
+              spacing: 12,
+              runSpacing: 10,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                // Genre filter button
+                // Genre dropdown
                 Consumer<GenreProvider>(
                   builder: (context, genreProvider, child) {
-                    return ElevatedButton(
-                      onPressed: () {
-                        showModalBottomSheet(
-                          context: context,
-                          builder: (context) => const GenreSelector(),
-                          shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(20),
-                            ),
-                          ),
-                        );
+                    return ModernGenreDropdown(
+                      selectedGenreId: genreProvider.selectedGenreId,
+                      genres: genreProvider.genres,
+                      onSelected: (id) {
+                        genreProvider.selectGenre(id);
+                        context.read<MovieProvider>().selectGenre(id);
                       },
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            genreProvider.selectedGenre?.title ?? 'ژانرها',
-                            style: GoogleFonts.vazirmatn(),
-                          ),
-                          const Icon(Icons.arrow_drop_down),
-                        ],
-                      ),
                     );
                   },
                 ),
@@ -100,27 +92,9 @@ class _MoviesScreenState extends State<MoviesScreen> {
                 // Sort filter dropdown
                 Consumer<MovieProvider>(
                   builder: (context, movieProvider, child) {
-                    return DropdownButton<FilterType>(
-                      value: movieProvider.selectedFilter,
-                      items: const [
-                        DropdownMenuItem(
-                          value: FilterType.defaultFilter,
-                          child: Text('پیشفرض'),
-                        ),
-                        DropdownMenuItem(
-                          value: FilterType.byYear,
-                          child: Text('بر اساس سال'),
-                        ),
-                        DropdownMenuItem(
-                          value: FilterType.byImdb,
-                          child: Text('بر اساس IMDB'),
-                        ),
-                      ],
-                      onChanged: (value) {
-                        if (value != null) {
-                          movieProvider.selectFilter(value);
-                        }
-                      },
+                    return ModernSortDropdown(
+                      selectedFilter: movieProvider.selectedFilter,
+                      onSelected: movieProvider.selectFilter,
                     );
                   },
                 ),
@@ -152,7 +126,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text('Error: ${movieProvider.errorMessage}'),
+                          Text('دریافت فهرست فیلم‌ها ناموفق بود. اتصال اینترنت را بررسی کنید.'),
                           const SizedBox(height: 20),
                           ElevatedButton(
                             onPressed: movieProvider.refreshMovies,
@@ -168,26 +142,15 @@ class _MoviesScreenState extends State<MoviesScreen> {
                   }
 
                   return LayoutBuilder(
-                    builder: (context, constraints) {
-                      // Calculate cross axis count based on available width
-                      final cardWidth = 200.0; // Increased card width
-                      final spacing = 20.0;
-                      final crossAxisCount =
-                          ((constraints.maxWidth + spacing) /
-                                  (cardWidth + spacing))
-                              .floor()
-                              .toInt();
-
-                      final count = crossAxisCount.clamp(1, 5);
-
-                      return GridView.builder(
+      builder: (context, _) {
+        return GridView.builder(
                         controller: _scrollController,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: count,
-                          childAspectRatio: 0.68,
-                          crossAxisSpacing: 20,
-                          mainAxisSpacing: 20,
-                        ),
+                        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+          maxCrossAxisExtent: 220,
+          childAspectRatio: 0.68,
+          crossAxisSpacing: 16,
+          mainAxisSpacing: 16,
+        ),
                         itemCount:
                             movieProvider.movies.length +
                             (movieProvider.hasMore ? 1 : 0),

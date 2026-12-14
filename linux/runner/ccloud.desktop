@@ -1,8 +1,8 @@
 [Desktop Entry]
-Name=CCloud
-Comment=Free movie and series streaming and download application for Iranian Persian content
+Name=سینِمای شخصی
+Comment=تماشا و دریافت فیلم و سریال
 Exec=ccloud_gui
-Icon=ccloud_gui
+Icon=ccloud
 Terminal=false
 Type=Application
-Categories=Utility;
+Categories=AudioVideo;Video;

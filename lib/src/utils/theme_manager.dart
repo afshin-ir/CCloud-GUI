@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 enum AppTheme { system, light, dark }
 
@@ -14,92 +14,118 @@ class ThemeManager with ChangeNotifier {
     _loadTheme();
   }
 
-  void _loadTheme() async {
+  Future<void> _loadTheme() async {
     final prefs = await SharedPreferences.getInstance();
-    final themeValue = prefs.getString(_themeKey) ?? '';
-
-    if (themeValue.isNotEmpty) {
-      _currentTheme = _parseTheme(themeValue);
-    } else {
-      _currentTheme = AppTheme.system;
-    }
-
+    final value = prefs.getString(_themeKey);
+    _currentTheme = switch (value) {
+      'light' => AppTheme.light,
+      'dark' => AppTheme.dark,
+      _ => AppTheme.system,
+    };
     notifyListeners();
-  }
-
-  AppTheme _parseTheme(String theme) {
-    switch (theme) {
-      case 'light':
-        return AppTheme.light;
-      case 'dark':
-        return AppTheme.dark;
-      default:
-        return AppTheme.system;
-    }
   }
 
   Future<void> setTheme(AppTheme theme) async {
+    if (_currentTheme == theme) return;
     _currentTheme = theme;
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_themeKey, theme.toString().split('.').last);
+    await prefs.setString(_themeKey, theme.name);
     notifyListeners();
   }
 
-  ThemeMode get themeMode {
-    switch (_currentTheme) {
-      case AppTheme.light:
-        return ThemeMode.light;
-      case AppTheme.dark:
-        return ThemeMode.dark;
-      case AppTheme.system:
-      default:
-        return ThemeMode.system;
-    }
-  }
+  ThemeMode get themeMode => switch (_currentTheme) {
+    AppTheme.light => ThemeMode.light,
+    AppTheme.dark => ThemeMode.dark,
+    AppTheme.system => ThemeMode.system,
+  };
 
-  ThemeData get lightTheme {
+  ThemeData _buildTheme(Brightness brightness) {
+    final isDark = brightness == Brightness.dark;
+    final scheme = ColorScheme.fromSeed(
+      seedColor: const Color(0xFF6878E8),
+      brightness: brightness,
+      surface: isDark ? const Color(0xFF151B28) : const Color(0xFFFFFFFF),
+    );
+
     return ThemeData(
       useMaterial3: true,
-      brightness: Brightness.light,
-      primaryColor: const Color(0xFF2196F3),
-      scaffoldBackgroundColor: const Color(0xFFF5F5F5),
-      appBarTheme: AppBarTheme(
-        backgroundColor: const Color(0xFF2196F3),
-        foregroundColor: Colors.white,
-        elevation: 0,
+      brightness: brightness,
+      colorScheme: scheme,
+      primaryColor: scheme.primary,
+      scaffoldBackgroundColor:
+          isDark ? const Color(0xFF0D121C) : const Color(0xFFF5F6FA),
+      canvasColor: isDark ? const Color(0xFF111827) : const Color(0xFFF5F6FA),
+      textTheme: GoogleFonts.vazirmatnTextTheme(
+        (isDark ? ThemeData.dark() : ThemeData.light()).textTheme,
       ),
-      colorScheme:
-          ColorScheme.fromSeed(
-            seedColor: const Color(0xFF2196F3),
-            brightness: Brightness.light,
-          ).copyWith(
-            surfaceVariant: Colors.grey[200],
-            onSurfaceVariant: Colors.grey[700],
-          ),
-      textTheme: GoogleFonts.vazirmatnTextTheme(ThemeData.light().textTheme),
+      appBarTheme: AppBarTheme(
+        elevation: 0,
+        centerTitle: false,
+        backgroundColor:
+            isDark ? const Color(0xFF0D121C) : const Color(0xFFF5F6FA),
+        foregroundColor: scheme.onSurface,
+        surfaceTintColor: Colors.transparent,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: isDark
+            ? const Color(0xFF1A2232)
+            : const Color(0xFFEAEDF4),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 18,
+          vertical: 15,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide.none,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide.none,
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: scheme.primary, width: 1.5),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      ),
+      dividerTheme: DividerThemeData(
+        color: scheme.outlineVariant.withOpacity(0.55),
+        thickness: 1,
+      ),
+      navigationRailTheme: NavigationRailThemeData(
+        backgroundColor: isDark ? const Color(0xFF111827) : Colors.white,
+        indicatorColor: scheme.primaryContainer,
+        selectedIconTheme: IconThemeData(color: scheme.onPrimaryContainer),
+        selectedLabelTextStyle: GoogleFonts.vazirmatn(
+          fontSize: 14.5,
+          color: scheme.primary,
+          fontWeight: FontWeight.w700,
+        ),
+        unselectedLabelTextStyle: GoogleFonts.vazirmatn(
+          fontSize: 14.5,
+          color: scheme.onSurfaceVariant,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: isDark ? const Color(0xFF111827) : Colors.white,
+        indicatorColor: scheme.primaryContainer,
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          return TextStyle(
+            fontSize: 11,
+            fontWeight: states.contains(WidgetState.selected)
+                ? FontWeight.w700
+                : FontWeight.w500,
+          );
+        }),
+      ),
     );
   }
 
-  ThemeData get darkTheme {
-    return ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.dark,
-      primaryColor: const Color(0xFF2196F3),
-      scaffoldBackgroundColor: const Color(0xFF121212),
-      appBarTheme: AppBarTheme(
-        backgroundColor: const Color(0xFF1E1E1E),
-        foregroundColor: Colors.white,
-        elevation: 0,
-      ),
-      colorScheme:
-          ColorScheme.fromSeed(
-            seedColor: const Color(0xFF2196F3),
-            brightness: Brightness.dark,
-          ).copyWith(
-            surfaceVariant: const Color(0xFF2E2E2E),
-            onSurfaceVariant: Colors.grey[300],
-          ),
-      textTheme: GoogleFonts.vazirmatnTextTheme(ThemeData.dark().textTheme),
-    );
-  }
+  ThemeData get lightTheme => _buildTheme(Brightness.light);
+  ThemeData get darkTheme => _buildTheme(Brightness.dark);
 }

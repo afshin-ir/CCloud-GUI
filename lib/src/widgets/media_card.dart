@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../models/media_item.dart';
 import '../utils/storage_utils.dart';
+import '../utils/persian_text.dart';
 
 class MediaCard extends StatefulWidget {
   final MediaItem mediaItem;
@@ -9,8 +9,8 @@ class MediaCard extends StatefulWidget {
   final bool showFavoriteButton;
 
   const MediaCard({
-    super.key, 
-    required this.mediaItem, 
+    super.key,
+    required this.mediaItem,
     required this.onTap,
     this.showFavoriteButton = true,
   });
@@ -19,363 +19,288 @@ class MediaCard extends StatefulWidget {
   State<MediaCard> createState() => _MediaCardState();
 }
 
-class _MediaCardState extends State<MediaCard>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _scaleAnimation;
+class _MediaCardState extends State<MediaCard> {
   bool _isHovered = false;
   bool _isFavorite = false;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      duration: const Duration(milliseconds: 200),
-      vsync: this,
-    );
-    _scaleAnimation = Tween<double>(begin: 1.0, end: 1.05).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
     _checkFavoriteStatus();
   }
 
-  Future<void> _checkFavoriteStatus() async {
-    final isFav = await StorageUtils.isFavorite(widget.mediaItem.id, widget.mediaItem.type);
-    if (mounted) {
-      setState(() {
-        _isFavorite = isFav;
-      });
+  @override
+  void didUpdateWidget(covariant MediaCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.mediaItem.id != widget.mediaItem.id ||
+        oldWidget.mediaItem.type != widget.mediaItem.type) {
+      _checkFavoriteStatus();
     }
   }
 
-  Future<void> _toggleFavorite() async {
-    if (_isFavorite) {
-      await StorageUtils.removeFromFavorites(widget.mediaItem.id, widget.mediaItem.type);
-    } else {
-      await StorageUtils.addToFavorites(widget.mediaItem);
-    }
+  Future<void> _checkFavoriteStatus() async {
+    final isFavorite = await StorageUtils.isFavorite(
+      widget.mediaItem.id,
+      widget.mediaItem.type,
+    );
+    if (!mounted) return;
     setState(() {
-      _isFavorite = !_isFavorite;
+      _isFavorite = isFavorite;
     });
-    
-    // Show snackbar
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
+  }
+
+  Future<void> _toggleFavorite() async {
+    final nextValue = !_isFavorite;
+    if (nextValue) {
+      await StorageUtils.addToFavorites(widget.mediaItem);
+    } else {
+      await StorageUtils.removeFromFavorites(
+        widget.mediaItem.id,
+        widget.mediaItem.type,
+      );
+    }
+    if (!mounted) return;
+    setState(() => _isFavorite = nextValue);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
         SnackBar(
           content: Text(
-            _isFavorite ? 'به علاقه‌مندی‌ها اضافه شد' : 'از علاقه‌مندی‌ها حذف شد',
+            nextValue
+                ? 'به علاقه‌مندی‌ها اضافه شد'
+                : 'از علاقه‌مندی‌ها حذف شد',
           ),
           duration: const Duration(seconds: 1),
         ),
       );
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-    
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final duration = PersianText.duration(widget.mediaItem.duration);
+
     return MouseRegion(
-      onEnter: (_) {
-        setState(() {
-          _isHovered = true;
-          _controller.forward();
-        });
-      },
-      onExit: (_) {
-        setState(() {
-          _isHovered = false;
-          _controller.reverse();
-        });
-      },
-      child: ScaleTransition(
-        scale: _scaleAnimation,
-        child: GestureDetector(
-          onTap: widget.onTap,
-          child: Container(
-            height: 320,
-            width: 220,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              boxShadow: [
-                BoxShadow(
-                  color: isDarkMode
-                      ? Colors.black.withOpacity(0.5)
-                      : Colors.black.withOpacity(0.2),
-                  blurRadius: 20,
-                  offset: const Offset(0, 10),
+      onEnter: (_) => setState(() => _isHovered = true),
+      onExit: (_) => setState(() => _isHovered = false),
+      child: AnimatedScale(
+        scale: _isHovered ? 1.025 : 1,
+        duration: const Duration(milliseconds: 160),
+        curve: Curves.easeOut,
+        child: Material(
+          color: theme.colorScheme.surface,
+          borderRadius: BorderRadius.circular(16),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: widget.onTap,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.network(
+                  widget.mediaItem.image,
+                  fit: BoxFit.cover,
+                  filterQuality: FilterQuality.medium,
+                  loadingBuilder: (context, child, progress) {
+                    if (progress == null) return child;
+                    return Container(
+                      color: isDark
+                          ? const Color(0xFF202A3A)
+                          : const Color(0xFFE7EAF1),
+                      alignment: Alignment.center,
+                      child: const SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    );
+                  },
+                  errorBuilder: (context, error, stackTrace) => Container(
+                    color: isDark
+                        ? const Color(0xFF202A3A)
+                        : const Color(0xFFE7EAF1),
+                    alignment: Alignment.center,
+                    child: Icon(
+                      Icons.movie_outlined,
+                      size: 44,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
                 ),
-              ],
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: Stack(
-                children: [
-                  // Full background image
-                  Container(
-                    decoration: BoxDecoration(
-                      image: DecorationImage(
-                        image: NetworkImage(widget.mediaItem.image),
-                        fit: BoxFit.cover,
-                      ),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      stops: const [0, 0.42, 1],
+                      colors: [
+                        Colors.black.withOpacity(0.25),
+                        Colors.transparent,
+                        Colors.black.withOpacity(0.92),
+                      ],
                     ),
                   ),
-                  // Enhanced gradient overlay
-                  Container(
+                ),
+                Positioned(
+                  top: 10,
+                  right: 10,
+                  child: DecoratedBox(
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Colors.black.withOpacity(0.3),
-                          Colors.black.withOpacity(0.8),
-                        ],
-                        stops: const [0.0, 0.7, 1.0],
-                      ),
+                      color: Colors.black.withOpacity(0.58),
+                      borderRadius: BorderRadius.circular(8),
                     ),
-                  ),
-                  // Content overlay
-                  Positioned.fill(
                     child: Padding(
-                      padding: const EdgeInsets.all(20.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.end,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 9,
+                        vertical: 5,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          // Title with better styling
+                          const Icon(Icons.star_rounded,
+                              color: Color(0xFFFFC857), size: 15),
+                          const SizedBox(width: 4),
                           Text(
-                            widget.mediaItem.title,
-                            style: GoogleFonts.vazirmatn(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
+                            PersianText.digits(widget.mediaItem.imdb.toStringAsFixed(1)),
+                            style: const TextStyle(
                               color: Colors.white,
-                              shadows: [
-                                Shadow(
-                                  offset: const Offset(1, 1),
-                                  blurRadius: 3,
-                                  color: Colors.black.withOpacity(0.5),
-                                ),
-                              ],
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
                             ),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          const SizedBox(height: 12),
-                          // Rating and Year with modern styling
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              // IMDB Rating with enhanced styling
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 6,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.amber,
-                                  borderRadius: BorderRadius.circular(20),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.amber.withOpacity(0.4),
-                                      blurRadius: 8,
-                                      offset: const Offset(0, 2),
-                                    ),
-                                  ],
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    const Icon(
-                                      Icons.star,
-                                      color: Colors.white,
-                                      size: 18,
-                                    ),
-                                    const SizedBox(width: 5),
-                                    Text(
-                                      widget.mediaItem.imdb.toStringAsFixed(1),
-                                      style: GoogleFonts.vazirmatn(
-                                        color: Colors.white,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              // Year with better styling
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 6,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: isDarkMode
-                                      ? Colors.white.withOpacity(0.2)
-                                      : Colors.black.withOpacity(0.1),
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
-                                child: Text(
-                                  widget.mediaItem.year.toString(),
-                                  style: GoogleFonts.vazirmatn(
-                                    fontSize: 14,
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 12),
-                          // Genres with horizontal scroll
-                          SizedBox(
-                            height: 30,
-                            child: ListView.builder(
-                              scrollDirection: Axis.horizontal,
-                              itemCount: widget.mediaItem.genres.length,
-                              itemBuilder: (context, index) {
-                                return Container(
-                                  margin: const EdgeInsets.only(right: 8),
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 6,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: isDarkMode
-                                        ? Colors.white.withOpacity(0.2)
-                                        : Colors.black.withOpacity(0.1),
-                                    borderRadius: BorderRadius.circular(20),
-                                  ),
-                                  child: Text(
-                                    widget.mediaItem.genres[index].title,
-                                    style: GoogleFonts.vazirmatn(
-                                      fontSize: 12,
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          // Additional info row - Fixed to prevent overflow
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              // Media type indicator
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 5,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Theme.of(context).primaryColor,
-                                  borderRadius: BorderRadius.circular(15),
-                                ),
-                                child: Text(
-                                  widget.mediaItem.type == 'movie'
-                                      ? 'فیلم'
-                                      : 'سریال',
-                                  style: GoogleFonts.vazirmatn(
-                                    fontSize: 12,
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              // Duration if available - Wrapped in Expanded to prevent overflow
-                              if (widget.mediaItem.duration != null &&
-                                  widget.mediaItem.duration!.isNotEmpty)
-                                Expanded(
-                                  child: Text(
-                                    widget.mediaItem.duration!,
-                                    style: GoogleFonts.vazirmatn(
-                                      fontSize: 12,
-                                      color: Colors.white70,
-                                    ),
-                                    overflow: TextOverflow.ellipsis,
-                                    textAlign: TextAlign.end,
-                                  ),
-                                ),
-                            ],
                           ),
                         ],
                       ),
                     ),
                   ),
-                  // Play icon overlay for better UX
+                ),
+                if (widget.showFavoriteButton)
                   Positioned(
-                    top: 15,
-                    right: 15,
-                    child: AnimatedOpacity(
-                      opacity: _isHovered ? 1.0 : 0.0,
-                      duration: const Duration(milliseconds: 200),
-                      child: Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).primaryColor,
-                          borderRadius: BorderRadius.circular(30),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Theme.of(context).primaryColor.withOpacity(0.5),
-                              blurRadius: 15,
-                              offset: const Offset(0, 5),
+                    top: 6,
+                    left: 6,
+                    child: IconButton(
+                      tooltip: _isFavorite
+                          ? 'حذف از علاقه‌مندی‌ها'
+                          : 'افزودن به علاقه‌مندی‌ها',
+                      onPressed: _toggleFavorite,
+                      style: IconButton.styleFrom(
+                        backgroundColor: Colors.black.withOpacity(0.52),
+                        foregroundColor: _isFavorite
+                            ? const Color(0xFFFF6B81)
+                            : Colors.white,
+                        minimumSize: const Size(38, 38),
+                        padding: const EdgeInsets.all(8),
+                      ),
+                      icon: Icon(
+                        _isFavorite ? Icons.favorite : Icons.favorite_border,
+                        size: 19,
+                      ),
+                    ),
+                  ),
+                Positioned(
+                  right: 12,
+                  left: 12,
+                  bottom: 13,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        PersianText.digits(widget.mediaItem.title),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 15,
+                          height: 1.45,
+                          fontWeight: FontWeight.w800,
+                          shadows: [
+                            Shadow(
+                              color: Colors.black54,
+                              blurRadius: 8,
+                              offset: Offset(0, 1),
                             ),
                           ],
                         ),
-                        child: const Icon(
-                          Icons.play_arrow,
-                          color: Colors.white,
-                          size: 24,
-                        ),
                       ),
-                    ),
+                      const SizedBox(height: 7),
+                      Row(
+                        children: [
+                          Text(
+                            PersianText.digits(widget.mediaItem.year),
+                            style: TextStyle(
+                              color: Colors.white.withOpacity(0.86),
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          if (duration.isNotEmpty) ...[
+                            const SizedBox(width: 8),
+                            Container(
+                              width: 3,
+                              height: 3,
+                              decoration: const BoxDecoration(
+                                color: Colors.white70,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                duration,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Colors.white.withOpacity(0.86),
+                                  fontSize: 11,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ],
                   ),
-                  // Favorite button
-                  if (widget.showFavoriteButton)
-                    Positioned(
-                      top: 15,
-                      left: 15,
-                      child: GestureDetector(
-                        onTap: _toggleFavorite,
-                        child: AnimatedOpacity(
-                          opacity: _isHovered ? 1.0 : 0.0,
-                          duration: const Duration(milliseconds: 200),
-                          child: Container(
-                            padding: const EdgeInsets.all(10),
+                ),
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: AnimatedOpacity(
+                      opacity: _isHovered ? 1 : 0,
+                      duration: const Duration(milliseconds: 160),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: theme.colorScheme.primary.withOpacity(0.8),
+                            width: 2,
+                          ),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Center(
+                          child: DecoratedBox(
                             decoration: BoxDecoration(
-                              color: _isFavorite 
-                                  ? Theme.of(context).colorScheme.primary 
-                                  : Colors.black.withOpacity(0.5),
-                              borderRadius: BorderRadius.circular(30),
+                              color: theme.colorScheme.primary,
+                              shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
-                                  color: _isFavorite 
-                                      ? Theme.of(context).colorScheme.primary.withOpacity(0.5)
-                                      : Colors.black.withOpacity(0.3),
-                                  blurRadius: 15,
-                                  offset: const Offset(0, 5),
+                                  color: Colors.black.withOpacity(0.25),
+                                  blurRadius: 14,
                                 ),
                               ],
                             ),
-                            child: Icon(
-                              _isFavorite ? Icons.favorite : Icons.favorite_border,
-                              color: Colors.white,
-                              size: 24,
+                            child: const Padding(
+                              padding: EdgeInsets.all(12),
+                              child: Icon(
+                                Icons.play_arrow_rounded,
+                                color: Colors.white,
+                                size: 28,
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                ],
-              ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),

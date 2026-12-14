@@ -7,6 +7,7 @@ import 'dart:io' show Platform, exit;
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import '../utils/theme_manager.dart';
+import '../utils/persian_text.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -325,7 +326,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                       ),
                                       const SizedBox(height: 25),
                                       Text(
-                                        'CCloud',
+                                        'سینِمای شخصی',
                                         style: GoogleFonts.vazirmatn(
                                           fontSize: 32,
                                           fontWeight: FontWeight.bold,
@@ -551,7 +552,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
               // App name and version
               Text(
-                'CCloud',
+                'سینِمای شخصی',
                 style: GoogleFonts.vazirmatn(
                   fontSize: 36,
                   fontWeight: FontWeight.bold,
@@ -923,7 +924,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               if (_latestVersion.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 Text(
-                  'آخرین نسخه: $_latestVersion',
+                  'آخرین نسخه: ${PersianText.digits(_latestVersion)}',
                   style: GoogleFonts.vazirmatn(
                     fontSize: 16,
                     color: Theme.of(context).textTheme.bodyMedium?.color,
