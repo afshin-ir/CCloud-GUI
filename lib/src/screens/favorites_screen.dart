@@ -325,13 +325,11 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                         final count = crossAxisCount.clamp(1, 5);
 
                         return GridView.builder(
-                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount:
-                                count, // Use dynamic count instead of fixed 5
-                            childAspectRatio:
-                                0.68, // Adjusted for the new card dimensions
-                            crossAxisSpacing: 20,
-                            mainAxisSpacing: 20,
+                          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                            maxCrossAxisExtent: 220,
+                            childAspectRatio: 0.68,
+                            crossAxisSpacing: 16,
+                            mainAxisSpacing: 16,
                           ),
                           itemCount: _favorites.length,
                           itemBuilder: (context, index) {
