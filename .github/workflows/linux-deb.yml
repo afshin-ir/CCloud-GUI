@@ -1,4 +1,4 @@
-name: Linux DEB package
+name: Linux DEB package # refreshed after Persian UI refinements
 
 on:
   push:
