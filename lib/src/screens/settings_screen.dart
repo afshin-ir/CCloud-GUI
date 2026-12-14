@@ -325,7 +325,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                       ),
                                       const SizedBox(height: 25),
                                       Text(
-                                        'CCloud',
+                                        'سینِمای شخصی',
                                         style: GoogleFonts.vazirmatn(
                                           fontSize: 32,
                                           fontWeight: FontWeight.bold,
