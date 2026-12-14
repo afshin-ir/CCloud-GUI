@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:window_manager/window_manager.dart';
 import 'src/navigation/app_router.dart';
 import 'src/utils/theme_manager.dart';
 import 'package:provider/provider.dart';
@@ -11,7 +13,9 @@ import 'src/providers/countries_provider.dart';
 import 'src/providers/tv_provider.dart';
 import 'package:media_kit/media_kit.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await windowManager.ensureInitialized();
   // Initialize media_kit
   MediaKit.ensureInitialized();
   
@@ -31,6 +35,15 @@ void main() {
       child: const CCloud(),
     ),
   );
+
+  await windowManager.waitUntilReadyToShow(
+    const WindowOptions(title: 'سینِمای شخصی'),
+    () async {
+      await windowManager.maximize();
+      await windowManager.show();
+      await windowManager.focus();
+    },
+  );
 }
 
 class CCloud extends StatelessWidget {
@@ -39,7 +52,14 @@ class CCloud extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'CCloud',
+      title: 'سینِمای شخصی',
+      locale: const Locale('fa', 'IR'),
+      supportedLocales: const [Locale('fa', 'IR'), Locale('en', 'US')],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       theme: Provider.of<ThemeManager>(context).lightTheme,
       darkTheme: Provider.of<ThemeManager>(context).darkTheme,
       themeMode: Provider.of<ThemeManager>(context).themeMode,
