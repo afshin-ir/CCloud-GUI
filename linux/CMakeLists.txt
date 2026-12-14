@@ -127,7 +127,7 @@ install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/runner/ccloud.desktop"
 foreach(icon_size 16 22 24 32 48 64 128 256 512)
   install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/assets/${icon_size}x${icon_size}.png"
     DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/${icon_size}x${icon_size}/apps"
-    RENAME ccloud_gui.png)
+    RENAME ccloud.png)
 endforeach()
 
 # Install the AOT library on non-Debug builds only.
