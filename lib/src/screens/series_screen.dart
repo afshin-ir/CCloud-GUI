@@ -191,11 +191,11 @@ class _SeriesScreenState extends State<SeriesScreen> {
 
                       return GridView.builder(
                         controller: _scrollController,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: count, // Use dynamic count instead of fixed 5
-                          childAspectRatio: 0.68, // Adjusted for the new card dimensions
-                          crossAxisSpacing: 20,
-                          mainAxisSpacing: 20,
+                        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                          maxCrossAxisExtent: 220,
+                          childAspectRatio: 0.68,
+                          crossAxisSpacing: 16,
+                          mainAxisSpacing: 16,
                         ),
                         itemCount:
                             seriesProvider.series.length +
