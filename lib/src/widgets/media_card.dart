@@ -79,6 +79,7 @@ class _MediaCardState extends State<MediaCard> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final duration = PersianText.duration(widget.mediaItem.duration);
 
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
@@ -232,8 +233,7 @@ class _MediaCardState extends State<MediaCard> {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          if (widget.mediaItem.duration != null &&
-                              PersianText.digits(widget.mediaItem.duration!).isNotEmpty) ...[
+                          if (duration.isNotEmpty) ...[
                             const SizedBox(width: 8),
                             Container(
                               width: 3,
@@ -246,7 +246,7 @@ class _MediaCardState extends State<MediaCard> {
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                widget.mediaItem.duration!,
+                                duration,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
