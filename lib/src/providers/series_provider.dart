@@ -47,25 +47,10 @@ class SeriesProvider with ChangeNotifier {
         filterType: _selectedFilter,
       );
 
-      // Filter out series with Farsi/Arabic titles
-      final filteredSeries = newSeries
-          .where((series) => !containsFarsiOrArabic(series.title))
-          .toList();
-
-      if (filteredSeries.isEmpty && newSeries.isNotEmpty) {
-        // If all series were filtered out, try to load more
-        _currentPage++;
-        _isLoading = false;
-        notifyListeners();
-        // Load more series recursively
-        await loadSeries();
-        return;
-      }
-
       if (newSeries.isEmpty) {
         _hasMore = false;
       } else {
-        _series.addAll(filteredSeries);
+        _series.addAll(newSeries);
         _currentPage++;
       }
     } catch (e) {
