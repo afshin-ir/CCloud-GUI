@@ -72,7 +72,10 @@ class _SeriesScreenState extends State<SeriesScreen> {
             ),
             const SizedBox(height: 24),
             // Filter and sort options
-            Row(
+            Wrap(
+              spacing: 12,
+              runSpacing: 10,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 // Genre filter button
                 Consumer<GenreProvider>(
@@ -81,7 +84,9 @@ class _SeriesScreenState extends State<SeriesScreen> {
                       onPressed: () {
                         showModalBottomSheet(
                           context: context,
-                          builder: (context) => const GenreSelector(),
+                          builder: (sheetContext) => GenreSelector(
+                            onSelected: (id) => context.read<SeriesProvider>().selectGenre(id),
+                          ),
                           shape: const RoundedRectangleBorder(
                             borderRadius: BorderRadius.vertical(
                               top: Radius.circular(20),
