@@ -198,7 +198,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                               Text(
                                 _movie.countries.isNotEmpty
                                     ? '${_movie.countries.map((c) => c.title).join(', ')} • ${PersianText.digits(_movie.year)}'
-                                    : '${_movie.year}',
+                                    : '${PersianText.digits(_movie.year)}',
                                 style: GoogleFonts.vazirmatn(
                                   fontSize: 16,
                                   color: Colors.white70,
