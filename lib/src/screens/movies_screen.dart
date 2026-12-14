@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../widgets/media_card.dart';
+import '../widgets/modern_filter_dropdown.dart';
 import '../screens/single_movie_screen.dart';
 import '../providers/movie_provider.dart';
 import '../providers/genre_provider.dart';
@@ -77,35 +78,13 @@ class _MoviesScreenState extends State<MoviesScreen> {
                 // Genre dropdown
                 Consumer<GenreProvider>(
                   builder: (context, genreProvider, child) {
-                    return SizedBox(
-                      width: 220,
-                      child: DropdownButtonFormField<int>(
-                        value: genreProvider.selectedGenreId,
-                        isExpanded: true,
-                        decoration: const InputDecoration(
-                          labelText: 'ژانر',
-                          prefixIcon: Icon(Icons.movie_filter_outlined),
-                          contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                        ),
-                        borderRadius: BorderRadius.circular(14),
-                        items: [
-                          const DropdownMenuItem<int>(
-                            value: 0,
-                            child: Text('همهٔ ژانرها'),
-                          ),
-                          ...genreProvider.genres.map(
-                            (genre) => DropdownMenuItem<int>(
-                              value: genre.id,
-                              child: Text(genre.title, overflow: TextOverflow.ellipsis),
-                            ),
-                          ),
-                        ],
-                        onChanged: (id) {
-                          if (id == null) return;
-                          genreProvider.selectGenre(id);
-                          context.read<MovieProvider>().selectGenre(id);
-                        },
-                      ),
+                    return ModernGenreDropdown(
+                      selectedGenreId: genreProvider.selectedGenreId,
+                      genres: genreProvider.genres,
+                      onSelected: (id) {
+                        genreProvider.selectGenre(id);
+                        context.read<MovieProvider>().selectGenre(id);
+                      },
                     );
                   },
                 ),
@@ -113,27 +92,9 @@ class _MoviesScreenState extends State<MoviesScreen> {
                 // Sort filter dropdown
                 Consumer<MovieProvider>(
                   builder: (context, movieProvider, child) {
-                    return DropdownButton<FilterType>(
-                      value: movieProvider.selectedFilter,
-                      items: const [
-                        DropdownMenuItem(
-                          value: FilterType.defaultFilter,
-                          child: Text('پیش‌فرض'),
-                        ),
-                        DropdownMenuItem(
-                          value: FilterType.byYear,
-                          child: Text('بر اساس سال'),
-                        ),
-                        DropdownMenuItem(
-                          value: FilterType.byImdb,
-                          child: Text('بر پایهٔ امتیاز IMDb'),
-                        ),
-                      ],
-                      onChanged: (value) {
-                        if (value != null) {
-                          movieProvider.selectFilter(value);
-                        }
-                      },
+                    return ModernSortDropdown(
+                      selectedFilter: movieProvider.selectedFilter,
+                      onSelected: movieProvider.selectFilter,
                     );
                   },
                 ),
