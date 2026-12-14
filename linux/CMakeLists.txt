@@ -121,6 +121,15 @@ install(CODE "
 install(DIRECTORY "${PROJECT_BUILD_DIR}/${FLUTTER_ASSET_DIR_NAME}"
   DESTINATION "${INSTALL_BUNDLE_DATA_DIR}" COMPONENT Runtime)
 
+# Install the desktop entry and the existing generated application icon set.
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/runner/ccloud.desktop"
+  DESTINATION "${CMAKE_INSTALL_PREFIX}/share/applications")
+foreach(icon_size 16 22 24 32 48 64 128 256 512)
+  install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/assets/${icon_size}x${icon_size}.png"
+    DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/${icon_size}x${icon_size}/apps"
+    RENAME ccloud_gui.png)
+endforeach()
+
 # Install the AOT library on non-Debug builds only.
 if(NOT CMAKE_BUILD_TYPE MATCHES "Debug")
   install(FILES "${AOT_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
