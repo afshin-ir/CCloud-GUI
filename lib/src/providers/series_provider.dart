@@ -53,7 +53,7 @@ class SeriesProvider with ChangeNotifier {
         _currentPage++;
       }
     } catch (e) {
-      _errorMessage = e.toString();
+      _errorMessage = 'دریافت فهرست سریال‌ها ناموفق بود. لطفاً اتصال اینترنت را بررسی کنید.';
     } finally {
       _isLoading = false;
       notifyListeners();
