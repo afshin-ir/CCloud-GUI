@@ -245,13 +245,13 @@ class _SearchScreenState extends State<SearchScreen> {
         final count = crossAxisCount.clamp(1, 5);
 
         return GridView.builder(
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: count,
-            childAspectRatio: 0.68,
-            crossAxisSpacing: 20,
-            mainAxisSpacing: 20,
-          ),
-          itemCount: posters.length,
+          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                          maxCrossAxisExtent: 220,
+                          childAspectRatio: 0.68,
+                          crossAxisSpacing: 16,
+                          mainAxisSpacing: 16,
+                        ),
+                        itemCount: posters.length,
           itemBuilder: (context, index) {
             final poster = posters[index];
             final mediaItem = poster.toMediaItem();
