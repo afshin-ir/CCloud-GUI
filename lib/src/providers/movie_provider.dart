@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/media_item.dart';
 import '../repositories/movie_repository.dart';
-import '../utils/storage_utils.dart';
 
 class MovieProvider with ChangeNotifier {
   final MovieRepository _movieRepository = MovieRepository();
