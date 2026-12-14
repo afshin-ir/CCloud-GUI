@@ -18,6 +18,16 @@ class SearchScreen extends StatefulWidget {
 class _SearchScreenState extends State<SearchScreen> {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
+  TextDirection _searchTextDirection = TextDirection.rtl;
+
+  TextDirection _directionFor(String value) {
+    for (final rune in value.runes) {
+      final character = String.fromCharCode(rune);
+      if (RegExp(r'[A-Za-z]').hasMatch(character)) return TextDirection.ltr;
+      if (RegExp(r'[\u0600-\u06FF]').hasMatch(character)) return TextDirection.rtl;
+    }
+    return TextDirection.rtl;
+  }
 
   @override
   void initState() {
@@ -56,7 +66,12 @@ class _SearchScreenState extends State<SearchScreen> {
                 return TextField(
                   controller: _searchController,
                   focusNode: _focusNode,
+                  textDirection: _searchTextDirection,
                   onChanged: (value) {
+                    final direction = _directionFor(value);
+                    if (direction != _searchTextDirection) {
+                      setState(() => _searchTextDirection = direction);
+                    }
                     searchProvider.updateSearchQuery(value);
                   },
                   onSubmitted: (value) {
@@ -65,7 +80,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     }
                   },
                   decoration: InputDecoration(
-                    hintText: 'جستجوی فیلم و سریال...',
+                    hintText: 'جست‌وجوی فیلم و سریال…',
                     hintStyle: GoogleFonts.vazirmatn(
                       color: Theme.of(context).textTheme.bodyMedium?.color,
                     ),
@@ -179,7 +194,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            'عبارت جستجو را تغییر دهید',
+                            'عبارت جست‌وجو را تغییر دهید',
                             style: GoogleFonts.vazirmatn(
                               fontSize: 14,
                               color: Theme.of(
