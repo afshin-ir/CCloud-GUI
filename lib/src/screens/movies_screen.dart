@@ -78,6 +78,9 @@ class _MoviesScreenState extends State<MoviesScreen> {
                       onPressed: () {
                         showModalBottomSheet(
                           context: context,
+                          isScrollControlled: true,
+                          useSafeArea: true,
+                          showDragHandle: true,
                           builder: (sheetContext) => GenreSelector(
                             onSelected: (id) => context.read<MovieProvider>().selectGenre(id),
                           ),
