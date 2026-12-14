@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/poster.dart';
 import '../repositories/search_repository.dart';
-import '../utils/storage_utils.dart';
 
 class SearchProvider with ChangeNotifier {
   final SearchRepository _searchRepository = SearchRepository();
