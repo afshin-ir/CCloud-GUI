@@ -21,7 +21,6 @@ class MediaCard extends StatefulWidget {
 class _MediaCardState extends State<MediaCard> {
   bool _isHovered = false;
   bool _isFavorite = false;
-  bool _favoriteLoaded = false;
 
   @override
   void initState() {
