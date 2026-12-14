@@ -164,7 +164,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text('Error: ${seriesProvider.errorMessage}'),
+                          Text('دریافت فهرست سریال‌ها ناموفق بود. اتصال اینترنت را بررسی کنید.'),
                           const SizedBox(height: 20),
                           ElevatedButton(
                             onPressed: seriesProvider.refreshSeries,
