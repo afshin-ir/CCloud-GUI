@@ -178,6 +178,29 @@ class _SeriesScreenState extends State<SeriesScreen> {
                     );
                   }
 
+                  if (seriesProvider.series.isEmpty && !seriesProvider.hasMore) {
+                    return Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.live_tv_outlined,
+                            size: 48,
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          ),
+                          const SizedBox(height: 12),
+                          const Text('سریالی برای نمایش پیدا نشد.'),
+                          const SizedBox(height: 12),
+                          OutlinedButton.icon(
+                            onPressed: seriesProvider.refreshSeries,
+                            icon: const Icon(Icons.refresh),
+                            label: const Text('بارگذاری دوباره'),
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+
                   return LayoutBuilder(
                     builder: (context, constraints) {
                       // Calculate cross axis count based on available width
