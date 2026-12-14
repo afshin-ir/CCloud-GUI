@@ -84,6 +84,9 @@ class _SeriesScreenState extends State<SeriesScreen> {
                       onPressed: () {
                         showModalBottomSheet(
                           context: context,
+                          isScrollControlled: true,
+                          useSafeArea: true,
+                          showDragHandle: true,
                           builder: (sheetContext) => GenreSelector(
                             onSelected: (id) => context.read<SeriesProvider>().selectGenre(id),
                           ),
