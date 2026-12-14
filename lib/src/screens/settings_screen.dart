@@ -551,7 +551,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
               // App name and version
               Text(
-                'CCloud',
+                'سینِمای شخصی',
                 style: GoogleFonts.vazirmatn(
                   fontSize: 36,
                   fontWeight: FontWeight.bold,
@@ -923,7 +923,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               if (_latestVersion.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 Text(
-                  'آخرین نسخه: $_latestVersion',
+                  'آخرین نسخه: ${PersianText.digits(_latestVersion)}',
                   style: GoogleFonts.vazirmatn(
                     fontSize: 16,
                     color: Theme.of(context).textTheme.bodyMedium?.color,
