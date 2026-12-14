@@ -204,7 +204,7 @@ class _MediaCardState extends State<MediaCard> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        widget.mediaItem.title,
+                        PersianText.digits(widget.mediaItem.title),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
