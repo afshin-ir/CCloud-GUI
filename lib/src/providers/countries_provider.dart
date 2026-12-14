@@ -25,7 +25,7 @@ class CountriesProvider with ChangeNotifier {
     try {
       _countries = await _repository.getCountries();
     } catch (e) {
-      _errorMessage = e.toString();
+      _errorMessage = 'دریافت اطلاعات کشورها ناموفق بود. لطفاً اتصال اینترنت را بررسی کنید.';
       _countries = [];
     } finally {
       _isLoading = false;
@@ -61,7 +61,7 @@ class CountryMediaProvider with ChangeNotifier {
     try {
       _mediaItems = await _repository.getPostersByCountry(countryId, filterType: _currentFilter);
     } catch (e) {
-      _errorMessage = e.toString();
+      _errorMessage = 'دریافت اطلاعات کشورها ناموفق بود. لطفاً اتصال اینترنت را بررسی کنید.';
       _mediaItems = [];
     } finally {
       _isLoading = false;
