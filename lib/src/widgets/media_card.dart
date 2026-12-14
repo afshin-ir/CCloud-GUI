@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/media_item.dart';
 import '../utils/storage_utils.dart';
+import '../utils/persian_text.dart';
 
 class MediaCard extends StatefulWidget {
   final MediaItem mediaItem;
@@ -159,7 +160,7 @@ class _MediaCardState extends State<MediaCard> {
                               color: Color(0xFFFFC857), size: 15),
                           const SizedBox(width: 4),
                           Text(
-                            widget.mediaItem.imdb.toStringAsFixed(1),
+                            PersianText.digits(widget.mediaItem.imdb.toStringAsFixed(1)),
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 11,
@@ -224,7 +225,7 @@ class _MediaCardState extends State<MediaCard> {
                       Row(
                         children: [
                           Text(
-                            widget.mediaItem.year.toString(),
+                            PersianText.digits(widget.mediaItem.year),
                             style: TextStyle(
                               color: Colors.white.withOpacity(0.86),
                               fontSize: 11,
@@ -232,7 +233,7 @@ class _MediaCardState extends State<MediaCard> {
                             ),
                           ),
                           if (widget.mediaItem.duration != null &&
-                              widget.mediaItem.duration!.isNotEmpty) ...[
+                              PersianText.digits(widget.mediaItem.duration!).isNotEmpty) ...[
                             const SizedBox(width: 8),
                             Container(
                               width: 3,
