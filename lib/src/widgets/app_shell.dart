@@ -74,8 +74,8 @@ class AppShell extends StatelessWidget {
                   label: 'فیلم‌ها',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.live_tv_outlined),
-                  selectedIcon: Icon(Icons.live_tv),
+                  icon: Icon(Icons.tv_outlined),
+                  selectedIcon: Icon(Icons.tv),
                   label: 'سریال‌ها',
                 ),
                 NavigationDestination(
