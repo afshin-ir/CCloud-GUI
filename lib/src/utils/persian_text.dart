@@ -8,4 +8,16 @@ class PersianText {
       (match) => _digits[int.parse(match.group(0)!)],
     );
   }
+
+  /// Localizes common English duration units for Persian UI labels.
+  static String duration(Object? value) {
+    final normalized = (value?.toString() ?? '')
+        .replaceAll(
+          RegExp(r'\\bmin(?:ute)?s?\\b', caseSensitive: false),
+          'دقیقه',
+        )
+        .replaceAll(RegExp(r'\\s+'), ' ')
+        .trim();
+    return digits(normalized);
+  }
 }
