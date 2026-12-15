@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../widgets/media_card.dart';
+import '../widgets/media_actions_sheet.dart';
 import 'search_screen.dart';
 import '../widgets/modern_filter_dropdown.dart';
-import '../screens/single_movie_screen.dart';
 import '../providers/movie_provider.dart';
 import '../providers/genre_provider.dart';
 import '../utils/storage_utils.dart';
@@ -169,16 +169,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
                           final movie = movieProvider.movies[index];
                           return MediaCard(
                             mediaItem: movie,
-                            onTap: () async {
-                              if (context.mounted) {
-                                Navigator.of(context).push(
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        SingleMovieScreen(movie: movie),
-                                  ),
-                                );
-                              }
-                            },
+                            onTap: () => showMediaActions(context, movie),
                           );
                         },
                       );
