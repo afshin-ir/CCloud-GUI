@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:window_manager/window_manager.dart';
 import 'src/navigation/app_router.dart';
 import 'src/utils/theme_manager.dart';
+import 'src/utils/storage_utils.dart';
 import 'package:provider/provider.dart';
 import 'src/providers/movie_provider.dart';
 import 'src/providers/genre_provider.dart';
@@ -32,6 +34,8 @@ Future<void> main() async {
       child: const CCloud(),
     ),
   );
+
+  unawaited(StorageUtils.warmUp());
 
   await windowManager.waitUntilReadyToShow(
     const WindowOptions(title: 'سینِمای شخصی'),

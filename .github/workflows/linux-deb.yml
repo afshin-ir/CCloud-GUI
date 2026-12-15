@@ -34,7 +34,7 @@ jobs:
       - name: نصب وابستگی‌های ساخت لینوکس
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libmpv-dev libepoxy-dev ruby ruby-dev rubygems build-essential
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libepoxy-dev ruby ruby-dev rubygems build-essential
           sudo gem install --no-document fpm
 
       - name: دریافت وابستگی‌های برنامه
@@ -74,7 +74,6 @@ jobs:
             --license MIT \
             --depends libgtk-3-0 \
             --depends liblzma5 \
-            --depends libmpv2 \
             -C "$STAGE" \
             --package "$PWD/sinema-shakhsi_${VERSION}_amd64.deb" .
 
