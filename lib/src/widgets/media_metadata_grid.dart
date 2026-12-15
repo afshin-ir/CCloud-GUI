@@ -27,7 +27,6 @@ class MediaMetadataGrid extends StatelessWidget {
     return unique.join(' و ');
   }
 
-
   @override
   Widget build(BuildContext context) {
     final sourceFormats = _joinUnique(item.sources.map((s) => PersianText.format(s.type)));
@@ -35,14 +34,10 @@ class MediaMetadataGrid extends StatelessWidget {
     final sourceSizes = _joinUnique(item.sources.map((s) => PersianText.fileSize(s.size)));
     final originalName = _descriptionValue(['نام اصلی', 'Original Name']);
     final persianName = _descriptionValue(['نام فارسی', 'نام پارسی']);
-    final releaseDate = _descriptionValue(['تاریخ انتشار', 'تاریخ عرضه', 'Release Date']);
     final descriptionSize = _descriptionValue(['حجم', 'اندازه فایل', 'حجم فایل', 'Size']);
     final metadata = <MapEntry<String, String>>[
       MapEntry('نام اصلی', originalName),
       MapEntry('نام فارسی', persianName.isNotEmpty ? persianName : item.title),
-      MapEntry('ژانر', item.genres.map((g) => g.title).where((v) => v.trim().isNotEmpty).join('، ')),
-      MapEntry('محصول', item.countries.map((c) => c.title).where((v) => v.trim().isNotEmpty).join('، ')),
-      MapEntry('تاریخ انتشار', releaseDate.isNotEmpty ? releaseDate : (item.year > 0 ? item.year.toString() : '')),
       MapEntry('زبان', _descriptionValue(['زبان', 'زبان اصلی', 'Language'])),
       MapEntry('فرمت', sourceFormats.isNotEmpty ? sourceFormats : _descriptionValue(['فرمت', 'Format'])),
       MapEntry('کیفیت', sourceQualities.isNotEmpty ? sourceQualities : _descriptionValue(['کیفیت', 'Quality'])),
@@ -63,7 +58,7 @@ class MediaMetadataGrid extends StatelessWidget {
                   SizedBox(
                     width: 92,
                     child: Text(
-                      '\${entry.key}:',
+                      '${entry.key}:',
                       style: TextStyle(
                         fontFamily: 'Vazirmatn',
                         fontSize: 11,
