@@ -83,7 +83,8 @@ class SeasonsRepository extends BaseRepository {
         final quality = sourceObj['quality'] as String? ?? '';
         final type = sourceObj['type'] as String? ?? '';
         final url = sourceObj['url'] as String? ?? '';
-        sources.add(Source(id: id, quality: quality, type: type, url: url));
+        final size = (sourceObj['size'] ?? sourceObj['file_size'] ?? sourceObj['filesize'] ?? sourceObj['fileSize'] ?? sourceObj['bytes'] ?? '').toString();
+        sources.add(Source(id: id, quality: quality, type: type, url: url, size: size));
       } catch (e) {
         print('Error parsing source: $e');
         // Skip sources that fail to parse
