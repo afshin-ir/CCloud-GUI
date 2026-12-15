@@ -52,39 +52,39 @@ jobs:
           if [ -n "$BUILD_NUMBER" ]; then VERSION="${VERSION}-${BUILD_NUMBER}"; fi
 
           STAGE="$PWD/package-root"
-          APP_DIR="$STAGE/opt/sinema-shakhsi"
+          APP_DIR="$STAGE/opt/sinema-khanegi"
           mkdir -p "$APP_DIR" "$STAGE/usr/share/applications" "$STAGE/usr/share/icons/hicolor/256x256/apps"
           cp -a build/linux/x64/release/bundle/. "$APP_DIR/"
 
-          cp linux/assets/256x256.png "$STAGE/usr/share/icons/hicolor/256x256/apps/sinema-shakhsi.png"
-          cat > "$STAGE/usr/share/applications/sinema-shakhsi.desktop" <<'DESKTOP'
+          cp linux/assets/256x256.png "$STAGE/usr/share/icons/hicolor/256x256/apps/sinema-khanegi.png"
+          cat > "$STAGE/usr/share/applications/sinema-khanegi.desktop" <<'DESKTOP'
           [Desktop Entry]
           Name=سینِمای خانگی
           Comment=تماشا و دریافت فیلم و سریال
-          Exec=/opt/sinema-shakhsi/ccloud_gui
-          Icon=sinema-shakhsi
+          Exec=/opt/sinema-khanegi/ccloud_gui
+          Icon=sinema-khanegi
           Terminal=false
           Type=Application
           Categories=AudioVideo;Video;
           StartupWMClass=ccloud_gui
           DESKTOP
 
-          fpm -s dir -t deb -n sinema-shakhsi -v "$VERSION" -a amd64 \
+          fpm -s dir -t deb -n sinema-khanegi -v "$VERSION" -a amd64 \
             --description "سینِمای خانگی؛ برنامهٔ تماشای فیلم و سریال" \
             --license MIT \
             --depends libgtk-3-0 \
             --depends liblzma5 \
             -C "$STAGE" \
-            --package "$PWD/sinema-shakhsi_${VERSION}_amd64.deb" .
+            --package "$PWD/sinema-khanegi_${VERSION}_amd64.deb" .
 
-          dpkg-deb --info "sinema-shakhsi_${VERSION}_amd64.deb"
-          dpkg-deb --contents "sinema-shakhsi_${VERSION}_amd64.deb" > package-contents.txt
+          dpkg-deb --info "sinema-khanegi_${VERSION}_amd64.deb"
+          dpkg-deb --contents "sinema-khanegi_${VERSION}_amd64.deb" > package-contents.txt
           head -40 package-contents.txt
 
       - name: بارگذاری بستهٔ DEB
         uses: actions/upload-artifact@v4
         with:
-          name: sinema-shakhsi-deb
-          path: sinema-shakhsi_*_amd64.deb
+          name: sinema-khanegi-deb
+          path: sinema-khanegi_*_amd64.deb
           if-no-files-found: error
           retention-days: 14
