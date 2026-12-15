@@ -27,7 +27,7 @@ extension AppScreenExtension on AppScreen {
       case AppScreen.series:
         return 'سریال‌ها';
       case AppScreen.search:
-        return 'جستجو';
+        return 'جست‌وجو';
       case AppScreen.favorites:
         return 'علاقه‌مندی‌ها';
       case AppScreen.countries:
