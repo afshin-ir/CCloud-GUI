@@ -463,7 +463,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                             title: Text(
                               source.quality.isEmpty
                                   ? 'کیفیت پیشفرض'
-                                  : source.quality,
+                                  : PersianText.quality(source.quality),
                               style: TextStyle(fontFamily: 'Vazirmatn',
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
