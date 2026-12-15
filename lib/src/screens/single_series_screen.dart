@@ -135,7 +135,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                     fit: StackFit.expand,
                     children: [
                       // A clean header: show the original poster without a backdrop.
-                      Container(color: Colors.black),
+                      // No decorative backdrop: keep the header focused on the poster.
                       // Series poster and details overlay
                       Positioned(
                         bottom: 20,
