@@ -11,35 +11,45 @@ class PersianText {
     );
   }
 
-  /// Keeps technical quality labels in Latin digits while localizing Persian metadata.
+  static String _latinDigits(String value) {
+    const persian = '۰۱۲۳۴۵۶۷۸۹';
+    const latin = '0123456789';
+    for (var i = 0; i < persian.length; i++) {
+      value = value.replaceAll(persian[i], latin[i]);
+    }
+    return value;
+  }
+
+  /// Localizes Persian metadata while preserving Latin technical values.
   static String description(Object? value) {
     final normalized = digits(value)
-        .replaceAll(RegExp(r'[ \\t\\u00A0]*,'), '،')
+        .replaceAll(RegExp(r'[ \t\u00A0]*,'), '،')
         .replaceAll('نام پارسی:', 'نام فارسی:')
         .replaceAll('پارسی', 'فارسی')
-        .replaceAll(RegExp(r'\\bmkv\\b', caseSensitive: false), 'MKV');
+        .replaceAll(RegExp(r'\bmkv\b', caseSensitive: false), 'MKV');
 
-    return normalized.split('\\n').map((line) {
+    return normalized.split('\n').map((line) {
       final trimmed = line.trimLeft();
       if (trimmed.startsWith('کیفیت:')) {
-        return line
-            .replaceAll('۰', '0').replaceAll('۱', '1')
-            .replaceAll('۲', '2').replaceAll('۳', '3')
-            .replaceAll('۴', '4').replaceAll('۵', '5')
-            .replaceAll('۶', '6').replaceAll('۷', '7')
-            .replaceAll('۸', '8').replaceAll('۹', '9')
-            .replaceAll(RegExp(r'\\s*(?:\\.{2,}|…|\\.\\.\\.)\\s*'), ' و ');
+        return _latinDigits(line).replaceAll(
+          RegExp(r'\s*(?:\.{2,}|…)\s*'),
+          ' و ',
+        );
       }
       if (trimmed.startsWith('حجم:')) {
         return line.replaceAll('+', ' و ');
       }
       return line;
-    }).join('\\n');
+    }).join('\n');
   }
 
-  /// Formats a source quality with Latin digits and Persian conjunctions.
+  /// Formats source quality with Latin digits and Persian conjunctions.
   static String quality(Object? value) {
-    return description(value);
+    final raw = (value?.toString() ?? '').trim();
+    return _latinDigits(raw).replaceAll(
+      RegExp(r'\s*(?:\.{2,}|…)\s*'),
+      ' و ',
+    );
   }
 
   /// Displays source formats in uppercase; digits in format names remain Latin.
