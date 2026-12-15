@@ -4,7 +4,6 @@ import '../screens/movies_screen.dart';
 import '../screens/series_screen.dart';
 import '../screens/search_screen.dart';
 import '../screens/favorites_screen.dart';
-import '../screens/settings_screen.dart';
 import '../screens/countries_screen.dart';
 import '../screens/livetv_screen.dart';
 import '../widgets/app_shell.dart';
@@ -46,12 +45,6 @@ final GoRouter appRouter = GoRouter(
       path: '/livetv',
       builder: (BuildContext context, GoRouterState state) {
         return AppShell(child: const LiveTvScreen());
-      },
-    ),
-    GoRoute(
-      path: '/settings',
-      builder: (BuildContext context, GoRouterState state) {
-        return AppShell(child: const SettingsScreen());
       },
     ),
   ],
