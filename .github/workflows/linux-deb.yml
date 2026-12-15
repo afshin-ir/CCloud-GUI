@@ -59,7 +59,7 @@ jobs:
           cp linux/assets/256x256.png "$STAGE/usr/share/icons/hicolor/256x256/apps/sinema-shakhsi.png"
           cat > "$STAGE/usr/share/applications/sinema-shakhsi.desktop" <<'DESKTOP'
           [Desktop Entry]
-          Name=سینِمای شخصی
+          Name=سینِمای خانگی
           Comment=تماشا و دریافت فیلم و سریال
           Exec=/opt/sinema-shakhsi/ccloud_gui
           Icon=sinema-shakhsi
@@ -70,7 +70,7 @@ jobs:
           DESKTOP
 
           fpm -s dir -t deb -n sinema-shakhsi -v "$VERSION" -a amd64 \
-            --description "سینِمای شخصی؛ برنامهٔ تماشای فیلم و سریال" \
+            --description "سینِمای خانگی؛ برنامهٔ تماشای فیلم و سریال" \
             --license MIT \
             --depends libgtk-3-0 \
             --depends liblzma5 \
