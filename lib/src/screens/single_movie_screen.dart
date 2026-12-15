@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
@@ -183,7 +182,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                               // Movie title with better styling
                               Text(
                                 PersianText.digits(_movie.title),
-                                style: GoogleFonts.vazirmatn(
+                                style: TextStyle(fontFamily: 'Vazirmatn',
                                   fontSize: 24,
                                   fontWeight: FontWeight.bold,
                                   color: Colors.white,

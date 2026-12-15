@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -212,7 +211,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                                   // Series title with better styling
                                   Text(
                                     PersianText.digits(_series.title),
-                                    style: GoogleFonts.vazirmatn(
+                                    style: TextStyle(fontFamily: 'Vazirmatn',
                                       fontSize: 24,
                                       fontWeight: FontWeight.bold,
                                       color: Colors.white,

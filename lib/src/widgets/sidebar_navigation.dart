@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import '../navigation/app_screens.dart';
 
@@ -36,7 +35,7 @@ class SidebarNavigation extends StatelessWidget {
               icon: Icon(screen.icon),
               label: Text(
                 screen.title,
-                style: GoogleFonts.vazirmatn(
+                style: TextStyle(fontFamily: 'Vazirmatn',
                   fontSize: 14.5,
                   fontWeight: FontWeight.w600,
                 ),

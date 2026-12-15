@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../widgets/media_card.dart';
 import '../providers/countries_provider.dart';
@@ -46,7 +45,7 @@ class _CountriesScreenState extends State<CountriesScreen> {
         children: [
           Text(
             'کشورها',
-            style: GoogleFonts.vazirmatn(
+            style: TextStyle(fontFamily: 'Vazirmatn',
               fontSize: 28,
               fontWeight: FontWeight.bold,
             ),

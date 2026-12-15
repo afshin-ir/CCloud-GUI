@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:file_picker/file_picker.dart';
 import 'dart:io';
 import 'dart:convert';
@@ -54,7 +53,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
       builder: (context) => AlertDialog(
         title: Text(
           'حذف همه علاقه‌مندی‌ها',
-          style: GoogleFonts.vazirmatn(fontWeight: FontWeight.bold),
+          style: TextStyle(fontFamily: 'Vazirmatn',fontWeight: FontWeight.bold),
         ),
         content: Text(
           'آیا از حذف همه علاقه‌مندی‌ها اطمینان دارید؟',

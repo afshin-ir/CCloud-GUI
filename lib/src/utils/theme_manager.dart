@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 enum AppTheme { system, light, dark }
@@ -57,8 +56,8 @@ class ThemeManager with ChangeNotifier {
       scaffoldBackgroundColor:
           isDark ? const Color(0xFF0D121C) : const Color(0xFFF5F6FA),
       canvasColor: isDark ? const Color(0xFF111827) : const Color(0xFFF5F6FA),
-      textTheme: GoogleFonts.vazirmatnTextTheme(
-        (isDark ? ThemeData.dark() : ThemeData.light()).textTheme,
+      textTheme: (isDark ? ThemeData.dark() : ThemeData.light()).textTheme.apply(
+        fontFamily: 'Vazirmatn',
       ),
       appBarTheme: AppBarTheme(
         elevation: 0,
@@ -102,7 +101,8 @@ class ThemeManager with ChangeNotifier {
         backgroundColor: isDark ? const Color(0xFF111827) : Colors.white,
         indicatorColor: scheme.primaryContainer,
         selectedIconTheme: IconThemeData(color: scheme.onPrimaryContainer),
-        selectedLabelTextStyle: GoogleFonts.vazirmatn(
+        selectedLabelTextStyle: TextStyle(
+          fontFamily: 'Vazirmatn',
           fontSize: 14.5,
           color: scheme.primary,
           fontWeight: FontWeight.w700,

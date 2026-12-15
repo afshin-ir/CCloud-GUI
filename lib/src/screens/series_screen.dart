@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../widgets/media_card.dart';
 import '../widgets/modern_filter_dropdown.dart';
@@ -68,7 +67,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
           children: [
             Text(
               'سریال‌ها',
-              style: GoogleFonts.vazirmatn(
+              style: TextStyle(fontFamily: 'Vazirmatn',
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
               ),

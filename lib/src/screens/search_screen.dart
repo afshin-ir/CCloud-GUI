@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../widgets/media_card.dart';
 import '../providers/search_provider.dart';
@@ -54,7 +53,7 @@ class _SearchScreenState extends State<SearchScreen> {
           children: [
             Text(
               'جست‌وجو',
-              style: GoogleFonts.vazirmatn(
+              style: TextStyle(fontFamily: 'Vazirmatn',
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
               ),

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'dart:io';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../providers/tv_provider.dart';
@@ -307,7 +306,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
         children: [
           Text(
             'پخش زنده',
-            style: GoogleFonts.vazirmatn(
+            style: TextStyle(fontFamily: 'Vazirmatn',
               fontSize: 28,
               fontWeight: FontWeight.bold,
             ),
