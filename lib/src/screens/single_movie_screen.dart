@@ -75,7 +75,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
         slivers: [
           // Movie header with parallax effect
           SliverAppBar(
-            expandedHeight: 720,
+            expandedHeight: 610,
             pinned: true,
             stretch: true,
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -105,7 +105,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                   // No decorative backdrop: keep the header focused on the poster.
                   // Movie poster and details overlay
                   Positioned(
-                    bottom: 390,
+                    bottom: 285,
                     left: 20,
                     right: 20,
                     child: Row(
