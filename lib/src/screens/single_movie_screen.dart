@@ -211,7 +211,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                                   children: [
                                     const Icon(
                                       Icons.star,
-                                      color: Theme.of(context).textTheme.titleLarge?.color,
+                                      color: Colors.white,
                                       size: 24,
                                     ),
                                     const SizedBox(width: 8),
@@ -220,7 +220,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                                       style: TextStyle(fontFamily: 'Vazirmatn',
                                         fontSize: 20,
                                         fontWeight: FontWeight.bold,
-                                        color: Theme.of(context).textTheme.titleLarge?.color,
+                                        color: Colors.white,
                                       ),
                                     ),
                                   ],
@@ -381,7 +381,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                                 ),
                                 child: const Icon(
                                   Icons.play_arrow,
-                                  color: Theme.of(context).textTheme.titleLarge?.color,
+                                  color: Colors.white,
                                 ),
                               ),
                               onTap: () {
