@@ -53,7 +53,7 @@ class _SearchScreenState extends State<SearchScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'جستجو',
+              'جست‌وجو',
               style: GoogleFonts.vazirmatn(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
@@ -219,7 +219,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          'جستجوی فیلم و سریال',
+                          'جست‌وجوی فیلم و سریال',
                           style: GoogleFonts.vazirmatn(
                             fontSize: 20,
                             color: Theme.of(context).colorScheme.onSurface,
