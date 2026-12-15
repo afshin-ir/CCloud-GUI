@@ -108,7 +108,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
             slivers: [
               // Series header with parallax effect
               SliverAppBar(
-                expandedHeight: 400,
+                expandedHeight: 300,
                 pinned: true,
                 stretch: true,
                 backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -138,7 +138,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                       // No decorative backdrop: keep the header focused on the poster.
                       // Series poster and details overlay
                       Positioned(
-                        bottom: 20,
+                        bottom: 16,
                         left: 20,
                         right: 20,
                         child: Row(
@@ -162,8 +162,8 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                                 borderRadius: BorderRadius.circular(16),
                                 child: Image.network(
                                   _series.image,
-                                  width: 190,
-                                  height: 280,
+                                  width: 160,
+                                  height: 235,
                                   fit: BoxFit.contain,
                                   filterQuality: FilterQuality.high,
                                   errorBuilder: (context, error, stackTrace) => Container(
@@ -189,7 +189,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                                     style: TextStyle(fontFamily: 'Vazirmatn',
                                       fontSize: 24,
                                       fontWeight: FontWeight.bold,
-                                      color: Colors.white,
+                                      color: Theme.of(context).textTheme.titleLarge?.color,
                                       shadows: [
                                         Shadow(
                                           offset: const Offset(1, 1),
@@ -207,7 +207,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                                         : '${PersianText.digits(_series.year)}',
                                     style: TextStyle(fontFamily: 'Vazirmatn',
                                       fontSize: 16,
-                                      color: Colors.white70,
+                                      color: Theme.of(context).textTheme.bodyMedium?.color,
                                       shadows: [
                                         Shadow(
                                           offset: const Offset(1, 1),
@@ -240,7 +240,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                                       children: [
                                         const Icon(
                                           Icons.star,
-                                          color: Colors.white,
+                                          color: Theme.of(context).textTheme.titleLarge?.color,
                                           size: 24,
                                         ),
                                         const SizedBox(width: 8),
@@ -249,7 +249,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                                           style: TextStyle(fontFamily: 'Vazirmatn',
                                             fontSize: 20,
                                             fontWeight: FontWeight.bold,
-                                            color: Colors.white,
+                                            color: Theme.of(context).textTheme.titleLarge?.color,
                                           ),
                                         ),
                                       ],
@@ -467,7 +467,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                                         ),
                                         child: const Icon(
                                           Icons.play_arrow,
-                                          color: Colors.white,
+                                          color: Theme.of(context).textTheme.titleLarge?.color,
                                           size: 20,
                                         ),
                                       ),
