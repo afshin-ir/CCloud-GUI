@@ -8,7 +8,7 @@ class EnglishWikipediaPlotService {
   static final http.Client _client = http.Client();
   static const _timeout = Duration(seconds: 12);
 
-  static Future<String?> getPersianPlot({
+  static Future<Map<String, String>?> getPersianPlot({
     required String title,
     required int year,
   }) async {
@@ -18,7 +18,11 @@ class EnglishWikipediaPlotService {
     final prefs = await SharedPreferences.getInstance();
     final cacheKey = 'en_wikipedia_plot_fa_${cleanTitle.toLowerCase()}_$year';
     final cached = prefs.getString(cacheKey);
-    if (cached != null) return cached.isEmpty ? null : cached;
+    if (cached != null) {
+      if (cached.isEmpty) return null;
+      final decoded = jsonDecode(cached) as Map<String, dynamic>;
+      return decoded.map((key, value) => MapEntry(key, value.toString()));
+    }
 
     try {
       final query = year > 0
@@ -116,8 +120,10 @@ class EnglishWikipediaPlotService {
       if (sourceText.length < 100) return null;
       final translated = await _translateToPersian(sourceText);
       if (translated == null || translated.trim().isEmpty) return null;
-      await prefs.setString(cacheKey, translated);
-      return translated;
+      final pageUrl = 'https://en.wikipedia.org/wiki/${Uri.encodeComponent(pageTitle.replaceAll(' ', '_'))}';
+      final result = <String, String>{'text': translated, 'sourceTitle': pageTitle, 'sourceUrl': pageUrl};
+      await prefs.setString(cacheKey, jsonEncode(result));
+      return result;
     } catch (_) {
       return null;
     }
