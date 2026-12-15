@@ -314,7 +314,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
           const SizedBox(height: 24),
           Text(
             'کشور مورد نظر خود را انتخاب کنید',
-            style: GoogleFonts.vazirmatn(
+            style: TextStyle(fontFamily: 'Vazirmatn',
               fontSize: 16,
               color: Theme.of(context).textTheme.bodyMedium?.color,
             ),
@@ -330,7 +330,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
             },
             decoration: InputDecoration(
               hintText: 'جست‌وجوی کشورها...',
-              hintStyle: GoogleFonts.vazirmatn(
+              hintStyle: TextStyle(fontFamily: 'Vazirmatn',
                 color: Theme.of(context).textTheme.bodyMedium?.color,
               ),
               prefixIcon: Icon(
@@ -378,7 +378,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
                       children: [
                         Text(
                           'دریافت فهرست کشورها با مشکل روبه‌رو شد.',
-                          style: GoogleFonts.vazirmatn(
+                          style: TextStyle(fontFamily: 'Vazirmatn',
                             fontSize: 16,
                             color: Theme.of(context).colorScheme.error,
                           ),
@@ -386,7 +386,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
                         const SizedBox(height: 8),
                         Text(
                           'لطفاً دوباره تلاش کنید',
-                          style: GoogleFonts.vazirmatn(
+                          style: TextStyle(fontFamily: 'Vazirmatn',
                             fontSize: 14,
                             color: Theme.of(
                               context,
@@ -398,7 +398,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
                           onPressed: tvProvider.loadCountriesMetadata,
                           child: Text(
                             'تلاش مجدد',
-                            style: GoogleFonts.vazirmatn(),
+                            style: TextStyle(fontFamily: 'Vazirmatn',),
                           ),
                         ),
                       ],
@@ -443,7 +443,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
                           _countrySearchQuery.isEmpty
                               ? 'کشوری یافت نشد'
                               : 'کشوری با این نام یافت نشد',
-                          style: GoogleFonts.vazirmatn(
+                          style: TextStyle(fontFamily: 'Vazirmatn',
                             fontSize: 18,
                             color: Theme.of(context).colorScheme.onSurface,
                           ),
@@ -543,7 +543,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
               const SizedBox(width: 12),
               Text(
                 _selectedCountryName ?? '',
-                style: GoogleFonts.vazirmatn(
+                style: TextStyle(fontFamily: 'Vazirmatn',
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                 ),
@@ -574,7 +574,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
             },
             decoration: InputDecoration(
               hintText: 'جست‌وجوی کانال‌ها...',
-              hintStyle: GoogleFonts.vazirmatn(
+              hintStyle: TextStyle(fontFamily: 'Vazirmatn',
                 color: Theme.of(context).textTheme.bodyMedium?.color,
               ),
               prefixIcon: Icon(
@@ -624,7 +624,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
                       children: [
                         Text(
                           'دریافت فهرست شبکه‌ها با مشکل روبه‌رو شد.',
-                          style: GoogleFonts.vazirmatn(
+                          style: TextStyle(fontFamily: 'Vazirmatn',
                             fontSize: 16,
                             color: Theme.of(context).colorScheme.error,
                           ),
@@ -632,7 +632,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
                         const SizedBox(height: 8),
                         Text(
                           'لطفاً دوباره تلاش کنید',
-                          style: GoogleFonts.vazirmatn(
+                          style: TextStyle(fontFamily: 'Vazirmatn',
                             fontSize: 14,
                             color: Theme.of(
                               context,
@@ -646,7 +646,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
                           ),
                           child: Text(
                             'تلاش مجدد',
-                            style: GoogleFonts.vazirmatn(),
+                            style: TextStyle(fontFamily: 'Vazirmatn',),
                           ),
                         ),
                       ],
@@ -667,7 +667,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
                         const SizedBox(height: 16),
                         Text(
                           'کانالی برای این کشور یافت نشد',
-                          style: GoogleFonts.vazirmatn(
+                          style: TextStyle(fontFamily: 'Vazirmatn',
                             fontSize: 18,
                             color: Theme.of(context).colorScheme.onSurface,
                           ),
@@ -763,7 +763,7 @@ class _CountryCard extends StatelessWidget {
                   ? Center(
                       child: Text(
                         countryCode,
-                        style: GoogleFonts.vazirmatn(
+                        style: TextStyle(fontFamily: 'Vazirmatn',
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
                           color: Theme.of(
@@ -777,7 +777,7 @@ class _CountryCard extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               countryName,
-              style: GoogleFonts.vazirmatn(
+              style: TextStyle(fontFamily: 'Vazirmatn',
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
@@ -850,7 +850,7 @@ class _ChannelCard extends StatelessWidget {
               children: [
                 Text(
                   channel.name,
-                  style: GoogleFonts.vazirmatn(
+                  style: TextStyle(fontFamily: 'Vazirmatn',
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
@@ -867,7 +867,7 @@ class _ChannelCard extends StatelessWidget {
                       Chip(
                         label: Text(
                           'تلویزیون اینترنتی',
-                          style: GoogleFonts.vazirmatn(fontSize: 12),
+                          style: TextStyle(fontFamily: 'Vazirmatn',fontSize: 12),
                         ),
                         backgroundColor: Theme.of(
                           context,
@@ -877,7 +877,7 @@ class _ChannelCard extends StatelessWidget {
                       Chip(
                         label: Text(
                           'یوتیوب',
-                          style: GoogleFonts.vazirmatn(fontSize: 12),
+                          style: TextStyle(fontFamily: 'Vazirmatn',fontSize: 12),
                         ),
                         backgroundColor: Theme.of(
                           context,
@@ -894,7 +894,7 @@ class _ChannelCard extends StatelessWidget {
                       _playChannel(context, channel);
                     },
                     icon: const Icon(Icons.play_arrow),
-                    label: Text('پخش', style: GoogleFonts.vazirmatn()),
+                    label: Text('پخش', style: TextStyle(fontFamily: 'Vazirmatn',)),
                   ),
                 ),
               ],
@@ -931,7 +931,7 @@ class _ChannelCard extends StatelessWidget {
             SnackBar(
               content: Text(
                 'اجرای VLC ناموفق بود: ${error.message}',
-                style: GoogleFonts.vazirmatn(),
+                style: TextStyle(fontFamily: 'Vazirmatn',),
               ),
             ),
           );
@@ -951,7 +951,7 @@ class _ChannelCard extends StatelessWidget {
       SnackBar(
         content: Text(
           'برای این شبکه نشانی پخشی در دسترس نیست.',
-          style: GoogleFonts.vazirmatn(),
+          style: TextStyle(fontFamily: 'Vazirmatn',),
         ),
       ),
     );
@@ -972,7 +972,7 @@ class _ChannelCard extends StatelessWidget {
     } else if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('نمی‌توان پیوند را باز کرد.', style: GoogleFonts.vazirmatn()),
+          content: Text('نمی‌توان پیوند را باز کرد.', style: TextStyle(fontFamily: 'Vazirmatn',)),
         ),
       );
     }
