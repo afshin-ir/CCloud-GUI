@@ -98,12 +98,14 @@ class Source {
   final String quality;
   final String type;
   final String url;
+  final String size;
 
   Source({
     required this.id,
     required this.quality,
     required this.type,
     required this.url,
+    this.size = '',
   });
 
   factory Source.fromJson(Map<String, dynamic> json) {
@@ -112,11 +114,20 @@ class Source {
       quality: json['quality'] as String? ?? '',
       type: json['type'] as String? ?? '',
       url: json['url'] as String? ?? '',
+      size: (json['size'] ?? json['file_size'] ?? json['filesize'] ??
+              json['fileSize'] ?? json['bytes'] ?? '')
+          .toString(),
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {'id': id, 'quality': quality, 'type': type, 'url': url};
+    return {
+      'id': id,
+      'quality': quality,
+      'type': type,
+      'url': url,
+      'size': size,
+    };
   }
 }
 
