@@ -18,15 +18,35 @@ class TvChannel {
   });
 
   factory TvChannel.fromJson(Map<String, dynamic> json) {
+    // Current Famelack data groups stream URLs under "sources" and stores
+    // languages as a list. Keep support for the older TVGarden field names.
+    final sources = json['sources'] is Map
+        ? Map<String, dynamic>.from(json['sources'] as Map)
+        : <String, dynamic>{};
+
+    final streams = sources['streams'] ?? json['iptv_urls'] ?? const [];
+    final youtube = sources['youtube'] ?? json['youtube_urls'] ?? const [];
+    final languages = json['languages'];
+
     return TvChannel(
-      nanoid: json['nanoid'] as String,
-      name: json['name'] as String,
-      iptvUrls: List<String>.from(json['iptv_urls'] ?? []),
-      youtubeUrls: List<String>.from(json['youtube_urls'] ?? []),
-      language: json['language'] as String,
-      country: json['country'] as String,
-      isGeoBlocked: json['isGeoBlocked'] as bool,
+      nanoid: (json['nanoid'] ?? json['id'] ?? '').toString(),
+      name: (json['name'] ?? 'Unknown channel').toString(),
+      iptvUrls: _stringList(streams),
+      youtubeUrls: _stringList(youtube),
+      language: languages is List
+          ? languages.map((value) => value.toString()).join(', ')
+          : (json['language'] ?? '').toString(),
+      country: (json['country'] ?? '').toString(),
+      isGeoBlocked: json['isGeoBlocked'] == true,
     );
+  }
+
+  static List<String> _stringList(dynamic value) {
+    if (value is! List) return const [];
+    return value
+        .whereType<String>()
+        .where((url) => url.trim().isNotEmpty)
+        .toList();
   }
 
   Map<String, dynamic> toJson() {
