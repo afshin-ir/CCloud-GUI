@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../models/tv_channel.dart';
 import '../repositories/tv_repository.dart';
@@ -14,6 +15,7 @@ class TvProvider with ChangeNotifier {
   List<TvChannel> _channels = [];
   bool _isLoadingChannels = false;
   String? _channelsErrorMessage;
+  int _channelRequestId = 0;
 
   // Getters for countries
   Map<String, dynamic> get countriesMetadata => _countriesMetadata;
@@ -36,7 +38,8 @@ class TvProvider with ChangeNotifier {
     try {
       _countriesMetadata = await _repository.getCountriesMetadata();
     } catch (e) {
-      _countriesErrorMessage = 'دریافت اطلاعات تلویزیون زنده ناموفق بود. لطفاً اتصال اینترنت را بررسی کنید.';
+      _countriesErrorMessage =
+          'دریافت اطلاعات تلویزیون زنده ناموفق بود. لطفاً اتصال اینترنت را بررسی کنید.';
       _countriesMetadata = {};
     } finally {
       _isLoadingCountries = false;
@@ -44,10 +47,11 @@ class TvProvider with ChangeNotifier {
     }
   }
 
-  /// Load channels for a specific country
+  /// Load channels first, then attach logos in the background.
   Future<void> loadChannelsByCountry(String countryCode) async {
     if (_isLoadingChannels) return;
 
+    final requestId = ++_channelRequestId;
     _isLoadingChannels = true;
     _channelsErrorMessage = null;
     _channels = [];
@@ -56,11 +60,26 @@ class TvProvider with ChangeNotifier {
     try {
       _channels = await _repository.getChannelsByCountry(countryCode);
     } catch (e) {
-      _channelsErrorMessage = 'دریافت اطلاعات تلویزیون زنده ناموفق بود. لطفاً اتصال اینترنت را بررسی کنید.';
+      _channelsErrorMessage =
+          'دریافت اطلاعات تلویزیون زنده ناموفق بود. لطفاً اتصال اینترنت را بررسی کنید.';
       _channels = [];
     } finally {
       _isLoadingChannels = false;
       notifyListeners();
     }
+
+    if (_channels.isNotEmpty) {
+      unawaited(_loadChannelLogos(requestId, List<TvChannel>.from(_channels)));
+    }
+  }
+
+  Future<void> _loadChannelLogos(
+    int requestId,
+    List<TvChannel> channels,
+  ) async {
+    final channelsWithLogos = await _repository.addLogosToChannels(channels);
+    if (requestId != _channelRequestId) return;
+    _channels = channelsWithLogos;
+    notifyListeners();
   }
 }
