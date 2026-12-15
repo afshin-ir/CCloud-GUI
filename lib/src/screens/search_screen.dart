@@ -87,7 +87,7 @@ class _SearchScreenState extends State<SearchScreen> {
     final matches = <MediaItem>[];
 
     for (final item in allItems) {
-      final key = '\${item.type}:\${item.id}';
+      final key = '${item.type}:${item.id}';
       if (item.title.trim().isEmpty || !seen.add(key)) continue;
       if (_normalizeTitle(item.title).startsWith(normalizedQuery)) {
         matches.add(item);
