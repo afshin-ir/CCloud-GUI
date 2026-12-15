@@ -11,6 +11,16 @@ class PersianText {
     );
   }
 
+  /// Normalizes punctuation in Persian descriptions while preserving Persian digits.
+  static String description(Object? value) {
+    return digits(value).replaceAll(RegExp(r'[ \\t\\u00A0]*,'), '،');
+  }
+
+  /// Displays source formats in uppercase; digits in format names remain Latin.
+  static String format(Object? value) {
+    return (value?.toString() ?? '').trim().toUpperCase();
+  }
+
   /// Localizes common English duration units and hides missing API values.
   static String duration(Object? value) {
     final raw = (value?.toString() ?? '').trim();
