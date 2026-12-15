@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import '../models/media_item.dart';
 import '../utils/storage_utils.dart';
 import '../utils/persian_text.dart';
-import '../widgets/media_metadata_grid.dart';
 import '../providers/seasons_provider.dart';
 import '../platform/vlc_launcher.dart';
 
@@ -98,7 +97,6 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       body: Consumer<SeasonsProvider>(
@@ -176,96 +174,18 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                               ),
                             ),
                             const SizedBox(width: 20),
+                        Expanded(
+                          child: Text(
+                            PersianText.digits(_series.title),
+                            style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 24, fontWeight: FontWeight.bold, color: Theme.of(context).textTheme.titleLarge?.color),
+                          ),
+                        )
                             // Series details
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  // Series title with better styling
-                                  Text(
-                                    PersianText.digits(_series.title),
-                                    style: TextStyle(fontFamily: 'Vazirmatn',
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.bold,
-                                      color: Theme.of(context).textTheme.titleLarge?.color,
-                                      shadows: [
-                                        Shadow(
-                                          offset: const Offset(1, 1),
-                                          blurRadius: 3,
-                                          color: Colors.black.withOpacity(0.8),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  // Country and year with enhanced styling
-                                  Text(
-                                    _series.countries.isNotEmpty
-                                        ? '${_series.countries.map((c) => c.title).join(', ')} • ${PersianText.digits(_series.year)}'
-                                        : '${PersianText.digits(_series.year)}',
-                                    style: TextStyle(fontFamily: 'Vazirmatn',
-                                      fontSize: 16,
-                                      color: Theme.of(context).textTheme.bodyMedium?.color,
-                                      shadows: [
-                                        Shadow(
-                                          offset: const Offset(1, 1),
-                                          blurRadius: 2,
-                                          color: Colors.black.withOpacity(0.8),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(height: 16),
-                                  // Rating with enhanced styling
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 16,
-                                      vertical: 8,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: Colors.amber,
-                                      borderRadius: BorderRadius.circular(20),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.amber.withOpacity(0.4),
-                                          blurRadius: 8,
-                                          offset: const Offset(0, 2),
-                                        ),
-                                      ],
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        const Icon(
-                                          Icons.star,
-                                          color: Colors.white,
-                                          size: 24,
-                                        ),
-                                        const SizedBox(width: 8),
-                                        Text(
-                                          PersianText.digits(_series.imdb.toStringAsFixed(1)),
-                                          style: TextStyle(fontFamily: 'Vazirmatn',
-                                            fontSize: 20,
-                                            fontWeight: FontWeight.bold,
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
+                            ,
                           ],
                         ),
                       ),
-                      Positioned(
-                        left: 20,
-                        right: 20,
-                        bottom: 8,
-                        child: MediaMetadataGrid(item: _series),
-                      ),
+                      ,
                     ],
                   ),
                 ),
@@ -296,17 +216,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                           color: Theme.of(context).textTheme.bodyLarge?.color,
                         ),
                       ),
-                      if (_series.genres.isNotEmpty) ...[
-                        const SizedBox(height: 12),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: _series.genres.map((genre) => Chip(
-                            label: Text(genre.title, style: const TextStyle(fontFamily: 'Vazirmatn', fontSize: 12)),
-                            visualDensity: VisualDensity.compact,
-                          )).toList(),
-                        ),
-                      ],
+                      
                       const SizedBox(height: 24),
 
                       // Seasons section
