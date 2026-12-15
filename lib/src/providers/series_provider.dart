@@ -11,7 +11,7 @@ class SeriesProvider with ChangeNotifier {
   int _currentPage = 0;
   bool _hasMore = true;
   int _selectedGenreId = 0;
-  FilterType _selectedFilter = FilterType.defaultFilter;
+  FilterType _selectedFilter = FilterType.byYear;
 
   List<MediaItem> get series => _series;
   bool get isLoading => _isLoading;
