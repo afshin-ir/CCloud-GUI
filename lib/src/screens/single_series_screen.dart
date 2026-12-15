@@ -230,7 +230,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                                     _series.countries.isNotEmpty
                                         ? '${_series.countries.map((c) => c.title).join(', ')} • ${PersianText.digits(_series.year)}'
                                         : '${PersianText.digits(_series.year)}',
-                                    style: TextStyle(fontFamily: 'Vazirmatn',
+                                    style: GoogleFonts.vazirmatn(
                                       fontSize: 16,
                                       color: Colors.white70,
                                       shadows: [
@@ -271,7 +271,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                                         const SizedBox(width: 8),
                                         Text(
                                           PersianText.digits(_series.imdb.toStringAsFixed(1)),
-                                          style: TextStyle(fontFamily: 'Vazirmatn',
+                                          style: GoogleFonts.vazirmatn(
                                             fontSize: 20,
                                             fontWeight: FontWeight.bold,
                                             color: Colors.white,
@@ -302,7 +302,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                       if (_series.genres.isNotEmpty) ...[
                         Text(
                           'ژانرها',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
                             color: Theme.of(context).colorScheme.primary,
@@ -336,7 +336,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                               ),
                               child: Text(
                                 genre.title,
-                                style: TextStyle(fontFamily: 'Vazirmatn',
+                                style: GoogleFonts.vazirmatn(
                                   fontSize: 14,
                                   color: Theme.of(
                                     context,
@@ -353,7 +353,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                       // Description with enhanced styling
                       Text(
                         'توضیحات',
-                        style: TextStyle(fontFamily: 'Vazirmatn',
+                        style: GoogleFonts.vazirmatn(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                           color: Theme.of(context).colorScheme.primary,
@@ -362,7 +362,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                       const SizedBox(height: 12),
                       Text(
                         PersianText.description(_series.description),
-                        style: TextStyle(fontFamily: 'Vazirmatn',
+                        style: GoogleFonts.vazirmatn(
                           fontSize: 16,
                           height: 1.8,
                           color: Theme.of(context).textTheme.bodyLarge?.color,
@@ -381,7 +381,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                             children: [
                               Text(
                                 'خطا در بارگذاری فصل‌ها',
-                                style: TextStyle(fontFamily: 'Vazirmatn',
+                                style: GoogleFonts.vazirmatn(
                                   fontSize: 18,
                                   color: Theme.of(context).colorScheme.error,
                                 ),
@@ -389,7 +389,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                               const SizedBox(height: 10),
                               Text(
                                 seasonsProvider.errorMessage,
-                                style: TextStyle(fontFamily: 'Vazirmatn',
+                                style: GoogleFonts.vazirmatn(
                                   fontSize: 14,
                                   color: Theme.of(
                                     context,
@@ -403,7 +403,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                                 },
                                 child: Text(
                                   'تلاش مجدد',
-                                  style: TextStyle(fontFamily: 'Vazirmatn',fontSize: 16),
+                                  style: GoogleFonts.vazirmatn(fontSize: 16),
                                 ),
                               ),
                             ],
@@ -413,7 +413,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                       ] else if (seasonsProvider.seasons.isNotEmpty) ...[
                         Text(
                           'فصل‌ها',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
                             color: Theme.of(context).colorScheme.primary,
@@ -445,7 +445,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                               child: ExpansionTile(
                                 title: Text(
                                   PersianText.digits(season.title),
-                                  style: TextStyle(fontFamily: 'Vazirmatn',
+                                  style: GoogleFonts.vazirmatn(
                                     fontSize: 18,
                                     fontWeight: FontWeight.w600,
                                     color: Theme.of(
@@ -464,7 +464,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                                           ),
                                       title: Text(
                                         PersianText.digits(episode.title),
-                                        style: TextStyle(fontFamily: 'Vazirmatn',
+                                        style: GoogleFonts.vazirmatn(
                                           fontSize: 16,
                                           color: Theme.of(
                                             context,
@@ -473,7 +473,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                                       ),
                                       subtitle: Text(
                                         PersianText.duration(episode.duration),
-                                        style: TextStyle(fontFamily: 'Vazirmatn',
+                                        style: GoogleFonts.vazirmatn(
                                           fontSize: 14,
                                           color: Theme.of(
                                             context,
@@ -543,7 +543,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                   children: [
                     Text(
                       'گزینه‌های تماشا',
-                      style: TextStyle(fontFamily: 'Vazirmatn',
+                      style: GoogleFonts.vazirmatn(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
                       ),
@@ -568,7 +568,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                     children: [
                       Text(
                         episode.title,
-                        style: TextStyle(fontFamily: 'Vazirmatn',
+                        style: GoogleFonts.vazirmatn(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                         ),
@@ -577,7 +577,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                         const SizedBox(height: 8),
                         Text(
                           PersianText.description(episode.description),
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 16,
                             color: Theme.of(
                               context,
@@ -594,7 +594,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                 if (episode.sources.isNotEmpty) ...[
                   Text(
                     'کیفیت‌های موجود',
-                    style: TextStyle(fontFamily: 'Vazirmatn',
+                    style: GoogleFonts.vazirmatn(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
@@ -616,14 +616,14 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                               source.quality.isEmpty
                                   ? 'کیفیت پیشفرض'
                                   : source.quality,
-                              style: TextStyle(fontFamily: 'Vazirmatn',
+                              style: GoogleFonts.vazirmatn(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
                             subtitle: Text(
                               PersianText.format(source.type).isEmpty ? 'فرمت پیشفرض' : PersianText.format(source.type),
-                              style: TextStyle(fontFamily: 'Vazirmatn',
+                              style: GoogleFonts.vazirmatn(
                                 fontSize: 14,
                                 color: Theme.of(
                                   context,
@@ -671,7 +671,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                   children: [
                     Text(
                       'گزینه‌های تماشا',
-                      style: TextStyle(fontFamily: 'Vazirmatn',
+                      style: GoogleFonts.vazirmatn(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
                       ),
@@ -706,14 +706,14 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                             source.quality.isEmpty
                                 ? 'کیفیت پیشفرض'
                                 : source.quality,
-                            style: TextStyle(fontFamily: 'Vazirmatn',
+                            style: GoogleFonts.vazirmatn(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                           Text(
                             PersianText.format(source.type).isEmpty ? 'فرمت پیشفرض' : PersianText.format(source.type),
-                            style: TextStyle(fontFamily: 'Vazirmatn',
+                            style: GoogleFonts.vazirmatn(
                               fontSize: 16,
                               color: Theme.of(
                                 context,
@@ -757,7 +757,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                         ),
                         child: Text(
                           'پخش با VLC',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
@@ -789,7 +789,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                         ),
                         child: Text(
                           'کپی لینک',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
@@ -830,7 +830,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                         ),
                         child: Text(
                           'دانلود',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
@@ -857,7 +857,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                         ),
                         child: Text(
                           'اشتراک‌گذاری لینک',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),

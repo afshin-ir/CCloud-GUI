@@ -80,7 +80,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   },
                   decoration: InputDecoration(
                     hintText: 'جست‌وجوی فیلم و سریال…',
-                    hintStyle: TextStyle(fontFamily: 'Vazirmatn',
+                    hintStyle: GoogleFonts.vazirmatn(
                       color: Theme.of(context).textTheme.bodyMedium?.color,
                     ),
                     prefixIcon: IconButton(
@@ -137,7 +137,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         children: [
                           Text(
                             'جست‌وجو انجام نشد. لطفاً اتصال اینترنت را بررسی کنید.',
-                            style: TextStyle(fontFamily: 'Vazirmatn',
+                            style: GoogleFonts.vazirmatn(
                               fontSize: 16,
                               color: Theme.of(context).colorScheme.error,
                             ),
@@ -145,7 +145,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           const SizedBox(height: 8),
                           Text(
                             'لطفاً دوباره تلاش کنید',
-                            style: TextStyle(fontFamily: 'Vazirmatn',
+                            style: GoogleFonts.vazirmatn(
                               fontSize: 14,
                               color: Theme.of(
                                 context,
@@ -157,7 +157,7 @@ class _SearchScreenState extends State<SearchScreen> {
                             onPressed: searchProvider.triggerSearch,
                             child: Text(
                               'تلاش مجدد',
-                              style: TextStyle(fontFamily: 'Vazirmatn',),
+                              style: GoogleFonts.vazirmatn(),
                             ),
                           ),
                         ],
@@ -187,7 +187,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           const SizedBox(height: 16),
                           Text(
                             'نتیجه‌ای یافت نشد',
-                            style: TextStyle(fontFamily: 'Vazirmatn',
+                            style: GoogleFonts.vazirmatn(
                               fontSize: 18,
                               color: Theme.of(context).colorScheme.onSurface,
                             ),
@@ -195,7 +195,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           const SizedBox(height: 8),
                           Text(
                             'عبارت جست‌وجو را تغییر دهید',
-                            style: TextStyle(fontFamily: 'Vazirmatn',
+                            style: GoogleFonts.vazirmatn(
                               fontSize: 14,
                               color: Theme.of(
                                 context,
@@ -219,7 +219,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         const SizedBox(height: 16),
                         Text(
                           'جست‌وجوی فیلم و سریال',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 20,
                             color: Theme.of(context).colorScheme.onSurface,
                           ),
@@ -227,7 +227,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         const SizedBox(height: 8),
                         Text(
                           'برای شروع یک کلمه کلیدی وارد کنید',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 14,
                             color: Theme.of(
                               context,

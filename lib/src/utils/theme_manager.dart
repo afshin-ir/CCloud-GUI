@@ -107,7 +107,7 @@ class ThemeManager with ChangeNotifier {
           color: scheme.primary,
           fontWeight: FontWeight.w700,
         ),
-        unselectedLabelTextStyle: TextStyle(fontFamily: 'Vazirmatn',
+        unselectedLabelTextStyle: GoogleFonts.vazirmatn(
           fontSize: 14.5,
           color: scheme.onSurfaceVariant,
           fontWeight: FontWeight.w600,

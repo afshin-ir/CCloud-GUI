@@ -35,20 +35,19 @@ class BaseRepository {
       }).toList();
 
       final attempts = fallbackUris.map((uri) async {
-        try {
-          final response = await _client.get(uri).timeout(_helperTimeout);
-          if (response.statusCode == 200) return response.body;
-        } catch (_) {
-          // A failed helper must not prevent the other helper from responding.
+        final response = await _client.get(uri).timeout(_helperTimeout);
+        if (response.statusCode != 200) {
+          throw http.ClientException('Helper returned HTTP ${response.statusCode}', uri);
         }
-        return null;
+        return response.body;
       });
 
-      final results = await Future.wait(attempts);
-      for (final result in results) {
-        if (result != null) return result;
+      try {
+        // Return as soon as the first healthy helper responds.
+        return await Future.any(attempts);
+      } catch (_) {
+        throw Exception('All API servers failed. Primary error: $primaryError');
       }
-      throw Exception('All API servers failed. Primary error: $primaryError');
     }
   }
 }

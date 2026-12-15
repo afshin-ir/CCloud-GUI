@@ -201,7 +201,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                                 _movie.countries.isNotEmpty
                                     ? '${_movie.countries.map((c) => c.title).join(', ')} • ${PersianText.digits(_movie.year)}'
                                     : '${PersianText.digits(_movie.year)}',
-                                style: TextStyle(fontFamily: 'Vazirmatn',
+                                style: GoogleFonts.vazirmatn(
                                   fontSize: 16,
                                   color: Colors.white70,
                                   shadows: [
@@ -242,7 +242,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                                     const SizedBox(width: 8),
                                     Text(
                                       PersianText.digits(_movie.imdb.toStringAsFixed(1)),
-                                      style: TextStyle(fontFamily: 'Vazirmatn',
+                                      style: GoogleFonts.vazirmatn(
                                         fontSize: 20,
                                         fontWeight: FontWeight.bold,
                                         color: Colors.white,
@@ -273,7 +273,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                   if (_movie.genres.isNotEmpty) ...[
                     Text(
                       'ژانرها',
-                      style: TextStyle(fontFamily: 'Vazirmatn',
+                      style: GoogleFonts.vazirmatn(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                         color: Theme.of(context).colorScheme.primary,
@@ -307,7 +307,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                           ),
                           child: Text(
                             genre.title,
-                            style: TextStyle(fontFamily: 'Vazirmatn',
+                            style: GoogleFonts.vazirmatn(
                               fontSize: 14,
                               color: Theme.of(
                                 context,
@@ -324,7 +324,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                   // Description with enhanced styling
                   Text(
                     'توضیحات',
-                    style: TextStyle(fontFamily: 'Vazirmatn',
+                    style: GoogleFonts.vazirmatn(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: Theme.of(context).colorScheme.primary,
@@ -333,7 +333,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                   const SizedBox(height: 12),
                   Text(
                     PersianText.description(_movie.description),
-                    style: TextStyle(fontFamily: 'Vazirmatn',
+                    style: GoogleFonts.vazirmatn(
                       fontSize: 16,
                       height: 1.8,
                       color: Theme.of(context).textTheme.bodyLarge?.color,
@@ -345,7 +345,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                   if (_movie.sources.isNotEmpty) ...[
                     Text(
                       'کیفیت‌های موجود',
-                      style: TextStyle(fontFamily: 'Vazirmatn',
+                      style: GoogleFonts.vazirmatn(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                         color: Theme.of(context).colorScheme.primary,
@@ -381,7 +381,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                               ),
                               title: Text(
                                 source.quality,
-                                style: TextStyle(fontFamily: 'Vazirmatn',
+                                style: GoogleFonts.vazirmatn(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w600,
                                   color: Theme.of(
@@ -391,7 +391,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                               ),
                               subtitle: Text(
                                 PersianText.format(source.type).isEmpty ? 'فرمت پیشفرض' : PersianText.format(source.type),
-                                style: TextStyle(fontFamily: 'Vazirmatn',
+                                style: GoogleFonts.vazirmatn(
                                   fontSize: 14,
                                   color: Theme.of(
                                     context,
@@ -452,7 +452,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                   children: [
                     Text(
                       'گزینه‌های تماشا',
-                      style: TextStyle(fontFamily: 'Vazirmatn',
+                      style: GoogleFonts.vazirmatn(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
                       ),
@@ -485,14 +485,14 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                         children: [
                           Text(
                             source.quality,
-                            style: TextStyle(fontFamily: 'Vazirmatn',
+                            style: GoogleFonts.vazirmatn(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                           Text(
                             PersianText.format(source.type).isEmpty ? 'فرمت پیشفرض' : PersianText.format(source.type),
-                            style: TextStyle(fontFamily: 'Vazirmatn',
+                            style: GoogleFonts.vazirmatn(
                               fontSize: 16,
                               color: Theme.of(
                                 context,
@@ -536,7 +536,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                         ),
                         child: Text(
                           'پخش با VLC',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
@@ -568,7 +568,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                         ),
                         child: Text(
                           'کپی لینک',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
@@ -609,7 +609,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                         ),
                         child: Text(
                           'دانلود',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
@@ -638,7 +638,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                         ),
                         child: Text(
                           'اشتراک‌گذاری لینک',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),

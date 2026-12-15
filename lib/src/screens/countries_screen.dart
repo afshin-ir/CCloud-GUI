@@ -53,7 +53,7 @@ class _CountriesScreenState extends State<CountriesScreen> {
           const SizedBox(height: 24),
           Text(
             'کشور مورد نظر خود را انتخاب کنید',
-            style: TextStyle(fontFamily: 'Vazirmatn',
+            style: GoogleFonts.vazirmatn(
               fontSize: 16,
               color: Theme.of(context).textTheme.bodyMedium?.color,
             ),
@@ -68,7 +68,7 @@ class _CountriesScreenState extends State<CountriesScreen> {
             },
             decoration: InputDecoration(
               hintText: 'جستجوی کشورها...',
-              hintStyle: TextStyle(fontFamily: 'Vazirmatn',
+              hintStyle: GoogleFonts.vazirmatn(
                 color: Theme.of(context).textTheme.bodyMedium?.color,
               ),
               prefixIcon: Icon(
@@ -115,7 +115,7 @@ class _CountriesScreenState extends State<CountriesScreen> {
                       children: [
                         Text(
                           'دریافت فهرست کشورها با مشکل روبه‌رو شد.',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 16,
                             color: Theme.of(context).colorScheme.error,
                           ),
@@ -123,7 +123,7 @@ class _CountriesScreenState extends State<CountriesScreen> {
                         const SizedBox(height: 8),
                         Text(
                           'لطفاً دوباره تلاش کنید',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 14,
                             color: Theme.of(
                               context,
@@ -135,7 +135,7 @@ class _CountriesScreenState extends State<CountriesScreen> {
                           onPressed: countriesProvider.loadCountries,
                           child: Text(
                             'تلاش مجدد',
-                            style: TextStyle(fontFamily: 'Vazirmatn',),
+                            style: GoogleFonts.vazirmatn(),
                           ),
                         ),
                       ],
@@ -170,7 +170,7 @@ class _CountriesScreenState extends State<CountriesScreen> {
                           _searchQuery.isEmpty
                               ? 'کشوری یافت نشد'
                               : 'کشوری با این نام یافت نشد',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 18,
                             color: Theme.of(context).colorScheme.onSurface,
                           ),
@@ -252,7 +252,7 @@ class _CountriesScreenState extends State<CountriesScreen> {
               const SizedBox(width: 12),
               Text(
                 _selectedCountry!.title,
-                style: TextStyle(fontFamily: 'Vazirmatn',
+                style: GoogleFonts.vazirmatn(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                 ),
@@ -293,7 +293,7 @@ class _CountriesScreenState extends State<CountriesScreen> {
                       children: [
                         Text(
                           'دریافت فیلم‌ها و سریال‌های این کشور با مشکل روبه‌رو شد.',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 16,
                             color: Theme.of(context).colorScheme.error,
                           ),
@@ -301,7 +301,7 @@ class _CountriesScreenState extends State<CountriesScreen> {
                         const SizedBox(height: 8),
                         Text(
                           'لطفاً دوباره تلاش کنید',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 14,
                             color: Theme.of(
                               context,
@@ -316,7 +316,7 @@ class _CountriesScreenState extends State<CountriesScreen> {
                           ),
                           child: Text(
                             'تلاش مجدد',
-                            style: TextStyle(fontFamily: 'Vazirmatn',),
+                            style: GoogleFonts.vazirmatn(),
                           ),
                         ),
                       ],
@@ -337,7 +337,7 @@ class _CountriesScreenState extends State<CountriesScreen> {
                         const SizedBox(height: 16),
                         Text(
                           'محتوایی برای این کشور یافت نشد',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
+                          style: GoogleFonts.vazirmatn(
                             fontSize: 18,
                             color: Theme.of(context).colorScheme.onSurface,
                           ),
@@ -475,7 +475,7 @@ class _CountryCard extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               country.title,
-              style: TextStyle(fontFamily: 'Vazirmatn',
+              style: GoogleFonts.vazirmatn(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
