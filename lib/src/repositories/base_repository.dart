@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:http/http.dart' as http;
 
 class BaseRepository {
@@ -42,12 +43,33 @@ class BaseRepository {
         return response.body;
       });
 
-      try {
-        // Return as soon as the first healthy helper responds.
-        return await Future.any(attempts);
-      } catch (_) {
-        throw Exception('All API servers failed. Primary error: $primaryError');
+      final completer = Completer<String>();
+      var remaining = fallbackUris.length;
+
+      void markFailed() {
+        remaining--;
+        if (remaining == 0 && !completer.isCompleted) {
+          completer.completeError(
+            Exception('All API servers failed. Primary error: $primaryError'),
+          );
+        }
       }
+
+      for (final uri in fallbackUris) {
+        _client.get(uri).timeout(_helperTimeout).then((response) {
+          if (response.statusCode == 200) {
+            if (!completer.isCompleted) completer.complete(response.body);
+          } else {
+            markFailed();
+          }
+        }, onError: (Object _) {
+          markFailed();
+        });
+      }
+
+      // The first successful helper wins; a fast failure from another helper
+      // does not prevent a slower healthy server from returning its response.
+      return await completer.future;
     }
   }
 }
