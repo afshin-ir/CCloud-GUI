@@ -68,6 +68,8 @@ class TvRepository {
         return logoUrl == null ? channel : channel.copyWith(logoUrl: logoUrl);
       }).toList();
     } catch (_) {
+      // Allow a later country selection to retry if the catalogue is offline.
+      _channelLogoIndex = null;
       // Logos are optional decoration; playback must work without them.
       return channels;
     }
