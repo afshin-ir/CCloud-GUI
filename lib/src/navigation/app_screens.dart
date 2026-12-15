@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-enum AppScreen { movies, series, search, countries, livetv, favorites, settings }
+enum AppScreen { movies, series, search, countries, livetv, favorites }
 
 extension AppScreenExtension on AppScreen {
   String get route {
@@ -13,8 +13,6 @@ extension AppScreenExtension on AppScreen {
         return '/search';
       case AppScreen.favorites:
         return '/favorites';
-      case AppScreen.settings:
-        return '/settings';
       case AppScreen.countries:
         return '/countries';
       case AppScreen.livetv:
@@ -36,8 +34,6 @@ extension AppScreenExtension on AppScreen {
         return 'کشورها';
       case AppScreen.livetv:
         return 'تلویزیون زنده';
-      case AppScreen.settings:
-        return 'تنظیمات';
     }
   }
 
@@ -55,8 +51,6 @@ extension AppScreenExtension on AppScreen {
         return Icons.flag;
       case AppScreen.livetv:
         return Icons.live_tv;
-      case AppScreen.settings:
-        return Icons.settings;
     }
   }
 
