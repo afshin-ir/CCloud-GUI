@@ -358,7 +358,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
   }
 
   Widget _buildPlotSection() {
-    return FutureBuilder<String?>(
+    return FutureBuilder<Map<String, String>?>(
       future: _plotFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
