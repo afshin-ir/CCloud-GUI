@@ -3,41 +3,52 @@ import 'package:http/http.dart' as http;
 import '../models/tv_channel.dart';
 
 class TvRepository {
-  static const String _countriesMetadataUrl =
-      'https://raw.githubusercontent.com/TVGarden/tv-garden-channel-list/refs/heads/main/channels/raw/countries_metadata.json';
+  // TVGarden's original dataset was archived and its maintained successor is
+  // Famelack's public dataset.
+  static const String _baseUrl =
+      'https://raw.githubusercontent.com/famelack/famelack-data/main/tv';
 
-  /// Fetch all countries metadata
+  static const Duration _requestTimeout = Duration(seconds: 20);
+
+  /// Fetch all countries metadata from the maintained Famelack dataset.
   Future<Map<String, dynamic>> getCountriesMetadata() async {
+    final uri = Uri.parse('$_baseUrl/countries_metadata.json');
     try {
-      final response = await http.get(Uri.parse(_countriesMetadataUrl));
-      if (response.statusCode == 200) {
-        return json.decode(response.body) as Map<String, dynamic>;
-      } else {
-        throw Exception(
-          'Failed to load countries metadata: ${response.statusCode}',
-        );
+      final response = await http.get(uri).timeout(_requestTimeout);
+      if (response.statusCode != 200) {
+        throw Exception('HTTP ${response.statusCode} while loading countries');
       }
+
+      final decoded = jsonDecode(response.body);
+      if (decoded is! Map<String, dynamic>) {
+        throw const FormatException('Countries metadata is not a JSON object');
+      }
+      return decoded;
     } catch (e) {
-      throw Exception('Error fetching countries metadata: $e');
+      throw Exception('Could not fetch countries metadata from $uri: $e');
     }
   }
 
-  /// Fetch channels for a specific country
+  /// Fetch channels for a specific country.
   Future<List<TvChannel>> getChannelsByCountry(String countryCode) async {
+    final code = countryCode.toLowerCase();
+    final uri = Uri.parse('$_baseUrl/countries/$code.json');
     try {
-      final url =
-          'https://raw.githubusercontent.com/TVGarden/tv-garden-channel-list/refs/heads/main/channels/raw/countries/${countryCode.toLowerCase()}.json';
-      final response = await http.get(Uri.parse(url));
-      if (response.statusCode == 200) {
-        final List<dynamic> jsonData = json.decode(response.body);
-        return jsonData.map((item) => TvChannel.fromJson(item)).toList();
-      } else {
-        throw Exception(
-          'Failed to load channels for country $countryCode: ${response.statusCode}',
-        );
+      final response = await http.get(uri).timeout(_requestTimeout);
+      if (response.statusCode != 200) {
+        throw Exception('HTTP ${response.statusCode} while loading $code');
       }
+
+      final decoded = jsonDecode(response.body);
+      if (decoded is! List) {
+        throw const FormatException('Country channels are not a JSON array');
+      }
+      return decoded
+          .whereType<Map<String, dynamic>>()
+          .map(TvChannel.fromJson)
+          .toList();
     } catch (e) {
-      throw Exception('Error fetching channels for country $countryCode: $e');
+      throw Exception('Could not fetch channels for $code from $uri: $e');
     }
   }
 }
