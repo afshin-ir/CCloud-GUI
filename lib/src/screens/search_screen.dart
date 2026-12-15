@@ -12,7 +12,9 @@ import '../screens/single_movie_screen.dart';
 import '../screens/single_series_screen.dart';
 
 class SearchScreen extends StatefulWidget {
-  const SearchScreen({super.key});
+  final bool embedded;
+
+  const SearchScreen({super.key, this.embedded = false});
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
@@ -148,14 +150,15 @@ class _SearchScreenState extends State<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(20.0),
+    final content = Padding(
+        padding: EdgeInsets.all(widget.embedded ? 0 : 20.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('جست‌وجو', style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 28, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 24),
+            if (!widget.embedded) ...[
+              Text('جست‌وجو', style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 28, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 24),
+            ],
             Consumer3<SearchProvider, MovieProvider, SeriesProvider>(
               builder: (context, searchProvider, movieProvider, seriesProvider, child) {
                 return TextField(
@@ -266,8 +269,8 @@ class _SearchScreenState extends State<SearchScreen> {
               },
             ),
             const SizedBox(height: 24),
-            Expanded(
-              child: Consumer<SearchProvider>(
+            if (!widget.embedded)
+              Expanded(child: Consumer<SearchProvider>(
                 builder: (context, searchProvider, child) {
                   if (searchProvider.isLoading) return const Center(child: CircularProgressIndicator());
 
@@ -323,11 +326,80 @@ class _SearchScreenState extends State<SearchScreen> {
                   );
                 },
               ),
-            ),
+            ))
+            else
+              Consumer<SearchProvider>(
+                builder: (context, provider, child) {
+                  final showResults = provider.isLoading ||
+                      provider.hasSearched ||
+                      provider.errorMessage != null ||
+                      provider.searchResults.isNotEmpty ||
+                      provider.localSearchResults.isNotEmpty;
+                  if (!showResults) return const SizedBox.shrink();
+                  return SizedBox(height: 360, child: Consumer<SearchProvider>(
+                builder: (context, searchProvider, child) {
+                  if (searchProvider.isLoading) return const Center(child: CircularProgressIndicator());
+
+                  if (searchProvider.localSearchResults.isNotEmpty) {
+                    return _buildLocalSearchResultsGrid(
+                      searchProvider.localSearchResults,
+                      searchProvider,
+                    );
+                  }
+
+                  if (searchProvider.errorMessage != null) {
+                    return Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.cloud_off_outlined, size: 42, color: Theme.of(context).colorScheme.error),
+                          const SizedBox(height: 14),
+                          Text(_friendlySearchError(searchProvider.errorMessage!), textAlign: TextAlign.center, style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 16, color: Theme.of(context).colorScheme.error)),
+                          const SizedBox(height: 16),
+                          ElevatedButton(onPressed: searchProvider.triggerSearch, child: Text('تلاش دوباره', style: TextStyle(fontFamily: 'Vazirmatn'))),
+                        ],
+                      ),
+                    );
+                  }
+
+                  if (searchProvider.searchResults.isNotEmpty) return _buildSearchResultsGrid(searchProvider.searchResults);
+                  if (searchProvider.hasSearched && searchProvider.searchQuery.isNotEmpty && !searchProvider.isLoading) {
+                    return Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.search_off, size: 48, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                          const SizedBox(height: 16),
+                          Text('نتیجه‌ای یافت نشد', style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 18, color: Theme.of(context).colorScheme.onSurface)),
+                          const SizedBox(height: 8),
+                          Text('عبارت جست‌وجو را تغییر دهید', style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 14, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+                        ],
+                      ),
+                    );
+                  }
+
+                  return Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.search, size: 48, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                        const SizedBox(height: 16),
+                        Text('جست‌وجوی فیلم و سریال', style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 20, color: Theme.of(context).colorScheme.onSurface)),
+                        const SizedBox(height: 8),
+                        Text('برای شروع یک کلمهٔ کلیدی وارد کنید', style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 14, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ));
+                },
+              ),,
           ],
         ),
       ),
     );
+    return widget.embedded ? content : Scaffold(body: content);
   }
 
   Widget _buildLocalSearchResultsGrid(
