@@ -162,7 +162,15 @@ class _SearchScreenState extends State<SearchScreen> {
                   },
                   onSubmitted: (value) {
                     setState(() => _showSuggestions = false);
-                    if (value.trim().isNotEmpty) searchProvider.triggerSearch();
+                    if (value.trim().isNotEmpty) {
+                      searchProvider.triggerSearch(
+                        localItems: [
+                          ...movieProvider.movies,
+                          ...seriesProvider.series,
+                          ..._storedSuggestions,
+                        ],
+                      );
+                    }
                   },
                   decoration: InputDecoration(
                     hintText: 'جست‌وجوی فیلم و سریال…',
@@ -171,7 +179,15 @@ class _SearchScreenState extends State<SearchScreen> {
                       icon: Icon(Icons.search, color: Theme.of(context).iconTheme.color),
                       onPressed: () {
                         setState(() => _showSuggestions = false);
-                        if (_searchController.text.trim().isNotEmpty) searchProvider.triggerSearch();
+                        if (_searchController.text.trim().isNotEmpty) {
+                          searchProvider.triggerSearch(
+                            localItems: [
+                              ...movieProvider.movies,
+                              ...seriesProvider.series,
+                              ..._storedSuggestions,
+                            ],
+                          );
+                        }
                       },
                     ),
                     suffixIcon: searchProvider.searchQuery.isNotEmpty
@@ -246,6 +262,13 @@ class _SearchScreenState extends State<SearchScreen> {
                 builder: (context, searchProvider, child) {
                   if (searchProvider.isLoading) return const Center(child: CircularProgressIndicator());
 
+                  if (searchProvider.localSearchResults.isNotEmpty) {
+                    return _buildLocalSearchResultsGrid(
+                      searchProvider.localSearchResults,
+                      searchProvider,
+                    );
+                  }
+
                   if (searchProvider.errorMessage != null) {
                     return Center(
                       child: Column(
@@ -295,6 +318,48 @@ class _SearchScreenState extends State<SearchScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildLocalSearchResultsGrid(
+    List<MediaItem> items,
+    SearchProvider searchProvider,
+  ) {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Align(
+            alignment: Alignment.centerRight,
+            child: Text(
+              'نتایج از فهرست بارگذاری‌شده و موارد ذخیره‌شده',
+              style: TextStyle(
+                fontFamily: 'Vazirmatn',
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+                fontSize: 13,
+              ),
+            ),
+          ),
+        ),
+        Expanded(
+          child: GridView.builder(
+            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: 220,
+              childAspectRatio: 0.68,
+              crossAxisSpacing: 16,
+              mainAxisSpacing: 16,
+            ),
+            itemCount: items.length,
+            itemBuilder: (context, index) {
+              final item = items[index];
+              return MediaCard(
+                mediaItem: item,
+                onTap: () => _openSuggestion(context, item, searchProvider),
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 
