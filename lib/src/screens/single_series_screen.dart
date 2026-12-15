@@ -185,7 +185,6 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                           ],
                         ),
                       ),
-                      ,
                     ],
                   ),
                 ),
