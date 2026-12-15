@@ -55,6 +55,30 @@ class PersianText {
     return raw.replaceAll(RegExp(r'\s*(?:\.{1,}|…|،|,)\s*'), ' و ');
   }
 
+  static String fileSize(Object? rawValue) {
+    final value = (rawValue?.toString() ?? '').trim();
+    if (value.isEmpty) return '';
+    final normalized = value.replaceAll(',', '.');
+    final unitMatch = RegExp(
+      r'(kb|kib|mb|mib|gb|gib|bytes?|بایت|کیلوبایت|مگابایت|گیگابایت)',
+      caseSensitive: false,
+    ).firstMatch(normalized);
+    final numberMatch = RegExp(r'\\d+(?:\\.\\d+)?').firstMatch(normalized);
+    if (numberMatch == null) return value;
+    final amount = double.tryParse(numberMatch.group(0)!);
+    if (amount == null) return value;
+    final unit = unitMatch?.group(0).toLowerCase() ?? 'bytes';
+    final mb = (unit == 'gb' || unit == 'gib' || unit == 'گیگابایت')
+        ? amount * 1024
+        : (unit == 'kb' || unit == 'kib' || unit == 'کیلوبایت')
+            ? amount / 1024
+            : (unit == 'mb' || unit == 'mib' || unit == 'مگابایت')
+                ? amount
+                : amount / (1024 * 1024);
+    final shown = mb >= 10 ? mb.round().toString() : mb.toStringAsFixed(1);
+    return '${digits(shown)} مگابایت';
+  }
+
   static String format(Object? value) => (value?.toString() ?? '').trim().toUpperCase();
 
   static String duration(Object? value) {
