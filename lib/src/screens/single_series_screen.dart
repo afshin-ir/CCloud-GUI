@@ -107,7 +107,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
             slivers: [
               // Series header with parallax effect
               SliverAppBar(
-                expandedHeight: 720,
+                expandedHeight: 610,
                 pinned: true,
                 stretch: true,
                 backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -137,7 +137,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                       // No decorative backdrop: keep the header focused on the poster.
                       // Series poster and details overlay
                       Positioned(
-                        bottom: 390,
+                        bottom: 285,
                         left: 20,
                         right: 20,
                         child: Row(
