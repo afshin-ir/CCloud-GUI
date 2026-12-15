@@ -106,7 +106,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
             slivers: [
               // Series header with parallax effect
               SliverAppBar(
-                expandedHeight: 610,
+                expandedHeight: 300,
                 pinned: true,
                 stretch: true,
                 backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -136,7 +136,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                       // No decorative backdrop: keep the header focused on the poster.
                       // Series poster and details overlay
                       Positioned(
-                        bottom: 285,
+                        bottom: 18,
                         left: 20,
                         right: 20,
                         child: Row(
@@ -193,13 +193,13 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
               // Content below the header
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // Description with enhanced styling
                       Text(
-                        'توضیحات',
+                        'خلاصهٔ داستان',
                         style: TextStyle(fontFamily: 'Vazirmatn',
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
@@ -216,7 +216,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                         ),
                       ),
                       
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 14),
 
                       // Seasons section
                       if (seasonsProvider.isLoading &&
@@ -469,6 +469,16 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
+                            subtitle: PersianText.fileSize(source.size).isEmpty
+                                ? null
+                                : Text(
+                                    PersianText.fileSize(source.size),
+                                    style: TextStyle(
+                                      fontFamily: 'Vazirmatn',
+                                      fontSize: 13,
+                                      color: Theme.of(context).textTheme.bodySmall?.color,
+                                    ),
+                                  ),
                             
                             trailing: const Icon(Icons.arrow_forward_ios),
                             onTap: () {
