@@ -104,9 +104,12 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                 fit: StackFit.expand,
                 children: [
                   // Background cover image with parallax effect
+                  Container(color: Colors.black),
                   Image.network(
                     _movie.cover,
-                    fit: BoxFit.cover,
+                    fit: BoxFit.contain,
+                    alignment: Alignment.center,
+                    filterQuality: FilterQuality.medium,
                     errorBuilder: (context, error, stackTrace) => Container(
                       color: Colors.black26,
                       alignment: Alignment.center,
