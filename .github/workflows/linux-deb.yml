@@ -1,4 +1,4 @@
-name: Linux DEB package # refreshed after removing the unused settings section
+name: Linux DEB package # refreshed after fixing the live TV data source
 
 on:
   push:
