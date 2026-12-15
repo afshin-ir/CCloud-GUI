@@ -67,7 +67,8 @@ class MediaMetadataGrid extends StatelessWidget {
       ),
       itemBuilder: (context, index) {
         final entry = metadata[index];
-        final value = entry.value.trim().isEmpty ? '—' : PersianText.digits(entry.value.trim());
+        final rawValue = entry.value.trim();
+        final value = rawValue.isEmpty ? '—' : (entry.key == 'کیفیت' ? rawValue : PersianText.digits(rawValue));
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           decoration: BoxDecoration(
