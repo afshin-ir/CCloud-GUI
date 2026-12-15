@@ -267,6 +267,17 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                       color: Theme.of(context).textTheme.bodyLarge?.color,
                     ),
                   ),
+                  if (_movie.genres.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: _movie.genres.map((genre) => Chip(
+                        label: Text(genre.title, style: const TextStyle(fontFamily: 'Vazirmatn', fontSize: 12)),
+                        visualDensity: VisualDensity.compact,
+                      )).toList(),
+                    ),
+                  ],
                   const SizedBox(height: 24),
 
                   // Sources/Quality options with enhanced styling
