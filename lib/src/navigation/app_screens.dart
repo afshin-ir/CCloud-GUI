@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-enum AppScreen { movies, series, search, countries, favorites }
+enum AppScreen { movies, series, countries, favorites }
 
 extension AppScreenExtension on AppScreen {
   String get route {
@@ -9,8 +9,6 @@ extension AppScreenExtension on AppScreen {
         return '/movies';
       case AppScreen.series:
         return '/series';
-      case AppScreen.search:
-        return '/search';
       case AppScreen.favorites:
         return '/favorites';
       case AppScreen.countries:
@@ -24,8 +22,6 @@ extension AppScreenExtension on AppScreen {
         return 'فیلم‌ها';
       case AppScreen.series:
         return 'سریال‌ها';
-      case AppScreen.search:
-        return 'جست‌وجو';
       case AppScreen.favorites:
         return 'علاقه‌مندی‌ها';
       case AppScreen.countries:
@@ -39,8 +35,6 @@ extension AppScreenExtension on AppScreen {
         return Icons.movie;
       case AppScreen.series:
         return Icons.tv;
-      case AppScreen.search:
-        return Icons.search;
       case AppScreen.favorites:
         return Icons.favorite;
       case AppScreen.countries:
