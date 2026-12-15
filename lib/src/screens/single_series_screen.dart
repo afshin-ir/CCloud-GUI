@@ -97,6 +97,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       body: Consumer<SeasonsProvider>(
@@ -180,8 +181,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                             style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 24, fontWeight: FontWeight.bold, color: Theme.of(context).textTheme.titleLarge?.color),
                           ),
                         )
-                            // Series details
-                            ,
+                        ,
                           ],
                         ),
                       ),
