@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:share_plus/share_plus.dart';
 import '../models/media_item.dart';
 import '../utils/storage_utils.dart';
 import '../utils/persian_text.dart';
@@ -770,7 +768,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                           ),
                         ),
                         child: Text(
-                          'کپی لینک',
+                          'کپی لینک دانلود',
                           style: TextStyle(fontFamily: 'Vazirmatn',
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -782,72 +780,6 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                 ),
                 const SizedBox(height: 15),
 
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: () async {
-                          Navigator.pop(context);
-                          final Uri url = Uri.parse(source.url);
-                          if (await canLaunchUrl(url)) {
-                            await launchUrl(
-                              url,
-                              mode: LaunchMode.externalApplication,
-                            );
-                          } else {
-                            if (context.mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('نمی‌توان لینک را دانلود کرد'),
-                                ),
-                              );
-                            }
-                          }
-                        },
-                        style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                        ),
-                        child: Text(
-                          'دانلود',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 15),
-
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: () {
-                          Navigator.pop(context);
-                          Share.share(source.url);
-                        },
-                        style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                        ),
-                        child: Text(
-                          'اشتراک‌گذاری لینک',
-                          style: TextStyle(fontFamily: 'Vazirmatn',
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
                 const SizedBox(height: 10),
               ],
             ),
