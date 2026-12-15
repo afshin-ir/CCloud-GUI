@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/media_item.dart';
+import '../utils/persian_text.dart';
 
 class ModernGenreDropdown extends StatelessWidget {
   final int selectedGenreId;
@@ -17,8 +18,9 @@ class ModernGenreDropdown extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final selectedGenre = genres.where((genre) => genre.id == selectedGenreId);
-    final selectedTitle =
-        selectedGenre.isEmpty ? 'همهٔ ژانرها' : selectedGenre.first.title;
+    final selectedTitle = selectedGenre.isEmpty
+        ? 'همهٔ ژانرها'
+        : PersianText.digits(selectedGenre.first.title);
 
     return SizedBox(
       width: 220,
@@ -42,7 +44,7 @@ class ModernGenreDropdown extends StatelessWidget {
             (genre) => _genreItem(
               context,
               genre.id,
-              genre.title,
+              PersianText.digits(genre.title),
               selectedGenreId == genre.id,
             ),
           ),
