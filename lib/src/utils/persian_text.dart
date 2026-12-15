@@ -67,7 +67,7 @@ class PersianText {
     if (numberMatch == null) return value;
     final amount = double.tryParse(numberMatch.group(0)!);
     if (amount == null) return value;
-    final unit = unitMatch?.group(0).toLowerCase() ?? 'bytes';
+    final unit = unitMatch?.group(0)?.toLowerCase() ?? 'bytes';
     final mb = (unit == 'gb' || unit == 'gib' || unit == 'گیگابایت')
         ? amount * 1024
         : (unit == 'kb' || unit == 'kib' || unit == 'کیلوبایت')
