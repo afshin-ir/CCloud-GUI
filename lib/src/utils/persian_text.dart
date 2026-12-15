@@ -31,10 +31,12 @@ class PersianText {
     return normalized.split('\n').map((line) {
       final trimmed = line.trimLeft();
       if (trimmed.startsWith('کیفیت:')) {
-        return _latinDigits(line).replaceAll(
-          RegExp(r'\s*(?:\.{2,}|…)\s*'),
-          ' و ',
-        );
+        final separator = line.indexOf('کیفیت:') + 'کیفیت:'.length;
+        return line.substring(0, separator) + ' ' +
+            quality(line.substring(separator));
+      }
+      if (line.contains('زیرنویس چسبیده فارسی')) {
+        return line.replaceAll('زیرنویس چسبیده فارسی', 'زیرنویس چسبیده: فارسی');
       }
       if (trimmed.startsWith('حجم:')) {
         return line.replaceAll('+', ' و ');
@@ -45,11 +47,54 @@ class PersianText {
 
   /// Formats source quality with Latin digits and Persian conjunctions.
   static String quality(Object? value) {
+    final raw = _latinDigits((value?.toString() ?? '').trim());
+    if (raw.isEmpty) return '';
+
+    // API values may be "720", "720P", or a dotted list such as
+    // "480...720...1080". Always display complete quality labels.
+    final matches = RegExp(r'\d+\s*[pP]?').allMatches(raw).toList();
+    if (matches.isNotEmpty) {
+      final labels = matches
+          .map((match) {
+            final digits = match.group(0)!.replaceAll(RegExp(r'\s*[pP]?
+
+  /// Displays source formats in uppercase; digits in format names remain Latin.
+  static String format(Object? value) {
+    return (value?.toString() ?? '').trim().toUpperCase();
+  }
+
+  /// Localizes common English duration units and hides missing API values.
+  static String duration(Object? value) {
     final raw = (value?.toString() ?? '').trim();
-    return _latinDigits(raw).replaceAll(
-      RegExp(r'\s*(?:\.{2,}|…)\s*'),
-      ' و ',
-    );
+    if (raw.isEmpty ||
+        const {'na', 'n/a', 'null', 'none', 'unknown', '-', '--'}
+            .contains(raw.toLowerCase())) {
+      return '';
+    }
+
+    final normalized = raw
+        .replaceAll(
+          RegExp(r'\bmin(?:ute)?s?\b', caseSensitive: false),
+          'دقیقه',
+        )
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+
+    if (const {'na', 'n/a', 'null', 'none', 'unknown'}
+        .contains(normalized.toLowerCase())) {
+      return '';
+    }
+    return digits(normalized);
+  }
+}
+, caseSensitive: false), '');
+            return '${digits}P';
+          })
+          .toList();
+      return labels.join(' و ');
+    }
+
+    return raw.replaceAll(RegExp(r'\s*(?:\.{1,}|…|،|,)\s*'), ' و ');
   }
 
   /// Displays source formats in uppercase; digits in format names remain Latin.
