@@ -296,6 +296,17 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                           color: Theme.of(context).textTheme.bodyLarge?.color,
                         ),
                       ),
+                      if (_series.genres.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: _series.genres.map((genre) => Chip(
+                            label: Text(genre.title, style: const TextStyle(fontFamily: 'Vazirmatn', fontSize: 12)),
+                            visualDensity: VisualDensity.compact,
+                          )).toList(),
+                        ),
+                      ],
                       const SizedBox(height: 24),
 
                       // Seasons section
