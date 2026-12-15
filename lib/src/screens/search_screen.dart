@@ -289,7 +289,6 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
           ],
         ),
-      ),
     );
     return widget.embedded ? content : Scaffold(body: content);
   }
