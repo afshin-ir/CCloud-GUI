@@ -199,7 +199,6 @@ class _MediaActionsSheetState extends State<MediaActionsSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final mediaTitle = PersianText.digits(widget.media.title);
     final movieSources = _playableSources(widget.media.sources);
 
     final content = _isSeries
