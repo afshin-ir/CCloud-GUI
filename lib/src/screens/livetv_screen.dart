@@ -815,27 +815,34 @@ class _ChannelCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      elevation: 0,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Channel image/header
+          // Show the broadcaster's logo when one is available.
           Container(
-            height: 120,
+            height: 126,
+            width: double.infinity,
+            padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(12),
+                top: Radius.circular(16),
               ),
-              color: Theme.of(context).colorScheme.primaryContainer,
+              color: Theme.of(context).colorScheme.surfaceContainerHighest,
             ),
-            child: Center(
-              child: Icon(
-                channel.hasYoutube ? Icons.play_circle_fill : Icons.live_tv,
-                size: 48,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-            ),
+            child: channel.logoUrl == null
+                ? _buildFallbackLogo(context)
+                : Image.network(
+                    channel.logoUrl!,
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) =>
+                        _buildFallbackLogo(context),
+                  ),
           ),
           Padding(
             padding: const EdgeInsets.all(12),
@@ -899,6 +906,16 @@ class _ChannelCard extends StatelessWidget {
     );
   }
 
+  Widget _buildFallbackLogo(BuildContext context) {
+    return Center(
+      child: Icon(
+        channel.hasYoutube ? Icons.play_circle_fill : Icons.live_tv,
+        size: 48,
+        color: Theme.of(context).colorScheme.primary,
+      ),
+    );
+  }
+
   Future<void> _playChannel(BuildContext context, TvChannel channel) async {
     // IPTV is the preferred source: open it directly in VLC without an
     // intermediate choice sheet or an in-app player.
@@ -909,12 +926,12 @@ class _ChannelCard extends StatelessWidget {
           ['--started-from-file', channel.iptvUrls.first],
           mode: ProcessStartMode.detached,
         );
-      } on ProcessException {
+      } on ProcessException catch (error) {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                'VLC نصب نیست یا اجرا نمی‌شود. ابتدا VLC را نصب کنید.',
+                'اجرای VLC ناموفق بود: ${error.message}',
                 style: GoogleFonts.vazirmatn(),
               ),
             ),
