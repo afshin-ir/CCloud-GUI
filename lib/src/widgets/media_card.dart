@@ -7,12 +7,14 @@ class MediaCard extends StatefulWidget {
   final MediaItem mediaItem;
   final VoidCallback onTap;
   final bool showFavoriteButton;
+  final bool isNew;
 
   const MediaCard({
     super.key,
     required this.mediaItem,
     required this.onTap,
     this.showFavoriteButton = true,
+    this.isNew = false,
   });
 
   @override
@@ -186,6 +188,28 @@ class _MediaCardState extends State<MediaCard> {
                 ),
               ),
             ),
+            if (widget.isNew)
+              Positioned(
+                top: 52,
+                left: 10,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primary,
+                    borderRadius: BorderRadius.circular(7),
+                  ),
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                    child: Text(
+                      'جدید',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             if (widget.showFavoriteButton)
               Positioned(
                 top: 6,
