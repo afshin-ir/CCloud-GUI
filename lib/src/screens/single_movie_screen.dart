@@ -249,58 +249,6 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Genres with enhanced styling
-                  if (_movie.genres.isNotEmpty) ...[
-                    Text(
-                      'ژانرها',
-                      style: TextStyle(fontFamily: 'Vazirmatn',
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    // Genres chips with better styling
-                    Wrap(
-                      spacing: 12,
-                      runSpacing: 12,
-                      children: _movie.genres.map((genre) {
-                        return Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 10,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.primaryContainer,
-                            borderRadius: BorderRadius.circular(25),
-                            boxShadow: [
-                              BoxShadow(
-                                color: isDarkMode
-                                    ? Colors.black.withOpacity(0.3)
-                                    : Colors.grey.withOpacity(0.2),
-                                blurRadius: 8,
-                                offset: const Offset(0, 2),
-                              ),
-                            ],
-                          ),
-                          child: Text(
-                            genre.title,
-                            style: TextStyle(fontFamily: 'Vazirmatn',
-                              fontSize: 14,
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onPrimaryContainer,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        );
-                      }).toList(),
-                    ),
-                    const SizedBox(height: 24),
-                  ],
-
                   // Description with enhanced styling
                   Text(
                     'توضیحات',
@@ -369,14 +317,22 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                                   ).textTheme.bodyLarge?.color,
                                 ),
                               ),
-                              subtitle: Text(
-                                PersianText.format(source.type).isEmpty ? 'فرمت پیشفرض' : PersianText.format(source.type),
-                                style: TextStyle(fontFamily: 'Vazirmatn',
-                                  fontSize: 14,
-                                  color: Theme.of(
-                                    context,
-                                  ).textTheme.bodyMedium?.color,
-                                ),
+                              subtitle: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    PersianText.format(source.type).isEmpty ? 'فرمت پیشفرض' : PersianText.format(source.type),
+                                    style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 14,
+                                      color: Theme.of(context).textTheme.bodyMedium?.color),
+                                  ),
+                                  if (PersianText.fileSize(source.size).isNotEmpty)
+                                    Text(
+                                      PersianText.fileSize(source.size),
+                                      style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 12,
+                                        color: Theme.of(context).textTheme.bodySmall?.color),
+                                    ),
+                                ],
                               ),
                               trailing: Container(
                                 padding: const EdgeInsets.all(12),
@@ -472,13 +428,15 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                           ),
                           Text(
                             PersianText.format(source.type).isEmpty ? 'فرمت پیشفرض' : PersianText.format(source.type),
-                            style: TextStyle(fontFamily: 'Vazirmatn',
-                              fontSize: 16,
-                              color: Theme.of(
-                                context,
-                              ).textTheme.bodyMedium?.color,
-                            ),
+                            style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 16,
+                              color: Theme.of(context).textTheme.bodyMedium?.color),
                           ),
+                          if (PersianText.fileSize(source.size).isNotEmpty)
+                            Text(
+                              PersianText.fileSize(source.size),
+                              style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 13,
+                                color: Theme.of(context).textTheme.bodySmall?.color),
+                            ),
                         ],
                       ),
                     ],
