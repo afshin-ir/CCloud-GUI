@@ -103,9 +103,8 @@ class ModernSortDropdown extends StatelessWidget {
   });
 
   static const _options = <(FilterType, String, IconData)>[
-    (FilterType.defaultFilter, 'پیش‌فرض', Icons.auto_awesome_outlined),
-    (FilterType.byYear, 'بر اساس سال', Icons.calendar_month_outlined),
-    (FilterType.byImdb, 'بر پایهٔ امتیاز IMDb', Icons.star_outline_rounded),
+    (FilterType.byYear, 'بر اساس سال انتشار', Icons.calendar_month_outlined),
+    (FilterType.byImdb, 'بر اساس امتیاز', Icons.star_outline_rounded),
   ];
 
   @override
