@@ -6,6 +6,7 @@ class TvChannel {
   final String language;
   final String country;
   final bool isGeoBlocked;
+  final String? logoUrl;
 
   TvChannel({
     required this.nanoid,
@@ -15,6 +16,7 @@ class TvChannel {
     required this.language,
     required this.country,
     required this.isGeoBlocked,
+    this.logoUrl,
   });
 
   factory TvChannel.fromJson(Map<String, dynamic> json) {
@@ -38,6 +40,7 @@ class TvChannel {
           : (json['language'] ?? '').toString(),
       country: (json['country'] ?? '').toString(),
       isGeoBlocked: json['isGeoBlocked'] == true,
+      logoUrl: json['logoUrl']?.toString(),
     );
   }
 
@@ -58,8 +61,20 @@ class TvChannel {
       'language': language,
       'country': country,
       'isGeoBlocked': isGeoBlocked,
+      'logoUrl': logoUrl,
     };
   }
+
+  TvChannel copyWith({String? logoUrl}) => TvChannel(
+    nanoid: nanoid,
+    name: name,
+    iptvUrls: iptvUrls,
+    youtubeUrls: youtubeUrls,
+    language: language,
+    country: country,
+    isGeoBlocked: isGeoBlocked,
+    logoUrl: logoUrl ?? this.logoUrl,
+  );
 
   bool get hasIptv => iptvUrls.isNotEmpty;
   bool get hasYoutube => youtubeUrls.isNotEmpty;
