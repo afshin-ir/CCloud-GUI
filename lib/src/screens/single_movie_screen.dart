@@ -5,6 +5,7 @@ import 'package:share_plus/share_plus.dart';
 import '../models/media_item.dart';
 import '../utils/storage_utils.dart';
 import '../utils/persian_text.dart';
+import '../widgets/media_metadata_grid.dart';
 import '../platform/vlc_launcher.dart';
 
 class SingleMovieScreen extends StatefulWidget {
@@ -76,7 +77,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
         slivers: [
           // Movie header with parallax effect
           SliverAppBar(
-            expandedHeight: 300,
+            expandedHeight: 720,
             pinned: true,
             stretch: true,
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -106,7 +107,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                   // No decorative backdrop: keep the header focused on the poster.
                   // Movie poster and details overlay
                   Positioned(
-                    bottom: 16,
+                    bottom: 390,
                     left: 20,
                     right: 20,
                     child: Row(
@@ -231,6 +232,12 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                         ),
                       ],
                     ),
+                  ),
+                  Positioned(
+                    left: 20,
+                    right: 20,
+                    bottom: 8,
+                    child: MediaMetadataGrid(item: _movie),
                   ),
                 ],
               ),
