@@ -12,7 +12,6 @@ import 'src/providers/series_provider.dart';
 import 'src/providers/seasons_provider.dart';
 import 'src/providers/search_provider.dart';
 import 'src/providers/countries_provider.dart';
-import 'src/providers/tv_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,7 +27,6 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => SearchProvider()),
         ChangeNotifierProvider(create: (_) => CountriesProvider()),
         ChangeNotifierProvider(create: (_) => CountryMediaProvider()),
-        ChangeNotifierProvider(create: (_) => TvProvider()),
       ],
       child: const CCloud(),
     ),
