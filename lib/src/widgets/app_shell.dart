@@ -25,7 +25,6 @@ class AppShell extends StatelessWidget {
     final extraScreens = [
       AppScreen.countries,
       AppScreen.livetv,
-      AppScreen.settings,
     ];
     showModalBottomSheet<void>(
       context: context,
