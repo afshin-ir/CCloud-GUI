@@ -6,6 +6,7 @@ import 'package:share_plus/share_plus.dart';
 import '../models/media_item.dart';
 import '../utils/storage_utils.dart';
 import '../utils/persian_text.dart';
+import '../widgets/media_metadata_grid.dart';
 import '../providers/seasons_provider.dart';
 import '../platform/vlc_launcher.dart';
 
@@ -108,7 +109,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
             slivers: [
               // Series header with parallax effect
               SliverAppBar(
-                expandedHeight: 300,
+                expandedHeight: 720,
                 pinned: true,
                 stretch: true,
                 backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -138,7 +139,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                       // No decorative backdrop: keep the header focused on the poster.
                       // Series poster and details overlay
                       Positioned(
-                        bottom: 16,
+                        bottom: 390,
                         left: 20,
                         right: 20,
                         child: Row(
@@ -263,6 +264,12 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                       ),
                     ],
                   ),
+                ),
+                Positioned(
+                  left: 20,
+                  right: 20,
+                  bottom: 8,
+                  child: MediaMetadataGrid(item: _series),
                 ),
               ),
 
