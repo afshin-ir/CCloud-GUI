@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../widgets/media_card.dart';
+import 'search_screen.dart';
 import '../widgets/modern_filter_dropdown.dart';
 import '../screens/single_movie_screen.dart';
 import '../providers/movie_provider.dart';
@@ -66,7 +67,9 @@ class _MoviesScreenState extends State<MoviesScreen> {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 8),
+            const SearchScreen(embedded: true),
+            const SizedBox(height: 8),
             // Filter and sort options
             Wrap(
               spacing: 12,
