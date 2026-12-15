@@ -62,16 +62,14 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Future<void> _loadStoredSuggestions() async {
-    final results = await Future.wait([
-      StorageUtils.loadFavorites(),
-      StorageUtils.loadMovie(),
-      StorageUtils.loadSeries(),
-    ]);
+    final favorites = await StorageUtils.loadFavorites();
+    final lastMovie = await StorageUtils.loadMovie();
+    final lastSeries = await StorageUtils.loadSeries();
     if (!mounted) return;
     final candidates = <MediaItem>[
-      ...results[0] as List<MediaItem>,
-      if (results[1] is MediaItem) results[1] as MediaItem,
-      if (results[2] is MediaItem) results[2] as MediaItem,
+      ...favorites,
+      if (lastMovie != null) lastMovie,
+      if (lastSeries != null) lastSeries,
     ];
     setState(() => _storedSuggestions = candidates);
   }
