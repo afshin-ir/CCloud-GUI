@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../widgets/media_card.dart';
+import 'search_screen.dart';
 import '../widgets/modern_filter_dropdown.dart';
 import '../screens/single_series_screen.dart';
 import '../providers/series_provider.dart';
@@ -72,7 +73,9 @@ class _SeriesScreenState extends State<SeriesScreen> {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 8),
+            const SearchScreen(embedded: true),
+            const SizedBox(height: 8),
             // Filter and sort options
             Wrap(
               spacing: 12,
