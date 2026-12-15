@@ -355,7 +355,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                                 vertical: 16,
                               ),
                               title: Text(
-                                source.quality,
+                                PersianText.quality(source.quality),
                                 style: TextStyle(fontFamily: 'Vazirmatn',
                                   fontSize: 18,
                                   fontWeight: FontWeight.w600,
@@ -459,7 +459,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            source.quality,
+                            PersianText.quality(source.quality),
                             style: TextStyle(fontFamily: 'Vazirmatn',
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
