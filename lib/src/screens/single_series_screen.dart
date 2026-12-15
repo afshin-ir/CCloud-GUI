@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/services.dart';
 import '../models/media_item.dart';
@@ -21,7 +22,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
   late MediaItem _series;
   bool _isFavorite = false;
   Episode? _selectedEpisode;
-  late Future<String?> _plotFuture;
+  late Future<Map<String, String>?> _plotFuture;
 
   @override
   void initState() {
@@ -366,16 +367,33 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
             child: Center(child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))),
           );
         }
-        final plot = snapshot.data;
-        if (plot == null || plot.trim().isEmpty) return const SizedBox.shrink();
+        final result = snapshot.data;
+        final plot = result?['text'];
+        if (result == null || plot == null || plot.trim().isEmpty) return const SizedBox.shrink();
         return Padding(
           padding: const EdgeInsets.fromLTRB(4, 8, 4, 18),
           child: Directionality(
             textDirection: TextDirection.rtl,
-            child: Text(
-              plot,
-              textAlign: TextAlign.justify,
-              style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 15, height: 1.9, color: Theme.of(context).textTheme.bodyLarge?.color),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  plot,
+                  textAlign: TextAlign.justify,
+                  style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 15, height: 1.9, color: Theme.of(context).textTheme.bodyLarge?.color),
+                ),
+                const SizedBox(height: 8),
+                InkWell(
+                  onTap: () async {
+                    final url = Uri.tryParse(result['sourceUrl'] ?? '');
+                    if (url != null) await launchUrl(url, mode: LaunchMode.externalApplication);
+                  },
+                  child: Text(
+                    'منبع: ویکی‌پدیای انگلیسی — ${result['sourceTitle'] ?? ''}',
+                    style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 11, color: Theme.of(context).colorScheme.primary),
+                  ),
+                ),
+              ],
             ),
           ),
         );
