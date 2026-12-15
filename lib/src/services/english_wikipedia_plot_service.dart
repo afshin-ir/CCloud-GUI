@@ -46,17 +46,21 @@ class EnglishWikipediaPlotService {
       // Prefer a title that resembles the requested title and, where possible,
       // contains the requested release year. Never use non-English Wikipedia.
       final requested = _normalise(cleanTitle);
+      // Do not guess when the app only supplies a Persian/localized title.
+      // An unrelated Wikipedia article is worse than showing no plot.
+      if (requested.length < 3) return null;
       Map<String, dynamic>? selected;
       for (final item in results) {
         final row = item as Map<String, dynamic>;
         final candidate = _normalise((row['title'] ?? '').toString());
         if (candidate == requested ||
-            (candidate.contains(requested) && requested.length > 3)) {
+            candidate.startsWith('$requested ') ||
+            (candidate.contains(requested) && requested.length > 4)) {
           selected = row;
           break;
         }
       }
-      selected ??= results.first as Map<String, dynamic>;
+      if (selected == null) return null;
       final pageTitle = selected['title']?.toString();
       if (pageTitle == null || pageTitle.isEmpty) return null;
 
