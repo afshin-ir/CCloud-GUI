@@ -164,33 +164,13 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
           // Content below the header
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Description with enhanced styling
-                  Text(
-                    'خلاصهٔ داستان',
-                    style: TextStyle(fontFamily: 'Vazirmatn',
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    PersianText.description(_movie.description),
-                    style: TextStyle(fontFamily: 'Vazirmatn',
-                      fontSize: 16,
-                      height: 1.8,
-                      color: Theme.of(context).textTheme.bodyLarge?.color,
-                    ),
-                  ),
-                  
-                  const SizedBox(height: 14),
-
+                  // Playback qualities only
                   // Sources/Quality options with enhanced styling
-                  if (_movie.sources.isNotEmpty) ...[
+                  if (_movie.sources.any((source) => !RegExp(r'teaser|trailer|تیزر|پیش.?نمایش', caseSensitive: false).hasMatch('${source.quality} ${source.type}'))) ...[
                     Text(
                       'کیفیت‌های موجود',
                       style: TextStyle(fontFamily: 'Vazirmatn',
@@ -201,7 +181,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                     ),
                     const SizedBox(height: 16),
                     Column(
-                      children: _movie.sources.asMap().entries.map((entry) {
+                      children: _movie.sources.where((source) => !RegExp(r'teaser|trailer|تیزر|پیش.?نمایش', caseSensitive: false).hasMatch('${source.quality} ${source.type}')).toList().asMap().entries.map((entry) {
                         final index = entry.key;
                         final source = entry.value;
                         return Padding(
