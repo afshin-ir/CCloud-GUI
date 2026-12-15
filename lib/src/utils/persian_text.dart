@@ -63,7 +63,7 @@ class PersianText {
       r'(kb|kib|mb|mib|gb|gib|bytes?|بایت|کیلوبایت|مگابایت|گیگابایت)',
       caseSensitive: false,
     ).firstMatch(normalized);
-    final numberMatch = RegExp(r'\\d+(?:\\.\\d+)?').firstMatch(normalized);
+    final numberMatch = RegExp(r'\d+(?:\.\d+)?').firstMatch(normalized);
     if (numberMatch == null) return value;
     final amount = double.tryParse(numberMatch.group(0)!);
     if (amount == null) return value;
