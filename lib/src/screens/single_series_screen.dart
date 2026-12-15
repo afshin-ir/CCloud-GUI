@@ -359,7 +359,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        PersianText.digits(_series.description),
+                        PersianText.description(_series.description),
                         style: GoogleFonts.vazirmatn(
                           fontSize: 16,
                           height: 1.8,
@@ -574,7 +574,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                       if (episode.description.isNotEmpty) ...[
                         const SizedBox(height: 8),
                         Text(
-                          PersianText.digits(episode.description),
+                          PersianText.description(episode.description),
                           style: GoogleFonts.vazirmatn(
                             fontSize: 16,
                             color: Theme.of(
@@ -620,7 +620,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                               ),
                             ),
                             subtitle: Text(
-                              source.type.isEmpty ? 'فرمت پیشفرض' : source.type.toUpperCase(),
+                              PersianText.format(source.type).isEmpty ? 'فرمت پیشفرض' : PersianText.format(source.type),
                               style: GoogleFonts.vazirmatn(
                                 fontSize: 14,
                                 color: Theme.of(
@@ -710,7 +710,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                             ),
                           ),
                           Text(
-                            source.type.isEmpty ? 'فرمت پیشفرض' : source.type.toUpperCase(),
+                            PersianText.format(source.type).isEmpty ? 'فرمت پیشفرض' : PersianText.format(source.type),
                             style: GoogleFonts.vazirmatn(
                               fontSize: 16,
                               color: Theme.of(
