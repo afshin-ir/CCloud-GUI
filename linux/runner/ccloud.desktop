@@ -1,8 +1,8 @@
 [Desktop Entry]
 Name=سینِمای خانگی
 Comment=تماشا و دریافت فیلم و سریال
-Exec=ccloud_gui
-Icon=ccloud
+Exec=cinema
+Icon=cinema-home
 Terminal=false
 Type=Application
 Categories=AudioVideo;Video;
