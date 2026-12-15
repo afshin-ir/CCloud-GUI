@@ -13,7 +13,7 @@ class PersianText {
 
   /// Normalizes punctuation in Persian descriptions while preserving Persian digits.
   static String description(Object? value) {
-    return digits(value).replaceAll(RegExp(r'[ \\t\\u00A0]*,'), '،');
+    return digits(value).replaceAll(RegExp(r'[ \t\u00A0]*,'), '،');
   }
 
   /// Displays source formats in uppercase; digits in format names remain Latin.
