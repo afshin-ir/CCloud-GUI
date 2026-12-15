@@ -98,24 +98,35 @@ class _SearchScreenState extends State<SearchScreen> {
     return matches.take(7).toList();
   }
 
-  Future<void> _openSuggestion(
+  void _openSuggestion(
     BuildContext context,
     MediaItem item,
     SearchProvider searchProvider,
-  ) async {
+  ) {
     searchProvider.clearSearch();
     _searchController.clear();
     setState(() => _showSuggestions = false);
 
-    if (item.type == 'movie') {
-      await StorageUtils.saveMovie(item);
-      if (!context.mounted) return;
-      Navigator.of(context).push(MaterialPageRoute(builder: (_) => SingleMovieScreen(movie: item)));
-    } else if (item.type == 'serie') {
-      await StorageUtils.saveSeries(item);
-      if (!context.mounted) return;
-      Navigator.of(context).push(MaterialPageRoute(builder: (_) => SingleSeriesScreen(series: item)));
+    // Suggestions may come from different catalogue/cache sources. Accept
+    // common API spellings for series, and navigate before any disk I/O.
+    final mediaType = item.type.trim().toLowerCase();
+    final isMovie = mediaType == 'movie' || mediaType == 'film';
+    final isSeries = mediaType == 'serie' ||
+        mediaType == 'series' ||
+        mediaType == 'tv' ||
+        mediaType == 'show';
+
+    if (isMovie) {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => SingleMovieScreen(movie: item)),
+      );
+    } else if (isSeries) {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => SingleSeriesScreen(series: item)),
+      );
     }
+    // Each detail screen persists the selected item itself. This keeps
+    // navigation immediate and prevents storage latency from blocking taps.
   }
 
   String _friendlySearchError(String error) {
