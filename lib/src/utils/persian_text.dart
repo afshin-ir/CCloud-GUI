@@ -22,10 +22,10 @@ class PersianText {
 
     final normalized = raw
         .replaceAll(
-          RegExp(r'\\bmin(?:ute)?s?\\b', caseSensitive: false),
+          RegExp(r'\bmin(?:ute)?s?\b', caseSensitive: false),
           'دقیقه',
         )
-        .replaceAll(RegExp(r'\\s+'), ' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
         .trim();
 
     if (const {'na', 'n/a', 'null', 'none', 'unknown'}
