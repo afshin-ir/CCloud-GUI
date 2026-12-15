@@ -48,7 +48,11 @@ class _SearchScreenState extends State<SearchScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      if (!widget.embedded) _focusNode.requestFocus();
+      if (!widget.embedded) {
+        _focusNode.requestFocus();
+      } else {
+        Provider.of<SearchProvider>(context, listen: false).clearSearch();
+      }
 
       // Ensure the first catalogue pages are available for local suggestions.
       final movieProvider = Provider.of<MovieProvider>(context, listen: false);
