@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../widgets/media_card.dart';
+import '../widgets/media_actions_sheet.dart';
 import 'search_screen.dart';
 import '../widgets/modern_filter_dropdown.dart';
-import '../screens/single_series_screen.dart';
 import '../providers/series_provider.dart';
 import '../providers/genre_provider.dart';
 import '../utils/storage_utils.dart';
@@ -195,16 +195,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
                           final series = seriesProvider.series[index];
                           return MediaCard(
                             mediaItem: series,
-                            onTap: () async {
-                              if (context.mounted) {
-                                Navigator.of(context).push(
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        SingleSeriesScreen(series: series),
-                                  ),
-                                );
-                              }
-                            },
+                            onTap: () => showMediaActions(context, series),
                           );
                         },
                       );
