@@ -4,6 +4,7 @@ import '../models/media_item.dart';
 import '../utils/storage_utils.dart';
 import '../utils/persian_text.dart';
 import '../platform/vlc_launcher.dart';
+import '../services/english_wikipedia_plot_service.dart';
 
 class SingleMovieScreen extends StatefulWidget {
   final MediaItem movie;
@@ -18,11 +19,13 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
   late MediaItem _movie;
   bool _isFavorite = false;
   int _selectedSourceIndex = -1;
+  late Future<String?> _plotFuture;
 
   @override
   void initState() {
     super.initState();
     _movie = widget.movie;
+    _plotFuture = EnglishWikipediaPlotService.getPersianPlot(title: _movie.title, year: _movie.year);
     _saveMovieToStorage();
     _checkFavoriteStatus();
   }
@@ -161,6 +164,8 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
             ),
           ),
 
+          SliverToBoxAdapter(child: _buildPlotSection()),
+
           // Content below the header
           SliverToBoxAdapter(
             child: Padding(
@@ -257,6 +262,33 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildPlotSection() {
+    return FutureBuilder<String?>(
+      future: _plotFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Padding(
+            padding: EdgeInsets.symmetric(vertical: 18),
+            child: Center(child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))),
+          );
+        }
+        final plot = snapshot.data;
+        if (plot == null || plot.trim().isEmpty) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+          child: Directionality(
+            textDirection: TextDirection.rtl,
+            child: Text(
+              plot,
+              textAlign: TextAlign.justify,
+              style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 15, height: 1.9, color: Theme.of(context).textTheme.bodyLarge?.color),
+            ),
+          ),
+        );
+      },
     );
   }
 
