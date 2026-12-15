@@ -11,13 +11,10 @@ import 'src/providers/seasons_provider.dart';
 import 'src/providers/search_provider.dart';
 import 'src/providers/countries_provider.dart';
 import 'src/providers/tv_provider.dart';
-import 'package:media_kit/media_kit.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await windowManager.ensureInitialized();
-  // Initialize media_kit
-  MediaKit.ensureInitialized();
   
   runApp(
     MultiProvider(

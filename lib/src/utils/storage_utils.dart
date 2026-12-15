@@ -27,9 +27,16 @@ class MediaItemWithTimestamp {
 }
 
 class StorageUtils {
-  static Future<String> get _localPath async {
-    final directory = await getApplicationDocumentsDirectory();
-    return directory.path;
+  static Future<String>? _pathFuture;
+  static List<MediaItemWithTimestamp>? _favoritesCache;
+  static Future<List<MediaItemWithTimestamp>>? _favoritesLoadFuture;
+
+  static Future<String> get _localPath =>
+      _pathFuture ??= getApplicationDocumentsDirectory().then((directory) => directory.path);
+
+  /// Prime frequently used local data without delaying the first frame.
+  static Future<void> warmUp() async {
+    await loadFavoritesWithTimestamp();
   }
 
   static Future<File> get _localMoviesFile async {
@@ -170,26 +177,34 @@ class StorageUtils {
     }
   }
 
-  // Load all favorites with timestamps
+  // Read once and share the same in-flight load across all visible cards.
   static Future<List<MediaItemWithTimestamp>> loadFavoritesWithTimestamp() async {
+    final cached = _favoritesCache;
+    if (cached != null) return List<MediaItemWithTimestamp>.of(cached);
+
+    final pending = _favoritesLoadFuture ??= _readFavoritesFromDisk();
+    try {
+      final favorites = await pending;
+      _favoritesCache = favorites;
+      return List<MediaItemWithTimestamp>.of(favorites);
+    } finally {
+      if (identical(_favoritesLoadFuture, pending)) {
+        _favoritesLoadFuture = null;
+      }
+    }
+  }
+
+  static Future<List<MediaItemWithTimestamp>> _readFavoritesFromDisk() async {
     try {
       final file = await _localFavoritesFile;
-      if (await file.exists()) {
-        final jsonString = await file.readAsString();
-        final jsonArray = jsonDecode(jsonString) as List<dynamic>;
-        final favorites = <MediaItemWithTimestamp>[];
-        
-        for (final item in jsonArray) {
-          final jsonMap = item as Map<String, dynamic>;
-          final favoriteItem = MediaItemWithTimestamp.fromJson(jsonMap);
-          favorites.add(favoriteItem);
-        }
-        
-        // Sort by timestamp descending (newest first)
-        favorites.sort((a, b) => b.timestamp.compareTo(a.timestamp));
-        return favorites;
-      }
-      return [];
+      if (!await file.exists()) return [];
+      final jsonArray = jsonDecode(await file.readAsString()) as List<dynamic>;
+      final favorites = jsonArray
+          .whereType<Map<String, dynamic>>()
+          .map(MediaItemWithTimestamp.fromJson)
+          .toList()
+        ..sort((a, b) => b.timestamp.compareTo(a.timestamp));
+      return favorites;
     } catch (e) {
       print('Error loading favorites: $e');
       return [];
@@ -206,9 +221,8 @@ class StorageUtils {
   static Future<void> clearAllFavorites() async {
     try {
       final file = await _localFavoritesFile;
-      if (await file.exists()) {
-        await file.delete();
-      }
+      if (await file.exists()) await file.delete();
+      _favoritesCache = [];
     } catch (e) {
       print('Error clearing favorites: $e');
     }
@@ -221,6 +235,7 @@ class StorageUtils {
       final jsonArray = favorites.map((item) => item.toJson()).toList();
       final jsonString = jsonEncode(jsonArray);
       await file.writeAsString(jsonString);
+      _favoritesCache = List<MediaItemWithTimestamp>.of(favorites);
     } catch (e) {
       print('Error saving favorites: $e');
     }

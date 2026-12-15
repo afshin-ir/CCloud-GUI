@@ -7,6 +7,8 @@ enum AppTheme { system, light, dark }
 class ThemeManager with ChangeNotifier {
   static const String _themeKey = 'app_theme';
   AppTheme _currentTheme = AppTheme.system;
+  late final ThemeData _lightTheme = _buildTheme(Brightness.light);
+  late final ThemeData _darkTheme = _buildTheme(Brightness.dark);
 
   AppTheme get currentTheme => _currentTheme;
 
@@ -126,6 +128,6 @@ class ThemeManager with ChangeNotifier {
     );
   }
 
-  ThemeData get lightTheme => _buildTheme(Brightness.light);
-  ThemeData get darkTheme => _buildTheme(Brightness.dark);
+  ThemeData get lightTheme => _lightTheme;
+  ThemeData get darkTheme => _darkTheme;
 }

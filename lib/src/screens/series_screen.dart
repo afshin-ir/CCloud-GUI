@@ -6,7 +6,6 @@ import '../widgets/modern_filter_dropdown.dart';
 import '../screens/single_series_screen.dart';
 import '../providers/series_provider.dart';
 import '../providers/genre_provider.dart';
-import '../models/media_item.dart';
 import '../utils/storage_utils.dart';
 
 class SeriesScreen extends StatefulWidget {
@@ -193,34 +192,8 @@ class _SeriesScreenState extends State<SeriesScreen> {
 
                           final series = seriesProvider.series[index];
                           return MediaCard(
-                            mediaItem: MediaItem(
-                              id: series.id,
-                              type: series.type,
-                              title: series.title,
-                              description: series.description,
-                              year: series.year,
-                              imdb: series.imdb,
-                              rating: series.rating,
-                              duration: series.duration,
-                              image: series.image,
-                              cover: series.cover,
-                              genres: series.genres
-                                  .map((g) => Genre(id: g.id, title: g.title))
-                                  .toList(),
-                              sources: [],
-                              countries: series.countries
-                                  .map(
-                                    (c) => Country(
-                                      id: c.id,
-                                      title: c.title,
-                                      image: c.image,
-                                    ),
-                                  )
-                                  .toList(),
-                            ),
+                            mediaItem: series,
                             onTap: () async {
-                              // Save series to storage and navigate to single series screen
-                              await StorageUtils.saveSeries(series);
                               if (context.mounted) {
                                 Navigator.of(context).push(
                                   MaterialPageRoute(

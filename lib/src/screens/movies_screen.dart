@@ -6,7 +6,6 @@ import '../widgets/modern_filter_dropdown.dart';
 import '../screens/single_movie_screen.dart';
 import '../providers/movie_provider.dart';
 import '../providers/genre_provider.dart';
-import '../models/media_item.dart';
 import '../utils/storage_utils.dart';
 
 class MoviesScreen extends StatefulWidget {
@@ -167,43 +166,8 @@ class _MoviesScreenState extends State<MoviesScreen> {
 
                           final movie = movieProvider.movies[index];
                           return MediaCard(
-                            mediaItem: MediaItem(
-                              id: movie.id,
-                              type: movie.type,
-                              title: movie.title,
-                              description: movie.description,
-                              year: movie.year,
-                              imdb: movie.imdb,
-                              rating: movie.rating,
-                              duration: movie.duration,
-                              image: movie.image,
-                              cover: movie.cover,
-                              genres: movie.genres
-                                  .map((g) => Genre(id: g.id, title: g.title))
-                                  .toList(),
-                              sources: movie.sources
-                                  .map(
-                                    (s) => Source(
-                                      id: s.id,
-                                      quality: s.quality,
-                                      type: s.type,
-                                      url: s.url,
-                                    ),
-                                  )
-                                  .toList(),
-                              countries: movie.countries
-                                  .map(
-                                    (c) => Country(
-                                      id: c.id,
-                                      title: c.title,
-                                      image: c.image,
-                                    ),
-                                  )
-                                  .toList(),
-                            ),
+                            mediaItem: movie,
                             onTap: () async {
-                              // Save movie to storage and navigate to single movie screen
-                              await StorageUtils.saveMovie(movie);
                               if (context.mounted) {
                                 Navigator.of(context).push(
                                   MaterialPageRoute(
