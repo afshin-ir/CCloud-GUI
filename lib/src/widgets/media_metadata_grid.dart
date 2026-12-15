@@ -27,35 +27,12 @@ class MediaMetadataGrid extends StatelessWidget {
     return unique.join(' و ');
   }
 
-  String _sizeInMegabytes(String raw) {
-    final value = raw.trim();
-    if (value.isEmpty) return '';
-    final normalized = value.replaceAll(',', '.');
-    final unitMatch = RegExp(
-      r'(kb|kib|mb|mib|gb|gib|bytes?|بایت|کیلوبایت|مگابایت|گیگابایت)',
-      caseSensitive: false,
-    ).firstMatch(normalized);
-    final numberMatch = RegExp(r'\d+(?:\.\d+)?').firstMatch(normalized);
-    if (numberMatch == null) return value;
-    final amount = double.tryParse(numberMatch.group(0)!);
-    if (amount == null) return value;
-    final unit = unitMatch?.group(0).toLowerCase() ?? 'bytes';
-    final mb = (unit == 'gb' || unit == 'gib' || unit == 'گیگابایت')
-        ? amount * 1024
-        : (unit == 'kb' || unit == 'kib' || unit == 'کیلوبایت')
-            ? amount / 1024
-            : (unit == 'mb' || unit == 'mib' || unit == 'مگابایت')
-                ? amount
-                : amount / (1024 * 1024);
-    final shown = mb >= 10 ? mb.round().toString() : mb.toStringAsFixed(1);
-    return '\${PersianText.digits(shown)} مگابایت';
-  }
 
   @override
   Widget build(BuildContext context) {
     final sourceFormats = _joinUnique(item.sources.map((s) => PersianText.format(s.type)));
     final sourceQualities = _joinUnique(item.sources.map((s) => PersianText.quality(s.quality)));
-    final sourceSizes = _joinUnique(item.sources.map((s) => _sizeInMegabytes(s.size)));
+    final sourceSizes = _joinUnique(item.sources.map((s) => PersianText.fileSize(s.size)));
     final originalName = _descriptionValue(['نام اصلی', 'Original Name']);
     final persianName = _descriptionValue(['نام فارسی', 'نام پارسی']);
     final releaseDate = _descriptionValue(['تاریخ انتشار', 'تاریخ عرضه', 'Release Date']);
@@ -69,7 +46,7 @@ class MediaMetadataGrid extends StatelessWidget {
       MapEntry('زبان', _descriptionValue(['زبان', 'زبان اصلی', 'Language'])),
       MapEntry('فرمت', sourceFormats.isNotEmpty ? sourceFormats : _descriptionValue(['فرمت', 'Format'])),
       MapEntry('کیفیت', sourceQualities.isNotEmpty ? sourceQualities : _descriptionValue(['کیفیت', 'Quality'])),
-      MapEntry('حجم', sourceSizes.isNotEmpty ? sourceSizes : _sizeInMegabytes(descriptionSize)),
+      MapEntry('حجم', sourceSizes.isNotEmpty ? sourceSizes : PersianText.fileSize(descriptionSize)),
     ];
 
     final theme = Theme.of(context);
