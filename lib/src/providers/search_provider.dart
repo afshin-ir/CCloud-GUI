@@ -72,7 +72,7 @@ class SearchProvider with ChangeNotifier {
       final normalizedQuery = _normalize(query);
       final seen = <String>{};
       _localSearchResults = _localCandidates.where((item) {
-        final key = '\${item.type}:\${item.id}';
+        final key = '${item.type}:${item.id}';
         return item.title.trim().isNotEmpty &&
             _normalize(item.title).contains(normalizedQuery) &&
             seen.add(key);
