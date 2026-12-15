@@ -29,6 +29,7 @@ class _MediaActionsSheetState extends State<MediaActionsSheet> {
   List<Season> _seasons = [];
   bool _loading = false;
   String _error = '';
+  String? _copiedUrl;
 
   bool get _isSeries {
     final type = widget.media.type.toLowerCase();
@@ -85,12 +86,12 @@ class _MediaActionsSheetState extends State<MediaActionsSheet> {
   Future<void> _copy(Source source) async {
     await Clipboard.setData(ClipboardData(text: source.url));
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('لینک دانلود کپی شد'),
-        duration: Duration(seconds: 1),
-      ),
-    );
+    setState(() => _copiedUrl = source.url);
+    Future<void>.delayed(const Duration(seconds: 2), () {
+      if (mounted && _copiedUrl == source.url) {
+        setState(() => _copiedUrl = null);
+      }
+    });
   }
 
   Widget _sourceRow(Source source) {
@@ -103,43 +104,74 @@ class _MediaActionsSheetState extends State<MediaActionsSheet> {
 
     return Container(
       margin: const EdgeInsets.only(top: 8),
-      padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 14, 8),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 10, 8),
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surfaceContainerLow,
         borderRadius: BorderRadius.circular(13),
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  quality,
-                  style: const TextStyle(
-                    fontFamily: 'Vazirmatn',
-                    fontWeight: FontWeight.w700,
-                  ),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      quality,
+                      style: const TextStyle(
+                        fontFamily: 'Vazirmatn',
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    if (details.isNotEmpty)
+                      Text(
+                        details,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                  ],
                 ),
-                if (details.isNotEmpty)
-                  Text(
-                    details,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-              ],
+              ),
+              IconButton(
+                tooltip: 'پخش با VLC',
+                onPressed: () => _play(source),
+                icon: const Icon(Icons.play_circle_outline_rounded),
+                color: Colors.deepOrange,
+                visualDensity: VisualDensity.compact,
+              ),
+              IconButton(
+                tooltip: 'کپی لینک دانلود',
+                onPressed: () => _copy(source),
+                icon: const Icon(Icons.link_rounded),
+                color: Colors.blue,
+                visualDensity: VisualDensity.compact,
+              ),
+            ],
+          ),
+          if (_copiedUrl == source.url) ...[
+            const SizedBox(height: 4),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                color: const Color(0xFFDDF7EC),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: const Text(
+                'لینک دانلود کپی شد',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: 'Vazirmatn',
+                  color: Color(0xFF176B4A),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
-          ),
-          IconButton(
-            tooltip: 'پخش با VLC',
-            onPressed: () => _play(source),
-            icon: const Icon(Icons.play_circle_outline_rounded),
-            color: Theme.of(context).colorScheme.primary,
-          ),
-          IconButton(
-            tooltip: 'کپی لینک دانلود',
-            onPressed: () => _copy(source),
-            icon: const Icon(Icons.link_rounded),
-          ),
+          ],
         ],
       ),
     );
@@ -170,65 +202,62 @@ class _MediaActionsSheetState extends State<MediaActionsSheet> {
     final mediaTitle = PersianText.digits(widget.media.title);
     final movieSources = _playableSources(widget.media.sources);
 
-    return FractionallySizedBox(
-      heightFactor: 0.84,
-      child: Material(
-        color: Theme.of(context).colorScheme.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        clipBehavior: Clip.antiAlias,
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 14, 12, 10),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          mediaTitle,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontFamily: 'Vazirmatn',
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          _isSeries ? 'انتخاب فصل و قسمت' : 'کیفیت و روش دسترسی',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ],
+    final content = _isSeries
+        ? _buildSeriesContent()
+        : movieSources.isEmpty
+            ? const Padding(
+                padding: EdgeInsets.all(20),
+                child: Text('پیوند پخش یا دانلودی برای این فیلم موجود نیست.'),
+              )
+            : ListView(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 18),
+                children: movieSources.map(_sourceRow).toList(),
+              );
+
+    final sheet = Material(
+      color: Theme.of(context).colorScheme.surface,
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        mainAxisSize: _isSeries ? MainAxisSize.max : MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 12, 6),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    _isSeries ? 'انتخاب فصل و قسمت' : 'کیفیت و روش دسترسی',
+                    style: const TextStyle(
+                      fontFamily: 'Vazirmatn',
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
-                  IconButton(
-                    tooltip: 'بستن',
-                    onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.close_rounded),
-                  ),
-                ],
-              ),
+                ),
+                IconButton(
+                  tooltip: 'بستن',
+                  onPressed: () => Navigator.pop(context),
+                  icon: const Icon(Icons.close_rounded),
+                  visualDensity: VisualDensity.compact,
+                ),
+              ],
             ),
-            const Divider(height: 1),
-            Expanded(
-              child: _isSeries
-                  ? _buildSeriesContent()
-                  : movieSources.isEmpty
-                      ? const Center(
-                          child: Text('پیوند پخش یا دانلودی برای این فیلم موجود نیست.'),
-                        )
-                      : ListView(
-                          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-                          children: movieSources.map(_sourceRow).toList(),
-                        ),
-            ),
-          ],
-        ),
+          ),
+          const Divider(height: 1),
+          if (_isSeries)
+            Expanded(child: content)
+          else
+            content,
+        ],
       ),
     );
+
+    return _isSeries
+        ? FractionallySizedBox(heightFactor: 0.84, child: sheet)
+        : sheet;
   }
 
   Widget _buildSeriesContent() {
