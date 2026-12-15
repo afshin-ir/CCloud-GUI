@@ -193,31 +193,10 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
               // Content below the header
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Description with enhanced styling
-                      Text(
-                        'خلاصهٔ داستان',
-                        style: TextStyle(fontFamily: 'Vazirmatn',
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        PersianText.description(_series.description),
-                        style: TextStyle(fontFamily: 'Vazirmatn',
-                          fontSize: 16,
-                          height: 1.8,
-                          color: Theme.of(context).textTheme.bodyLarge?.color,
-                        ),
-                      ),
-                      
-                      const SizedBox(height: 14),
-
                       // Seasons section
                       if (seasonsProvider.isLoading &&
                           seasonsProvider.seasons.isEmpty) ...[
@@ -439,7 +418,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                 const SizedBox(height: 25),
 
                 // Quality options
-                if (episode.sources.isNotEmpty) ...[
+                if (episode.sources.any((source) => !RegExp(r'teaser|trailer|تیزر|پیش.?نمایش', caseSensitive: false).hasMatch('${source.quality} ${source.type}'))) ...[
                   Text(
                     'کیفیت‌های موجود',
                     style: TextStyle(fontFamily: 'Vazirmatn',
@@ -449,7 +428,7 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                   ),
                   const SizedBox(height: 16),
                   Column(
-                    children: episode.sources.map((source) {
+                    children: episode.sources.where((source) => !RegExp(r'teaser|trailer|تیزر|پیش.?نمایش', caseSensitive: false).hasMatch('${source.quality} ${source.type}')).map((source) {
                       return Padding(
                         padding: const EdgeInsets.only(bottom: 12),
                         child: Container(
