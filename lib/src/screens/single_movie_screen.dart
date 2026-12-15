@@ -76,7 +76,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
         slivers: [
           // Movie header with parallax effect
           SliverAppBar(
-            expandedHeight: 400,
+            expandedHeight: 300,
             pinned: true,
             stretch: true,
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -106,7 +106,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                   // No decorative backdrop: keep the header focused on the poster.
                   // Movie poster and details overlay
                   Positioned(
-                    bottom: 20,
+                    bottom: 16,
                     left: 20,
                     right: 20,
                     child: Row(
@@ -132,8 +132,8 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                               borderRadius: BorderRadius.circular(16),
                               child: Image.network(
                                 _movie.image,
-                                width: 190,
-                                height: 280,
+                                width: 160,
+                                height: 235,
                                 fit: BoxFit.contain,
                                 filterQuality: FilterQuality.high,
                                 errorBuilder: (context, error, stackTrace) => Container(
@@ -160,7 +160,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                                 style: TextStyle(fontFamily: 'Vazirmatn',
                                   fontSize: 24,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.white,
+                                  color: Theme.of(context).textTheme.titleLarge?.color,
                                   shadows: [
                                     Shadow(
                                       offset: const Offset(1, 1),
@@ -178,7 +178,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                                     : '${PersianText.digits(_movie.year)}',
                                 style: TextStyle(fontFamily: 'Vazirmatn',
                                   fontSize: 16,
-                                  color: Colors.white70,
+                                  color: Theme.of(context).textTheme.bodyMedium?.color,
                                   shadows: [
                                     Shadow(
                                       offset: const Offset(1, 1),
@@ -211,7 +211,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                                   children: [
                                     const Icon(
                                       Icons.star,
-                                      color: Colors.white,
+                                      color: Theme.of(context).textTheme.titleLarge?.color,
                                       size: 24,
                                     ),
                                     const SizedBox(width: 8),
@@ -220,7 +220,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                                       style: TextStyle(fontFamily: 'Vazirmatn',
                                         fontSize: 20,
                                         fontWeight: FontWeight.bold,
-                                        color: Colors.white,
+                                        color: Theme.of(context).textTheme.titleLarge?.color,
                                       ),
                                     ),
                                   ],
@@ -381,7 +381,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                                 ),
                                 child: const Icon(
                                   Icons.play_arrow,
-                                  color: Colors.white,
+                                  color: Theme.of(context).textTheme.titleLarge?.color,
                                 ),
                               ),
                               onTap: () {
