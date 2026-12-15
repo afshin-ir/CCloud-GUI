@@ -102,34 +102,8 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
               background: Stack(
                 fit: StackFit.expand,
                 children: [
-                  // Background cover image with parallax effect
+                  // A clean header: show the original poster without a backdrop.
                   Container(color: Colors.black),
-                  Image.network(
-                    _movie.cover,
-                    fit: BoxFit.contain,
-                    alignment: Alignment.center,
-                    filterQuality: FilterQuality.medium,
-                    errorBuilder: (context, error, stackTrace) => Container(
-                      color: Colors.black26,
-                      alignment: Alignment.center,
-                      child: const Icon(Icons.movie_outlined, color: Colors.white54, size: 48),
-                    ),
-                  ),
-                  // Gradient overlay for better text readability
-                  Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Colors.black.withOpacity(0.3),
-                          Colors.black.withOpacity(0.8),
-                        ],
-                        stops: const [0.0, 0.7, 1.0],
-                      ),
-                    ),
-                  ),
                   // Movie poster and details overlay
                   Positioned(
                     bottom: 20,
@@ -158,9 +132,10 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                               borderRadius: BorderRadius.circular(16),
                               child: Image.network(
                                 _movie.image,
-                                width: 150,
-                                height: 220,
-                                fit: BoxFit.cover,
+                                width: 190,
+                                height: 280,
+                                fit: BoxFit.contain,
+                                filterQuality: FilterQuality.high,
                                 errorBuilder: (context, error, stackTrace) => Container(
                                   width: 150,
                                   height: 220,
