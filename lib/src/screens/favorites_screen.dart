@@ -57,18 +57,18 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
         ),
         content: Text(
           'آیا از حذف همه علاقه‌مندی‌ها اطمینان دارید؟',
-          style: GoogleFonts.vazirmatn(),
+          style: TextStyle(fontFamily: 'Vazirmatn',),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: Text('لغو', style: GoogleFonts.vazirmatn()),
+            child: Text('لغو', style: TextStyle(fontFamily: 'Vazirmatn',)),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
             child: Text(
               'حذف',
-              style: GoogleFonts.vazirmatn(
+              style: TextStyle(fontFamily: 'Vazirmatn',
                 color: Theme.of(context).colorScheme.error,
               ),
             ),
@@ -195,7 +195,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               children: [
                 Text(
                   'علاقه‌مندی‌ها',
-                  style: GoogleFonts.vazirmatn(
+                  style: TextStyle(fontFamily: 'Vazirmatn',
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
                   ),
@@ -226,7 +226,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                             const SizedBox(width: 10),
                             Text(
                               'ذخیره علاقه‌مندی‌ها',
-                              style: GoogleFonts.vazirmatn(),
+                              style: TextStyle(fontFamily: 'Vazirmatn',),
                             ),
                           ],
                         ),
@@ -239,7 +239,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                             const SizedBox(width: 10),
                             Text(
                               'بارگذاری علاقه‌مندی‌ها',
-                              style: GoogleFonts.vazirmatn(),
+                              style: TextStyle(fontFamily: 'Vazirmatn',),
                             ),
                           ],
                         ),
@@ -251,7 +251,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                           children: [
                             const Icon(Icons.delete_forever, size: 20),
                             const SizedBox(width: 10),
-                            Text('حذف همه', style: GoogleFonts.vazirmatn()),
+                            Text('حذف همه', style: TextStyle(fontFamily: 'Vazirmatn',)),
                           ],
                         ),
                       ),
@@ -277,7 +277,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                           const SizedBox(height: 16),
                           Text(
                             'علاقه‌مندی‌ای یافت نشد',
-                            style: GoogleFonts.vazirmatn(
+                            style: TextStyle(fontFamily: 'Vazirmatn',
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
                             ),
@@ -285,7 +285,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                           const SizedBox(height: 8),
                           Text(
                             'فیلم‌ها و سریال‌های مورد علاقه خود را اضافه کنید',
-                            style: GoogleFonts.vazirmatn(
+                            style: TextStyle(fontFamily: 'Vazirmatn',
                               fontSize: 16,
                               color: Theme.of(
                                 context,
@@ -301,7 +301,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                                 icon: const Icon(Icons.file_download),
                                 label: Text(
                                   'بارگذاری علاقه‌مندی‌ها',
-                                  style: GoogleFonts.vazirmatn(),
+                                  style: TextStyle(fontFamily: 'Vazirmatn',),
                                 ),
                               ),
                             ],
