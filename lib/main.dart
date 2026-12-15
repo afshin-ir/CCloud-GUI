@@ -21,7 +21,6 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => ThemeManager()),
         ChangeNotifierProvider(create: (_) => MovieProvider()),
         ChangeNotifierProvider(create: (_) => GenreProvider()),
         ChangeNotifierProvider(create: (_) => SeriesProvider()),
@@ -61,9 +60,7 @@ class CCloud extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      theme: Provider.of<ThemeManager>(context).lightTheme,
-      darkTheme: Provider.of<ThemeManager>(context).darkTheme,
-      themeMode: Provider.of<ThemeManager>(context).themeMode,
+      theme: ThemeManager.lightTheme,
       routerConfig: appRouter,
       builder: (context, child) {
         return Directionality(textDirection: TextDirection.rtl, child: child!);
