@@ -48,7 +48,7 @@ class PersianText {
     if (matches.isNotEmpty) {
       final labels = matches.map((match) {
         final number = match.group(0)!.replaceAll(RegExp(r'\s*[pP]?$', caseSensitive: false), '');
-        return '\${number}P';
+        return '${number}P';
       }).toList();
       return labels.join(' و ');
     }
