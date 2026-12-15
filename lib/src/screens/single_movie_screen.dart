@@ -237,23 +237,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                                   ).textTheme.bodyLarge?.color,
                                 ),
                               ),
-                              subtitle: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    PersianText.format(source.type).isEmpty ? 'فرمت پیشفرض' : PersianText.format(source.type),
-                                    style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 14,
-                                      color: Theme.of(context).textTheme.bodyMedium?.color),
-                                  ),
-                                  if (PersianText.fileSize(source.size).isNotEmpty)
-                                    Text(
-                                      PersianText.fileSize(source.size),
-                                      style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 12,
-                                        color: Theme.of(context).textTheme.bodySmall?.color),
-                                    ),
-                                ],
-                              ),
+                              
                               trailing: Container(
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
