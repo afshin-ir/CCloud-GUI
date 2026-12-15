@@ -13,7 +13,7 @@ class MediaMetadataGrid extends StatelessWidget {
       final trimmed = line.trim();
       for (final label in labels) {
         final match = RegExp(
-          '^\\s*(?:${RegExp.escape(label)})\\s*[:：]\\s*(.+)\\s*\
+          r'^\s*(?:' + RegExp.escape(label) + r')\s*[:：]\s*(.+)\s*$',
           caseSensitive: false,
         ).firstMatch(trimmed);
         if (match != null) return match.group(1)!.trim();
