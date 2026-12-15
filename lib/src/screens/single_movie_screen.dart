@@ -330,7 +330,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    PersianText.digits(_movie.description),
+                    PersianText.description(_movie.description),
                     style: GoogleFonts.vazirmatn(
                       fontSize: 16,
                       height: 1.8,
@@ -388,7 +388,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                                 ),
                               ),
                               subtitle: Text(
-                                source.type.isEmpty ? 'فرمت پیشفرض' : source.type.toUpperCase(),
+                                PersianText.format(source.type).isEmpty ? 'فرمت پیشفرض' : PersianText.format(source.type),
                                 style: GoogleFonts.vazirmatn(
                                   fontSize: 14,
                                   color: Theme.of(
@@ -489,7 +489,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                             ),
                           ),
                           Text(
-                            source.type.isEmpty ? 'فرمت پیشفرض' : source.type.toUpperCase(),
+                            PersianText.format(source.type).isEmpty ? 'فرمت پیشفرض' : PersianText.format(source.type),
                             style: GoogleFonts.vazirmatn(
                               fontSize: 16,
                               color: Theme.of(
