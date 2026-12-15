@@ -1,4 +1,4 @@
-name: Linux DEB package # refreshed after Persian UI refinements
+name: Linux DEB package # refreshed after removing the unused settings section
 
 on:
   push:
