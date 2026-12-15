@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/services.dart';
 import '../models/media_item.dart';
@@ -7,7 +6,6 @@ import '../utils/storage_utils.dart';
 import '../utils/persian_text.dart';
 import '../providers/seasons_provider.dart';
 import '../platform/vlc_launcher.dart';
-import '../services/english_wikipedia_plot_service.dart';
 
 class SingleSeriesScreen extends StatefulWidget {
   final MediaItem series;
@@ -22,13 +20,11 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
   late MediaItem _series;
   bool _isFavorite = false;
   Episode? _selectedEpisode;
-  late Future<Map<String, String>?> _plotFuture;
 
   @override
   void initState() {
     super.initState();
     _series = widget.series;
-    _plotFuture = EnglishWikipediaPlotService.getPersianPlot(title: _series.title, year: _series.year);
     if (_series.id <= 0) {
       print('WARNING: Series ID is invalid (${_series.id})');
     }
@@ -201,9 +197,6 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _buildPlotSection(),
-                      const SizedBox(height: 8),
-
                       // Seasons section
                       if (seasonsProvider.isLoading &&
                           seasonsProvider.seasons.isEmpty) ...[
@@ -354,50 +347,6 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
           );
         },
       ),
-    );
-  }
-
-  Widget _buildPlotSection() {
-    return FutureBuilder<Map<String, String>?>(
-      future: _plotFuture,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Padding(
-            padding: EdgeInsets.symmetric(vertical: 18),
-            child: Center(child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))),
-          );
-        }
-        final result = snapshot.data;
-        final plot = result?['text'];
-        if (result == null || plot == null || plot.trim().isEmpty) return const SizedBox.shrink();
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(4, 8, 4, 18),
-          child: Directionality(
-            textDirection: TextDirection.rtl,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  plot,
-                  textAlign: TextAlign.justify,
-                  style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 15, height: 1.9, color: Theme.of(context).textTheme.bodyLarge?.color),
-                ),
-                const SizedBox(height: 8),
-                InkWell(
-                  onTap: () async {
-                    final url = Uri.tryParse(result['sourceUrl'] ?? '');
-                    if (url != null) await launchUrl(url, mode: LaunchMode.externalApplication);
-                  },
-                  child: Text(
-                    'منبع: ویکی‌پدیای انگلیسی — ${result['sourceTitle'] ?? ''}',
-                    style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 11, color: Theme.of(context).colorScheme.primary),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
     );
   }
 
