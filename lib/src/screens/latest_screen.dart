@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../models/media_item.dart';
-import '../models/media_item.dart' show FilterType;
 import '../repositories/movie_repository.dart';
 import '../repositories/series_repository.dart';
 import '../widgets/media_card.dart';
