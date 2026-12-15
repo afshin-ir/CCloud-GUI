@@ -11,9 +11,35 @@ class PersianText {
     );
   }
 
-  /// Normalizes punctuation in Persian descriptions while preserving Persian digits.
+  /// Keeps technical quality labels in Latin digits while localizing Persian metadata.
   static String description(Object? value) {
-    return digits(value).replaceAll(RegExp(r'[ \t\u00A0]*,'), '،');
+    final normalized = digits(value)
+        .replaceAll(RegExp(r'[ \\t\\u00A0]*,'), '،')
+        .replaceAll('نام پارسی:', 'نام فارسی:')
+        .replaceAll('پارسی', 'فارسی')
+        .replaceAll(RegExp(r'\\bmkv\\b', caseSensitive: false), 'MKV');
+
+    return normalized.split('\\n').map((line) {
+      final trimmed = line.trimLeft();
+      if (trimmed.startsWith('کیفیت:')) {
+        return line
+            .replaceAll('۰', '0').replaceAll('۱', '1')
+            .replaceAll('۲', '2').replaceAll('۳', '3')
+            .replaceAll('۴', '4').replaceAll('۵', '5')
+            .replaceAll('۶', '6').replaceAll('۷', '7')
+            .replaceAll('۸', '8').replaceAll('۹', '9')
+            .replaceAll(RegExp(r'\\s*(?:\\.{2,}|…|\\.\\.\\.)\\s*'), ' و ');
+      }
+      if (trimmed.startsWith('حجم:')) {
+        return line.replaceAll('+', ' و ');
+      }
+      return line;
+    }).join('\\n');
+  }
+
+  /// Formats a source quality with Latin digits and Persian conjunctions.
+  static String quality(Object? value) {
+    return description(value);
   }
 
   /// Displays source formats in uppercase; digits in format names remain Latin.
