@@ -35,7 +35,7 @@ Future<void> main() async {
   unawaited(StorageUtils.warmUp());
 
   await windowManager.waitUntilReadyToShow(
-    const WindowOptions(title: 'سینِمای شخصی'),
+    const WindowOptions(title: 'سینِمای خانگی'),
     () async {
       await windowManager.maximize();
       await windowManager.show();
@@ -50,7 +50,7 @@ class CCloud extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'سینِمای شخصی',
+      title: 'سینِمای خانگی',
       locale: const Locale('fa', 'IR'),
       supportedLocales: const [Locale('fa', 'IR'), Locale('en', 'US')],
       localizationsDelegates: const [
