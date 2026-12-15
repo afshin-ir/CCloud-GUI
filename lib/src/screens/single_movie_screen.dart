@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import '../models/media_item.dart';
 import '../utils/storage_utils.dart';
 import '../utils/persian_text.dart';
-import '../widgets/media_metadata_grid.dart';
 import '../platform/vlc_launcher.dart';
 
 class SingleMovieScreen extends StatefulWidget {
@@ -68,7 +67,6 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       body: CustomScrollView(
@@ -147,96 +145,18 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                           ),
                         ),
                         const SizedBox(width: 20),
-                        // Movie details
                         Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              // Movie title with better styling
-                              Text(
-                                PersianText.digits(_movie.title),
-                                style: TextStyle(fontFamily: 'Vazirmatn',
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.bold,
-                                  color: Theme.of(context).textTheme.titleLarge?.color,
-                                  shadows: [
-                                    Shadow(
-                                      offset: const Offset(1, 1),
-                                      blurRadius: 3,
-                                      color: Colors.black.withOpacity(0.8),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              // Country and year with enhanced styling
-                              Text(
-                                _movie.countries.isNotEmpty
-                                    ? '${_movie.countries.map((c) => c.title).join(', ')} • ${PersianText.digits(_movie.year)}'
-                                    : '${PersianText.digits(_movie.year)}',
-                                style: TextStyle(fontFamily: 'Vazirmatn',
-                                  fontSize: 16,
-                                  color: Theme.of(context).textTheme.bodyMedium?.color,
-                                  shadows: [
-                                    Shadow(
-                                      offset: const Offset(1, 1),
-                                      blurRadius: 2,
-                                      color: Colors.black.withOpacity(0.8),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(height: 16),
-                              // Rating with enhanced styling
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 8,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.amber,
-                                  borderRadius: BorderRadius.circular(20),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.amber.withOpacity(0.4),
-                                      blurRadius: 8,
-                                      offset: const Offset(0, 2),
-                                    ),
-                                  ],
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    const Icon(
-                                      Icons.star,
-                                      color: Colors.white,
-                                      size: 24,
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Text(
-                                      PersianText.digits(_movie.imdb.toStringAsFixed(1)),
-                                      style: TextStyle(fontFamily: 'Vazirmatn',
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
+                          child: Text(
+                            PersianText.digits(_movie.title),
+                            style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 24, fontWeight: FontWeight.bold, color: Theme.of(context).textTheme.titleLarge?.color),
                           ),
-                        ),
+                        )
+                        // Movie details
+                        ,
                       ],
                     ),
                   ),
-                  Positioned(
-                    left: 20,
-                    right: 20,
-                    bottom: 8,
-                    child: MediaMetadataGrid(item: _movie),
-                  ),
+                  ,
                 ],
               ),
             ),
@@ -267,17 +187,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                       color: Theme.of(context).textTheme.bodyLarge?.color,
                     ),
                   ),
-                  if (_movie.genres.isNotEmpty) ...[
-                    const SizedBox(height: 12),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: _movie.genres.map((genre) => Chip(
-                        label: Text(genre.title, style: const TextStyle(fontFamily: 'Vazirmatn', fontSize: 12)),
-                        visualDensity: VisualDensity.compact,
-                      )).toList(),
-                    ),
-                  ],
+                  
                   const SizedBox(height: 24),
 
                   // Sources/Quality options with enhanced styling
@@ -296,7 +206,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                         final index = entry.key;
                         final source = entry.value;
                         return Padding(
-                          padding: const EdgeInsets.only(bottom: 16),
+                          padding: const EdgeInsets.only(bottom: 8),
                           child: Container(
                             decoration: BoxDecoration(
                               color: isDarkMode
@@ -315,8 +225,8 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                             ),
                             child: ListTile(
                               contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 20,
-                                vertical: 16,
+                                horizontal: 16,
+                                vertical: 10,
                               ),
                               title: Text(
                                 PersianText.quality(source.quality),
