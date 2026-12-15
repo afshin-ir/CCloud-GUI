@@ -1,12 +1,262 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
+import 'dart:io';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import 'package:media_kit/media_kit.dart';
-import 'package:media_kit_video/media_kit_video.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../providers/tv_provider.dart';
 import '../models/tv_channel.dart';
+
+const Map<String, String> _countryNamesFa = {
+  'AD': 'آندورا',
+  'AE': 'امارات متحدهٔ عربی',
+  'AF': 'افغانستان',
+  'AG': 'آنتیگوا و باربودا',
+  'AI': 'آنگویلا',
+  'AL': 'آلبانی',
+  'AM': 'ارمنستان',
+  'AO': 'آنگولا',
+  'AQ': 'جنوبگان',
+  'AR': 'آرژانتین',
+  'AS': 'ساموآی آمریکا',
+  'AT': 'اتریش',
+  'AU': 'استرالیا',
+  'AW': 'آروبا',
+  'AX': 'جزایر آلاند',
+  'AZ': 'جمهوری آذربایجان',
+  'BA': 'بوسنی و هرزگوین',
+  'BB': 'باربادوس',
+  'BD': 'بنگلادش',
+  'BE': 'بلژیک',
+  'BF': 'بورکینافاسو',
+  'BG': 'بلغارستان',
+  'BH': 'بحرین',
+  'BI': 'بوروندی',
+  'BJ': 'بنین',
+  'BL': 'سن بارتلمی',
+  'BM': 'برمودا',
+  'BN': 'برونئی',
+  'BO': 'بولیوی',
+  'BQ': 'بونیر',
+  'BR': 'برزیل',
+  'BS': 'باهاما',
+  'BT': 'بوتان',
+  'BV': 'جزیرهٔ بووه',
+  'BW': 'بوتسوانا',
+  'BY': 'بلاروس',
+  'BZ': 'بلیز',
+  'CA': 'کانادا',
+  'CC': 'جزایر کوکوس',
+  'CD': 'جمهوری دموکراتیک کنگو',
+  'CF': 'جمهوری آفریقای مرکزی',
+  'CG': 'کنگو',
+  'CH': 'سوئیس',
+  'CI': 'ساحل عاج',
+  'CK': 'جزایر کوک',
+  'CL': 'شیلی',
+  'CM': 'کامرون',
+  'CN': 'چین',
+  'CO': 'کلمبیا',
+  'CR': 'کاستاریکا',
+  'CU': 'کوبا',
+  'CV': 'کابو ورده',
+  'CW': 'کوراسائو',
+  'CY': 'قبرس',
+  'CZ': 'جمهوری چک',
+  'DE': 'آلمان',
+  'DJ': 'جیبوتی',
+  'DK': 'دانمارک',
+  'DM': 'دومینیکا',
+  'DO': 'جمهوری دومینیکن',
+  'DZ': 'الجزایر',
+  'EC': 'اکوادور',
+  'EE': 'استونی',
+  'EG': 'مصر',
+  'EH': 'صحرای غربی',
+  'ER': 'اریتره',
+  'ES': 'اسپانیا',
+  'ET': 'اتیوپی',
+  'FI': 'فنلاند',
+  'FJ': 'فیجی',
+  'FK': 'جزایر فالکلند',
+  'FM': 'میکرونزی',
+  'FO': 'جزایر فارو',
+  'FR': 'فرانسه',
+  'GA': 'گابن',
+  'GD': 'گرنادا',
+  'GE': 'گرجستان',
+  'GF': 'گویان فرانسه',
+  'GG': 'گرنزی',
+  'GH': 'غنا',
+  'GI': 'جبل‌الطارق',
+  'GL': 'گرینلند',
+  'GM': 'گامبیا',
+  'GN': 'گینه',
+  'GP': 'گوادلوپ',
+  'GQ': 'گینهٔ استوایی',
+  'GR': 'یونان',
+  'GS': 'جورجیای جنوبی و جزایر ساندویچ جنوبی',
+  'GT': 'گواتمالا',
+  'GU': 'گوام',
+  'GW': 'گینهٔ بیسائو',
+  'GY': 'گویان',
+  'HK': 'هنگ‌کنگ',
+  'HN': 'هندوراس',
+  'HR': 'کرواسی',
+  'HT': 'هائیتی',
+  'HU': 'مجارستان',
+  'ID': 'اندونزی',
+  'IE': 'ایرلند',
+  'IL': 'اسرائیل',
+  'IM': 'جزیرهٔ من',
+  'IN': 'هند',
+  'IO': 'قلمرو بریتانیا در اقیانوس هند',
+  'IQ': 'عراق',
+  'IR': 'ایران',
+  'IS': 'ایسلند',
+  'IT': 'ایتالیا',
+  'JM': 'جامائیکا',
+  'JO': 'اردن',
+  'JP': 'ژاپن',
+  'KE': 'کنیا',
+  'KG': 'قرقیزستان',
+  'KH': 'کامبوج',
+  'KI': 'کیریباتی',
+  'KM': 'کومور',
+  'KN': 'سنت کیتس و نویس',
+  'KP': 'کرهٔ شمالی',
+  'KR': 'کرهٔ جنوبی',
+  'KW': 'کویت',
+  'KY': 'جزایر کیمن',
+  'KZ': 'قزاقستان',
+  'LA': 'لائوس',
+  'LB': 'لبنان',
+  'LC': 'سنت لوسیا',
+  'LI': 'لیختن‌اشتاین',
+  'LK': 'سری‌لانکا',
+  'LR': 'لیبریا',
+  'LS': 'لسوتو',
+  'LT': 'لیتوانی',
+  'LU': 'لوکزامبورگ',
+  'LV': 'لتونی',
+  'LY': 'لیبی',
+  'MA': 'مراکش',
+  'MC': 'موناکو',
+  'MD': 'مولداوی',
+  'ME': 'مونته‌نگرو',
+  'MG': 'ماداگاسکار',
+  'MH': 'جزایر مارشال',
+  'MK': 'مقدونیهٔ شمالی',
+  'ML': 'مالی',
+  'MM': 'میانمار',
+  'MN': 'مغولستان',
+  'MO': 'ماکائو',
+  'MP': 'جزایر ماریانای شمالی',
+  'MQ': 'مارتینیک',
+  'MR': 'موریتانی',
+  'MS': 'مونتسرات',
+  'MT': 'مالت',
+  'MU': 'موریس',
+  'MV': 'مالدیو',
+  'MW': 'مالاوی',
+  'MX': 'مکزیک',
+  'MY': 'مالزی',
+  'MZ': 'موزامبیک',
+  'NA': 'نامیبیا',
+  'NC': 'کالدونیای جدید',
+  'NE': 'نیجر',
+  'NF': 'جزیرهٔ نورفک',
+  'NG': 'نیجریه',
+  'NI': 'نیکاراگوئه',
+  'NL': 'هلند',
+  'NO': 'نروژ',
+  'NP': 'نپال',
+  'NR': 'نائورو',
+  'NU': 'نیوئه',
+  'NZ': 'نیوزیلند',
+  'OM': 'عمان',
+  'PA': 'پاناما',
+  'PE': 'پرو',
+  'PF': 'پلی‌نزی فرانسه',
+  'PG': 'پاپوآ گینهٔ نو',
+  'PH': 'فیلیپین',
+  'PK': 'پاکستان',
+  'PL': 'لهستان',
+  'PM': 'سن پیر و میکلن',
+  'PN': 'جزایر پیت‌کرن',
+  'PR': 'پورتوریکو',
+  'PS': 'فلسطین',
+  'PT': 'پرتغال',
+  'PW': 'پالائو',
+  'PY': 'پاراگوئه',
+  'QA': 'قطر',
+  'RE': 'رئونیون',
+  'RO': 'رومانی',
+  'RS': 'صربستان',
+  'RU': 'روسیه',
+  'RW': 'رواندا',
+  'SA': 'عربستان سعودی',
+  'SB': 'جزایر سلیمان',
+  'SC': 'سیشل',
+  'SD': 'سودان',
+  'SE': 'سوئد',
+  'SG': 'سنگاپور',
+  'SH': 'سنت هلنا',
+  'SI': 'اسلوونی',
+  'SK': 'اسلواکی',
+  'SL': 'سیرالئون',
+  'SM': 'سن مارینو',
+  'SN': 'سنگال',
+  'SO': 'سومالی',
+  'SR': 'سورینام',
+  'SS': 'سودان جنوبی',
+  'ST': 'سائوتومه و پرنسیپ',
+  'SV': 'السالوادور',
+  'SX': 'سینت مارتن',
+  'SY': 'سوریه',
+  'SZ': 'اسواتینی',
+  'TC': 'جزایر تورکس و کایکوس',
+  'TD': 'چاد',
+  'TF': 'سرزمین‌های جنوبی فرانسه',
+  'TG': 'توگو',
+  'TH': 'تایلند',
+  'TJ': 'تاجیکستان',
+  'TK': 'توکلائو',
+  'TL': 'تیمور شرقی',
+  'TM': 'ترکمنستان',
+  'TN': 'تونس',
+  'TO': 'تونگا',
+  'TR': 'ترکیه',
+  'TT': 'ترینیداد و توباگو',
+  'TV': 'تووالو',
+  'TW': 'تایوان',
+  'TZ': 'تانزانیا',
+  'UA': 'اوکراین',
+  'UG': 'اوگاندا',
+  'UK': 'بریتانیا',
+  'US': 'ایالات متحدهٔ آمریکا',
+  'UY': 'اروگوئه',
+  'UZ': 'ازبکستان',
+  'VA': 'واتیکان',
+  'VC': 'سنت وینسنت و گرنادین‌ها',
+  'VE': 'ونزوئلا',
+  'VG': 'جزایر ویرجین بریتانیا',
+  'VI': 'جزایر ویرجین آمریکا',
+  'VN': 'ویتنام',
+  'VU': 'وانواتو',
+  'WF': 'والیس و فوتونا',
+  'WS': 'ساموآ',
+  'XC': 'قبرس شمالی',
+  'XK': 'کوزوو',
+  'XS': 'سومالی‌لند',
+  'YE': 'یمن',
+  'YT': 'مایوت',
+  'ZA': 'آفریقای جنوبی',
+  'ZM': 'زامبیا',
+  'ZW': 'زیمبابوه',
+};
+
+String _countryNameFa(String code, String fallback) =>
+    _countryNamesFa[code.toUpperCase()] ?? fallback;
 
 class LiveTvScreen extends StatefulWidget {
   const LiveTvScreen({super.key});
@@ -80,7 +330,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
               });
             },
             decoration: InputDecoration(
-              hintText: 'جستجوی کشورها...',
+              hintText: 'جست‌وجوی کشورها...',
               hintStyle: GoogleFonts.vazirmatn(
                 color: Theme.of(context).textTheme.bodyMedium?.color,
               ),
@@ -162,9 +412,10 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
                 tvProvider.countriesMetadata.forEach((code, data) {
                   final countryData = data as Map<String, dynamic>;
                   final countryName = countryData['country'] as String;
+                  final localizedName = _countryNameFa(code, countryName);
 
                   if (_countrySearchQuery.isEmpty ||
-                      countryName.contains(_countrySearchQuery) ||
+                      localizedName.contains(_countrySearchQuery) ||
                       countryName.toLowerCase().contains(
                         _countrySearchQuery.toLowerCase(),
                       ) ||
@@ -236,7 +487,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
             final country = countries[index];
             final code = country.key;
             final data = country.value as Map<String, dynamic>;
-            final name = data['country'] as String;
+            final name = _countryNameFa(code, data['country'] as String);
 
             return _CountryCard(
               countryCode: code,
@@ -323,7 +574,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
               });
             },
             decoration: InputDecoration(
-              hintText: 'جستجوی کانال‌ها...',
+              hintText: 'جست‌وجوی کانال‌ها...',
               hintStyle: GoogleFonts.vazirmatn(
                 color: Theme.of(context).textTheme.bodyMedium?.color,
               ),
@@ -476,126 +727,6 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
   }
 }
 
-// Video player screen
-class _VideoPlayerScreen extends StatefulWidget {
-  final String url;
-  final String title;
-  final Player player;
-  final VideoController videoController;
-
-  const _VideoPlayerScreen({
-    required this.url,
-    required this.title,
-    required this.player,
-    required this.videoController,
-  });
-
-  @override
-  State<_VideoPlayerScreen> createState() => _VideoPlayerScreenState();
-}
-
-class _VideoPlayerScreenState extends State<_VideoPlayerScreen> {
-  @override
-  void dispose() {
-    widget.player.dispose();
-    super.dispose();
-  }
-
-  void _showPlayerInstructionsDialog() {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text(
-            'راهنمای پخش کننده ویدیو',
-            style: GoogleFonts.vazirmatn(),
-          ),
-          content: SingleChildScrollView(
-            child: Text(
-              'برای نمایش آیکون تمام صفحه و نوار پیشرفت:\n\n'
-              'روی صفحه ویدیو کلیک کنید\n\n'
-              'سپس روی آیکون تمام صفحه کلیک کنید\n\n'
-              'برای کنترل پیشرفت پخش:\n\n'
-              'از نوار پیشرفت استفاده کنید',
-              style: GoogleFonts.vazirmatn(),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: Text('بستن', style: GoogleFonts.vazirmatn()),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.help_outline),
-            onPressed: _showPlayerInstructionsDialog,
-          ),
-        ],
-      ),
-      body: Column(
-        children: [
-          // Video player
-          Expanded(
-            child: GestureDetector(
-              onTap: _showPlayerInstructionsDialog,
-              child: Video(
-                controller: widget.videoController,
-                controls: MaterialVideoControls,
-              ),
-            ),
-          ),
-          // Controls
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.replay_10),
-                  onPressed: () {
-                    widget.player.seek(const Duration(seconds: -10));
-                  },
-                ),
-                IconButton(
-                  icon: StreamBuilder<bool>(
-                    stream: widget.player.stream.playing,
-                    builder: (context, snapshot) {
-                      final playing = snapshot.data ?? false;
-                      return Icon(playing ? Icons.pause : Icons.play_arrow);
-                    },
-                  ),
-                  onPressed: () {
-                    widget.player.playOrPause();
-                  },
-                ),
-                IconButton(
-                  icon: const Icon(Icons.forward_10),
-                  onPressed: () {
-                    widget.player.seek(const Duration(seconds: 10));
-                  },
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _CountryCard extends StatelessWidget {
   final String countryCode;
   final String countryName;
@@ -663,12 +794,10 @@ class _CountryCard extends StatelessWidget {
     try {
       // Handle special case for United Kingdom (GB)
       String flagCode = countryCode.toUpperCase();
-      if (flagCode == 'UK') {
-        flagCode = 'GB';
-      }
+      if (flagCode == 'UK') flagCode = 'GB';
 
       return DecorationImage(
-        image: AssetImage('assets/CountryFlags/$flagCode.png'),
+        image: AssetImage('assets/CountryFlags/${flagCode.toLowerCase()}.png'),
         fit: BoxFit.cover,
       );
     } catch (e) {
@@ -756,7 +885,7 @@ class _ChannelCard extends StatelessWidget {
                   width: double.infinity,
                   child: ElevatedButton.icon(
                     onPressed: () {
-                      _showPlaybackOptions(context, channel);
+                      _playChannel(context, channel);
                     },
                     icon: const Icon(Icons.play_arrow),
                     label: Text('پخش', style: GoogleFonts.vazirmatn()),
@@ -770,82 +899,49 @@ class _ChannelCard extends StatelessWidget {
     );
   }
 
-  void _showPlaybackOptions(BuildContext context, TvChannel channel) {
-    showModalBottomSheet(
-      context: context,
-      builder: (BuildContext context) {
-        return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: const Icon(Icons.live_tv),
-                title: Text('پخش تلویزیون اینترنتی', style: GoogleFonts.vazirmatn()),
-                enabled: channel.hasIptv,
-                onTap: channel.hasIptv
-                    ? () {
-                        Navigator.pop(context);
-                        _playIptv(context, channel);
-                      }
-                    : null,
-              ),
-              ListTile(
-                leading: const Icon(Icons.play_circle_fill),
-                title: Text('پخش با یوتیوب', style: GoogleFonts.vazirmatn()),
-                enabled: channel.hasYoutube,
-                onTap: channel.hasYoutube
-                    ? () {
-                        Navigator.pop(context);
-                        _playYoutube(context, channel);
-                      }
-                    : null,
-              ),
-            ],
-          ),
+  Future<void> _playChannel(BuildContext context, TvChannel channel) async {
+    // IPTV is the preferred source: open it directly in VLC without an
+    // intermediate choice sheet or an in-app player.
+    if (channel.hasIptv) {
+      try {
+        await Process.start(
+          'vlc',
+          ['--started-from-file', channel.iptvUrls.first],
+          mode: ProcessStartMode.detached,
         );
-      },
+      } on ProcessException {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                'VLC نصب نیست یا اجرا نمی‌شود. ابتدا VLC را نصب کنید.',
+                style: GoogleFonts.vazirmatn(),
+              ),
+            ),
+          );
+        }
+      }
+      return;
+    }
+
+    // If a channel has no IPTV stream but does have a YouTube source,
+    // open YouTube externally as the only available playback option.
+    if (channel.hasYoutube) {
+      await _launchUrlExternally(context, channel.youtubeUrls.first);
+      return;
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          'برای این شبکه نشانی پخشی در دسترس نیست.',
+          style: GoogleFonts.vazirmatn(),
+        ),
+      ),
     );
   }
 
-  void _playIptv(BuildContext context, TvChannel channel) {
-    if (channel.iptvUrls.isNotEmpty) {
-      _playMedia(context, channel.iptvUrls.first, channel.name);
-    }
-  }
-
-  void _playYoutube(BuildContext context, TvChannel channel) {
-    if (channel.youtubeUrls.isNotEmpty) {
-      _launchUrlExternally(context, channel.youtubeUrls.first);
-    }
-  }
-
-  void _playMedia(BuildContext context, String url, String title) {
-    // Create player and controller
-    final player = Player();
-    final videoController = VideoController(player);
-
-    // Open the media
-    player.open(Media(url));
-
-    // Open a new screen for video playback
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (context.mounted) {
-        Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (context) => _VideoPlayerScreen(
-              url: url,
-              title: title,
-              player: player,
-              videoController: videoController,
-            ),
-          ),
-        );
-      }
-    });
-  }
-
-  void _launchUrlExternally(BuildContext context, String url) async {
-    // Convert YouTube embed URLs to regular watch URLs
+  Future<void> _launchUrlExternally(BuildContext context, String url) async {
     String convertedUrl = url;
     if (url.contains('youtube-nocookie.com/embed/') ||
         url.contains('youtube.com/embed/')) {
@@ -854,18 +950,16 @@ class _ChannelCard extends StatelessWidget {
       convertedUrl = 'https://www.youtube.com/watch?v=$videoId';
     }
 
-    final Uri uri = Uri.parse(convertedUrl);
+    final uri = Uri.parse(convertedUrl);
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } else {
-      // Handle the error appropriately
-      debugPrint('Could not launch URL: $convertedUrl');
-      // Show a snackbar to inform the user
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('نمی‌توان لینک را باز کرد')),
-        );
-      }
+    } else if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('نمی‌توان پیوند را باز کرد.', style: GoogleFonts.vazirmatn()),
+        ),
+      );
     }
   }
+
 }
