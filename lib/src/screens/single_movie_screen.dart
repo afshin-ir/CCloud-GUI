@@ -74,7 +74,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
         slivers: [
           // Movie header with parallax effect
           SliverAppBar(
-            expandedHeight: 610,
+            expandedHeight: 300,
             pinned: true,
             stretch: true,
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -104,7 +104,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                   // No decorative backdrop: keep the header focused on the poster.
                   // Movie poster and details overlay
                   Positioned(
-                    bottom: 285,
+                    bottom: 18,
                     left: 20,
                     right: 20,
                     child: Row(
@@ -164,20 +164,20 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
           // Content below the header
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Description with enhanced styling
                   Text(
-                    'توضیحات',
+                    'خلاصهٔ داستان',
                     style: TextStyle(fontFamily: 'Vazirmatn',
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: Theme.of(context).colorScheme.primary,
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 6),
                   Text(
                     PersianText.description(_movie.description),
                     style: TextStyle(fontFamily: 'Vazirmatn',
@@ -187,7 +187,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                     ),
                   ),
                   
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 14),
 
                   // Sources/Quality options with enhanced styling
                   if (_movie.sources.isNotEmpty) ...[
@@ -225,18 +225,26 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                             child: ListTile(
                               contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 16,
-                                vertical: 10,
+                                vertical: 6,
                               ),
                               title: Text(
                                 PersianText.quality(source.quality),
                                 style: TextStyle(fontFamily: 'Vazirmatn',
                                   fontSize: 18,
                                   fontWeight: FontWeight.w600,
-                                  color: Theme.of(
-                                    context,
-                                  ).textTheme.bodyLarge?.color,
+                                  color: Theme.of(context).textTheme.bodyLarge?.color,
                                 ),
                               ),
+                              subtitle: PersianText.fileSize(source.size).isEmpty
+                                  ? null
+                                  : Text(
+                                      PersianText.fileSize(source.size),
+                                      style: TextStyle(
+                                        fontFamily: 'Vazirmatn',
+                                        fontSize: 13,
+                                        color: Theme.of(context).textTheme.bodySmall?.color,
+                                      ),
+                                    ),
                               
                               trailing: Container(
                                 padding: const EdgeInsets.all(12),
@@ -262,7 +270,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                     ),
                   ],
 
-                  const SizedBox(height: 30),
+                  const SizedBox(height: 8),
                 ],
               ),
             ),
