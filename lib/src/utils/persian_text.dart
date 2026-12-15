@@ -33,6 +33,7 @@ class PersianText {
       'کارگردان', 'Director', 'ستارگان', 'بازیگران', 'Stars', 'Cast',
       'رده سنی', 'رده‌بندی سنی', 'محدودیت سنی', 'Age Rating',
       'امتیاز فیلم', 'امتیاز', 'IMDb', 'IMDB', 'Rating',
+      'سایر عناوین', 'عناوین دیگر', 'زیرنویس فارسی چسبیده', 'زیرنویس چسبیده', 'زیرنویس',
     ];
     final hiddenPattern = RegExp(
       r'^\s*(?:' + hiddenLabels.map(RegExp.escape).join('|') + r')\s*[:：]',
