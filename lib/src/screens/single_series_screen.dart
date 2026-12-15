@@ -262,14 +262,14 @@ class _SingleSeriesScreenState extends State<SingleSeriesScreen> {
                           ],
                         ),
                       ),
+                      Positioned(
+                        left: 20,
+                        right: 20,
+                        bottom: 8,
+                        child: MediaMetadataGrid(item: _series),
+                      ),
                     ],
                   ),
-                ),
-                Positioned(
-                  left: 20,
-                  right: 20,
-                  bottom: 8,
-                  child: MediaMetadataGrid(item: _series),
                 ),
               ),
 
