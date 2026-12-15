@@ -67,6 +67,7 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       body: CustomScrollView(
@@ -151,12 +152,10 @@ class _SingleMovieScreenState extends State<SingleMovieScreen> {
                             style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 24, fontWeight: FontWeight.bold, color: Theme.of(context).textTheme.titleLarge?.color),
                           ),
                         )
-                        // Movie details
                         ,
                       ],
                     ),
                   ),
-                  ,
                 ],
               ),
             ),
